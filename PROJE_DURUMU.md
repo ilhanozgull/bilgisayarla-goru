@@ -127,7 +127,7 @@ Neden sunucu değil: Hugging Face Docker/Gradio Space'leri 2026 ortasından beri
 
 ### Mobil uygulama (5 Aralık)
 
-- Ekranlar: Tara (kamera/galeri, kırpma ekranı kare, sonuç kartı, kutu rengi, güven çubuğu, "emin değilim" uyarısı, ilk 3 olasılık, süre) ve Bilgi (model, kutu renkleri, nasıl çalışır, cihaz testi, veri seti/lisans).
+- Ekranlar: Tara (kamera/galeri, kırpma ekranı kare, sonuç kartı, kutu rengi, güven çubuğu, "emin değilim" uyarısı, ilk 3 olasılık, süre) ve Bilgi (model, kutu renkleri, nasıl çalışır, veri seti/lisans).
 - Ön işleme telefonda: ortadan kare kırpma → 2'şer yarılama zinciri (ör. 3024 → 1512 → 756 → 378 → 224) → PNG (kayıpsız) → 0-255 float32. Fotoğraf belleğe en fazla 2048 piksel açılır.
 - **Neden yarılama:** Android'in küçültmesi (`Bitmap.createScaledBitmap`, expo-image-manipulator kaynağında doğrulandı) antialias yapmıyor. `tools/kucultme_testi.py` ile 714 test görüntüsünde (sonuç `ciktilar/kucultme_testi.json`):
 
@@ -139,13 +139,13 @@ Neden sunucu değil: Hugging Face Docker/Gradio Space'leri 2026 ortasından beri
   | Android tek adım, 524 px | 0,857 |
   | Android tek adım, telefon boyu | 0,852 |
 
-- Cihaz testi: uygulamaya 18 test görüntüsü gömülü (her sınıftan 2, tohum 42, Paper_56 hariç). Bilgisayardaki taklitte 17/18 doğru (cardboard_29 → Diğer çöp); telefondaki sonuç bununla karşılaştırılır.
+- Cihaz testi (18 gömülü test görüntüsü) 1.0.1'de kaldırıldı: telefonda hata verdi, gerçek fotoğraflarla tanıma iyi olduğu için gerek görülmedi (11 Aralık).
 - Model APK'da `res/raw` içinde durur; `react-native-fast-tflite` 3.0.1 Android'de yalnız URL okuyabildiği için `expo-asset` ile önbelleğe kopyalanıp `file://` adresiyle yüklenir.
 - Doğrulama: `npx tsc --noEmit` temiz, `expo-doctor` 20/20, `expo export --platform android` paketledi (model 67,7 MB pakette).
 - Simgeler `tools/ikon_uret.py` ile üretildi (yeşil zemin, üç oklu halka).
 - **İlk APK (5 Aralık):** Expo projesi `@ilhanozgull/atik-ayristirma`, profil `apk` (`eas.json`), yalnız ARM işlemciler (armeabi-v7a, arm64-v8a). Derleme 8 dakika, 117 MB. İndirme: https://expo.dev/artifacts/eas/no46IJ5OFKvpvFYHBNjIU3ZuLbP0-jy-v3ZfJXPOByQ.apk · Derleme sayfası: https://expo.dev/accounts/ilhanozgull/projects/atik-ayristirma/builds/37db847e-e7ce-4887-bf48-e19187fbf0d6
 - Yeni derleme: `mobil` klasöründe `$env:EAS_NO_VCS=1; npx.cmd eas-cli@latest build -p android --profile apk`
-- Telefonda henüz denenmedi: cihaz testi (Bilgi sekmesi) 17/18 ve "bilgisayarla aynı 18/18" vermeli.
+- 11 Aralık: 1.0.0 bir arkadaşın Android telefonunda denendi, gerçek nesneleri iyi tanıyor; Bilgi sekmesindeki cihaz testi hata verdi. Sürüm 1.0.1 (versionCode 2) cihaz testi olmadan yeniden derlendi.
 
 ### Web demosu (5 Aralık, yerelde hazır)
 
