@@ -152,7 +152,14 @@ Neden sunucu değil: Hugging Face Docker/Gradio Space'leri 2026 ortasından beri
 - `web/`: `streamlit_app.py` (sunucudaki PIL ön işlemesi), `model/` (TFLite + etiketler), `requirements.txt`, `.streamlit/config.toml` (yeşil tema), `README.md`.
 - Fotoğraf kaynağı seçmeli: "Fotoğraf yükle / çek" (telefonda arka kamerayı da açar) ya da "Canlı kamera" (yalnız seçilince izin ister).
 - `web/test_web.py` (Streamlit AppTest, tarayıcısız): boş sayfa, bozuk dosya hatası, canlı kamera, 18 test görüntüsü → 17/18 (telefon uygulamasının beklenen sonucuyla aynı; tek hata cardboard_29).
-- Yerelde Streamlit 1.68 ile açılıp görüntüsü kontrol edildi. Yayın için GitHub hesabı ve Streamlit Community Cloud girişi gerekiyor (İlhan).
+- Yerelde Streamlit 1.68 ile açılıp görüntüsü kontrol edildi. Yayın için Streamlit Community Cloud girişi gerekiyor (İlhan); ana dosya yolu `web/streamlit_app.py`.
+
+### GitHub (11 Aralık)
+
+- Depo: https://github.com/ilhanozgull/bilgisayarla-goru (dal `main`). Bütün proje tek depoda.
+- Git'e girmeyenler (`.gitignore`): ham veri, `.venv`, `node_modules`, büyük öznitelik dosyaları, hocanın ve sınıfın belgeleri (`paylaş.docx`, `Sunum Listesi.docx`, `örnek1.pdf`, `örnek2.pdf`).
+- Model dosyası (65 MB) üç klasörde var, git aynı içeriği bir kez saklıyor. GitHub 50 MB üstü için uyarı veriyor ama kabul ediyor (sınır 100 MB).
+- Expo'nun açtığı eski `mobil/.git` (yalnız "Initial commit") `mobil/.git_expo_yedek` adıyla duruyor, git'e girmez. Derleme `EAS_NO_VCS=1` ile yapıldığı için gerekmiyor.
 
 ### Sunucu (4 Aralık)
 
