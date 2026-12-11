@@ -1,0 +1,83 @@
+{
+  "bg_cluster_cut_b_minus_r": 18.6,
+  "bg_cluster_centers": [
+    -3.9,
+    41.1
+  ],
+  "blue_bg_total_pct": 34.9,
+  "per_class": {
+    "Cardboard": {
+      "n": 461,
+      "blue_bg_pct": 63.6,
+      "bg_b_minus_r_median": 23.0,
+      "bg_luminance_median": 178.3
+    },
+    "Food Organics": {
+      "n": 411,
+      "blue_bg_pct": 56.9,
+      "bg_b_minus_r_median": 27.0,
+      "bg_luminance_median": 176.7
+    },
+    "Glass": {
+      "n": 420,
+      "blue_bg_pct": 74.8,
+      "bg_b_minus_r_median": 33.0,
+      "bg_luminance_median": 174.3
+    },
+    "Metal": {
+      "n": 790,
+      "blue_bg_pct": 17.3,
+      "bg_b_minus_r_median": -4.0,
+      "bg_luminance_median": 174.3
+    },
+    "Miscellaneous Trash": {
+      "n": 495,
+      "blue_bg_pct": 11.9,
+      "bg_b_minus_r_median": -2.0,
+      "bg_luminance_median": 180.3
+    },
+    "Paper": {
+      "n": 500,
+      "blue_bg_pct": 30.4,
+      "bg_b_minus_r_median": -8.8,
+      "bg_luminance_median": 159.8
+    },
+    "Plastic": {
+      "n": 921,
+      "blue_bg_pct": 47.7,
+      "bg_b_minus_r_median": 6.0,
+      "bg_luminance_median": 167.3
+    },
+    "Textile Trash": {
+      "n": 318,
+      "blue_bg_pct": 8.5,
+      "bg_b_minus_r_median": -4.0,
+      "bg_luminance_median": 183.7
+    },
+    "Vegetation": {
+      "n": 436,
+      "blue_bg_pct": 0.9,
+      "bg_b_minus_r_median": -3.0,
+      "bg_luminance_median": 192.5
+    }
+  },
+  "bg_only_classifier_acc_mean": 0.375,
+  "bg_only_classifier_f1_macro_mean": 0.354,
+  "majority_baseline_acc": 0.194,
+  "sequential_phash": {
+    "random_within_class_mean": 30.18,
+    "random_within_class_le10_pct": 0.0,
+    "gap1_mean": 28.64,
+    "gap1_le10_pct": 0.36,
+    "gap2_mean": 28.99,
+    "gap2_le10_pct": 0.21,
+    "gap3_mean": 29.15,
+    "gap3_le10_pct": 0.19,
+    "gap5_mean": 29.56,
+    "gap5_le10_pct": 0.04,
+    "gap10_mean": 29.68,
+    "gap10_le10_pct": 0.04,
+    "gap50_mean": 30.09,
+    "gap50_le10_pct": 0.0
+  }
+}

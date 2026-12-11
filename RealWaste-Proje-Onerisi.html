@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geri Dönüşüm Asistanı</title>
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --card: #ffffff;
+    --ink: #1c2321;
+    --muted: #5d6763;
+    --line: #e2e6e3;
+    --accent: #2f7d4f;
+    --accent-soft: #e6f2ea;
+    --warn: #8a5a00;
+    --warn-soft: #fff4dc;
+    --ok: #2f7d4f;
+    --cam: #2e7d32;
+    --kagit: #1565c0;
+    --plastik: #e0a800;
+    --metal: #8a949a;
+    --organik: #7a5230;
+    --tekstil: #d94f8a;
+    --diger: #3d4448;
+    --cold: #5b86b8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121614;
+      --card: #1b201e;
+      --ink: #e7ece9;
+      --muted: #a1aba6;
+      --line: #2c3430;
+      --accent: #5cc184;
+      --accent-soft: #1f3328;
+      --warn: #f0c16a;
+      --warn-soft: #33291a;
+      --ok: #5cc184;
+      --diger: #9aa3a0;
+      --organik: #b07a4c;
+      --cold: #7fa6d6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { padding: 8px 0 4px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 6px;
+  }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 0 0 10px; }
+  .lead { font-size: 17px; color: var(--muted); }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 600; color: var(--ok);
+    background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin-top: 4px;
+  }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 16px; margin-top: 16px;
+  }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); word-break: break-word; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  .small { font-size: 15px; color: var(--muted); }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  .step { background: var(--accent-soft); border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 14px; }
+  .step b { display: block; font-size: 22px; color: var(--accent); }
+  @media (max-width: 520px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+
+  .arch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 14px; }
+  .box b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .box span { color: var(--muted); }
+  @media (max-width: 620px) { .arch { grid-template-columns: 1fr; } }
+
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; min-width: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 6px; }
+  .stat { background: var(--accent-soft); border-radius: 10px; padding: 10px; }
+  .stat b { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .bars { margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 48px; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+  .track { background: var(--line); border-radius: 6px; height: 14px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .risk { border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 0 10px 10px 0; padding: 12px; margin-top: 14px; }
+  .risk h3 { margin: 0 0 6px; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 16px; }
+  .risk p:last-child { margin-bottom: 0; }
+  figure { margin: 10px 0 0; }
+  figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .bins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .bin { border-radius: 10px; padding: 10px; color: #fff; font-size: 14px; }
+  .bin b { display: block; font-size: 15px; }
+  .bin.light { color: #1c1c1c; }
+  @media (max-width: 620px) { .bins { grid-template-columns: repeat(2, 1fr); } }
+
+  .q { border-left: 4px solid var(--accent); padding-left: 12px; margin-top: 18px; }
+  .q h3 { margin-top: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 16px; }
+  .q .pts { color: var(--accent); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; border-top: none; }
+  td:first-child { width: 32%; font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  .num-table td:first-child { width: auto; }
+  .num-table td.r, .num-table th.r { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .qa dt { font-weight: 600; margin-top: 10px; }
+  .qa dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+  .note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 15px; }
+  .note b { color: var(--warn); }
+  .copy { background: var(--accent-soft); border-radius: 10px; padding: 12px; font-size: 15px; }
+  .copy div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+  .copy b { overflow-wrap: anywhere; }
+  .copy span { color: var(--muted); }
+  .done { color: var(--ok); font-weight: 700; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 20px; }
+  footer ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">Bilgisayarla Görü · Final projesi önerisi · Sınıflandırma</p>
+  <h1>Geri Dönüşüm Asistanı: atığın fotoğrafını çek, hangi kutuya gideceğini söylesin</h1>
+  <p class="lead">Veri seti RealWaste: gerçek bir çöp tesisinde çekilmiş 4.752 görüntü, 9 sınıf. Klasik bir yöntem, küçük bir CNN ve MobileNetV2 karşılaştırılacak. Uygulamanın Android sürümü internetsiz çalışacak, web sürümü bir sunucuya bağlanacak. Aşağıda puanlama kağıdındaki 20 maddenin her biri için ne yapılacağı yazılı.</p>
+  <span class="badge">Veri seti indirildi ve kontrol edildi · 28 Kasım 2026</span>
+</header>
+
+<section>
+  <h2>Proje tek bakışta</h2>
+  <div class="flow">
+    <div class="step"><b>1</b>Fotoğraf çek ya da galeriden seç</div>
+    <div class="step"><b>2</b>224×224'e küçült</div>
+    <div class="step"><b>3</b>Model 9 sınıftan birini seçer</div>
+    <div class="step"><b>4</b>Sonuç ve atılacak kutunun rengi</div>
+  </div>
+  <h3>Neden RealWaste</h3>
+  <ul>
+    <li><b>Gerçek atık:</b> nesneler çöp tesisine geldiği hâliyle çekilmiş: ezik, kirli, etiketli. TrashNet'teki temiz, beyaz zemin görüntülerinden farklı.</li>
+    <li><b>Kanıtlı fark:</b> veri setinin makalesinde, temiz görüntülerle eğitilen modeller gerçek atıkta en fazla %49,69 doğruluk almış. RealWaste ile eğitilen MobileNetV2 ise %88,15 almış.</li>
+    <li><b>Yeterli veri:</b> 4.752 görüntü, TrashNet'in yaklaşık iki katı.</li>
+    <li><b>Kağıttaki sorulara hazır cevaplar:</b> hakemli makalesi, DOI'si ve açık lisansı var. Çekim yeri ve yöntemi yazılı.</li>
+    <li><b>Anlatacak malzeme bol:</b> sınıflar dengesiz, plastik ile cam karışıyor, aynı nesnenin birden çok fotoğrafı var, zemin tonu sınıfa göre değişiyor. Hata analizi ve Grad-CAM için doğal örnekler.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Web ve mobil nasıl çalışacak</h2>
+  <div class="arch">
+    <div class="box"><b>1 · Eğitim</b><span>Google Colab, TensorFlow/Keras. Çıktı: <code>model.tflite</code> ve <code>labels.txt</code>.</span></div>
+    <div class="box"><b>2 · Android</b><span>Flutter uygulaması. Model telefonun içinde, internet olmadan çalışır.</span></div>
+    <div class="box"><b>3 · Web</b><span>Aynı Flutter arayüzü tarayıcıda açılır. Fotoğraf FastAPI sunucusuna gider, sunucu aynı <code>.tflite</code> dosyasını çalıştırıp sonucu döndürür.</span></div>
+  </div>
+  <p class="small" style="margin-top:10px">İki sürüm aynı model dosyasını kullanıyor. Normalizasyon modelin içinde olduğu için uygulamaların yapması gereken tek şey görüntüyü 224×224'e küçültmek. Sunumda sunucu dizüstü bilgisayarda çalışır. İstenirse ücretsiz bir barındırma hizmetine (ör. Hugging Face Spaces) konur.</p>
+</section>
+
+<section>
+  <h2>Veri seti künyesi</h2>
+  <dl class="facts">
+    <dt>Ad</dt><dd>RealWaste</dd>
+    <dt>Hazırlayan</dt><dd>Sam Single, Saeid Iranmanesh, Raad Raad (Wollongong Üniversitesi, Avustralya), 2023</dd>
+    <dt>Link</dt><dd><a href="https://archive.ics.uci.edu/dataset/908/realwaste">archive.ics.uci.edu/dataset/908/realwaste</a> · DOI <a href="https://doi.org/10.24432/C5SS4G">10.24432/C5SS4G</a></dd>
+    <dt>Makale</dt><dd><a href="https://doi.org/10.3390/info14120633"><i>Information</i> 14(12), 633</a> (hakemli)</dd>
+    <dt>Lisans</dt><dd>UCI sayfası CC BY 4.0 diyor, indirilen dosyadaki README CC BY-NC-SA 4.0 diyor. Sıkı olanı esas alınacak: ticari olmayan kullanım ve atıf.</dd>
+    <dt>Görüntü</dt><dd>4.752 · JPEG · RGB (3 kanal) · hepsi 524×524</dd>
+    <dt>Etiket</dt><dd>Klasör adı = sınıf. Görüntü başına tek etiket, çoğu karede tek nesne.</dd>
+    <dt>Çekim</dt><dd>Whyte's Gully atık tesisi (Wollongong), ev atığı denetimi sırasında. Nesneler belediye, geri dönüşüm ve organik atık kutularından alınmış. Görüntülerden gözlenen: gün ışığı, yukarıdan çekim, gri beton zemin. Kamera modeli belirtilmemiş, dosyalarda EXIF yok.</dd>
+    <dt>Referans</dt><dd>Makalede MobileNetV2 %88,15, Inception V3 %89,19 doğruluk almış. Kendi sonucumuzu buna göre karşılaştıracağız.</dd>
+  </dl>
+
+  <h3>Sınıf dağılımı (renk = atılacak kutu)</h3>
+  <div class="bars">
+    <div class="bar"><span>Plastik</span><div class="track"><div class="fill" style="width:100%;background:var(--plastik)"></div></div><span class="num">921</span></div>
+    <div class="bar"><span>Metal</span><div class="track"><div class="fill" style="width:85.8%;background:var(--metal)"></div></div><span class="num">790</span></div>
+    <div class="bar"><span>Kağıt</span><div class="track"><div class="fill" style="width:54.3%;background:var(--kagit)"></div></div><span class="num">500</span></div>
+    <div class="bar"><span>Diğer çöp</span><div class="track"><div class="fill" style="width:53.7%;background:var(--diger)"></div></div><span class="num">495</span></div>
+    <div class="bar"><span>Karton</span><div class="track"><div class="fill" style="width:50.1%;background:var(--kagit);opacity:.7"></div></div><span class="num">461</span></div>
+    <div class="bar"><span>Bitki</span><div class="track"><div class="fill" style="width:47.3%;background:var(--organik);opacity:.75"></div></div><span class="num">436</span></div>
+    <div class="bar"><span>Cam</span><div class="track"><div class="fill" style="width:45.6%;background:var(--cam)"></div></div><span class="num">420</span></div>
+    <div class="bar"><span>Yemek atığı</span><div class="track"><div class="fill" style="width:44.6%;background:var(--organik)"></div></div><span class="num">411</span></div>
+    <div class="bar"><span>Tekstil</span><div class="track"><div class="fill" style="width:34.5%;background:var(--tekstil)"></div></div><span class="num">318</span></div>
+  </div>
+  <p class="small" style="margin-top:10px">En büyük sınıf en küçüğün 2,9 katı. Bu yüzden ana ölçüt doğruluk değil macro F1 olmalı. Eğitimde de sınıf ağırlığı kullanılmalı.</p>
+</section>
+
+<section>
+  <h2>Veri kontrolünde bulunanlar</h2>
+  <p class="small">Resmi zip indirildi ve 4.752 görüntünün hepsi tek tek açılıp ölçüldü. Ayrıntılar: <a href="veri_kontrol/RealWaste_Kontrol_Raporu.md">veri_kontrol/RealWaste_Kontrol_Raporu.md</a></p>
+  <div class="stats">
+    <div class="stat"><b>4.752</b><span>görüntü, sayılar resmi kaynaklarla aynı</span></div>
+    <div class="stat"><b>0</b><span>bozuk ya da açılmayan dosya</span></div>
+    <div class="stat"><b>0</b><span>birebir aynı kopya</span></div>
+    <div class="stat"><b>110–187</b><span>ortalama parlaklık aralığı (0–255): aşırı karanlık ya da patlamış görüntü yok</span></div>
+  </div>
+
+  <div class="risk">
+    <h3>Risk 1 · Aynı nesnenin birden çok fotoğrafı var</h3>
+    <p>Örnekler: Metal_3 ve Metal_5 aynı boya kutusu, Plastic_29 ve Plastic_30 aynı saksı. Bazen numaraları birbirinden uzak (Plastic_688 ve Plastic_733). Görüntüler rastgele bölünürse aynı nesne hem eğitim hem test setine düşer ve sonuç olduğundan iyi görünür. Makale de test setini rastgele seçmiş.</p>
+    <p><b>Önlem:</b> benzer görüntüler önce gruplanır, her grup tek parça hâlinde aynı sete konur.</p>
+    <figure>
+      <img src="veri_kontrol/gorseller/s7_same_object_check.png" alt="Aynı nesnenin iki farklı fotoğrafından oluşan altı çift" loading="lazy">
+      <figcaption>Aynı nesnenin iki fotoğrafı: her satırda iki çift.</figcaption>
+    </figure>
+  </div>
+
+  <div class="risk">
+    <h3>Risk 2 · Zemin tonu sınıfa göre değişiyor</h3>
+    <p>Görüntülerin bir kısmı mavimsi, bir kısmı gri zeminde. Muhtemelen farklı günlerde ya da farklı ışıkta çekilmiş. Mavimsi zemin oranı sınıfa göre çok farklı:</p>
+    <div class="bars">
+      <div class="bar"><span>Cam</span><div class="track"><div class="fill" style="width:74.8%;background:var(--cold)"></div></div><span class="num">%75</span></div>
+      <div class="bar"><span>Karton</span><div class="track"><div class="fill" style="width:63.6%;background:var(--cold)"></div></div><span class="num">%64</span></div>
+      <div class="bar"><span>Yemek atığı</span><div class="track"><div class="fill" style="width:56.9%;background:var(--cold)"></div></div><span class="num">%57</span></div>
+      <div class="bar"><span>Plastik</span><div class="track"><div class="fill" style="width:47.7%;background:var(--cold)"></div></div><span class="num">%48</span></div>
+      <div class="bar"><span>Kağıt</span><div class="track"><div class="fill" style="width:30.4%;background:var(--cold)"></div></div><span class="num">%30</span></div>
+      <div class="bar"><span>Metal</span><div class="track"><div class="fill" style="width:17.3%;background:var(--cold)"></div></div><span class="num">%17</span></div>
+      <div class="bar"><span>Diğer çöp</span><div class="track"><div class="fill" style="width:11.9%;background:var(--cold)"></div></div><span class="num">%12</span></div>
+      <div class="bar"><span>Tekstil</span><div class="track"><div class="fill" style="width:8.5%;background:var(--cold)"></div></div><span class="num">%9</span></div>
+      <div class="bar"><span>Bitki</span><div class="track"><div class="fill" style="width:0.9%;background:var(--cold)"></div></div><span class="num">%1</span></div>
+    </div>
+    <p style="margin-top:8px">Yalnızca kenardaki zemin renginden sınıf tahmin eden basit bir model %37,5 doğruluk aldı. Her şeye en büyük sınıfı söyleyen tahminin doğruluğu %19,4. Yani model nesneye değil zemine bakarak da bir şey öğrenebilir.</p>
+    <p><b>Önlem:</b> eğitimde renk ve beyaz dengesi artırması yapılır, Grad-CAM ile modelin nereye baktığı gösterilir, test sonucu iki zemin türü için ayrı ayrı raporlanır.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Puanlama kağıdına göre yapılacaklar</h2>
+  <p class="small">Her soru 25 puan, her madde 5 puan.</p>
+
+  <div class="q">
+    <h3>Soru 1. Problem, veri seti, ön işleme <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Problem ve başarı ölçütü</td><td>9 sınıflı görüntü sınıflandırma. Ana ölçüt macro F1: sınıflar dengesiz, küçük sınıflar ortalamada kaybolmasın. Yanında doğruluk ve sınıf başına precision/recall.</td></tr>
+      <tr><td>Veri setinin kaynağı</td><td>Yukarıdaki künye ve sınıf dağılımı grafiği. Etik: görüntüler yalnızca atık nesnelerini gösteriyor (incelediğimiz örneklerde insan yok), veri açık lisanslı ve atıfla kullanılıyor. Kağıt sınıfında en az bir zarfta el yazısıyla bir isim var (Paper_56). Sunumda gösterilen örneklerde bu tür bilgiler bulanıklaştırılır.</td></tr>
+      <tr><td>Elde etme koşulları ve kalite</td><td>Çöp tesisi, gün ışığı, yukarıdan çekim, gri beton zemin, 524×524 JPEG. Kamera modeli belirtilmemiş, EXIF yok. Ölçülenler: parlaklık, Laplacian varyansı (bulanıklık), gürültü tahmini ve zemin tonu. Hepsi histogramla gösterilir, uç örnekler ayrıca gösterilir. Not: bu ölçüler dokudan da etkileniyor. En "bulanık" görünenler aslında düz yüzeyli nesneler, en "karanlık" görünenler toprak yığınları.</td></tr>
+      <tr><td>Ön işleme</td><td>524×524 → 224×224. Derin modelde RGB kalır, çünkü renk cam ile plastiği ayırmaya yardım eder. [-1, 1] normalizasyonu modelin içine katman olarak konur. Klasik yöntemde HSV renk uzayına dönüşüm ve gri seviye kullanılır. Histogram eşitleme (CLAHE) ve filtreleme (median, Gauss) denendi, etkileri örneklerle gösterildi. <b>Sonuç:</b> klasik yöntemde doğrulama macro F1 işlemsiz 0,716, CLAHE ile 0,717 (fark yok), median ile 0,704. Bu yüzden ön işleme kullanılmadı.</td></tr>
+      <tr><td>Veri bölme ve artırma</td><td>%70 / %15 / %15, sınıf oranları korunarak, sabit tohumla. Bölme rastgele yapılmaz, gruplara göre yapılır: aynı nesnenin fotoğrafları önceden eğitilmiş bir CNN'in özniteliklerinde kosinüs benzerliğiyle gruplanır, ardışık dosya numaraları da ipucu olarak kullanılır. Her grup tek parça hâlinde bir sete gider. Bölmeyi, sınıf oranlarını koruyan kendi kısa fonksiyonumuz yapar. scikit-learn'ün <code>StratifiedGroupKFold</code>'u farklı sürümlerde farklı bölme verdiği için kullanılmadı. Sızıntı kontrolü: her test görüntüsünün eğitim setindeki en yakın komşusuna bakılır. <b>Sonuç:</b> 714 çok görüntülü grup çıktı, 3.323 / 715 / 714 görüntü. Eğitimde çok benzeri (0,85 üstü) olan test görüntüsü sayısı rastgele bölmede 72, grup bazlı bölmede 7. Bölme yerelde ve Colab'da birebir aynı çıktı. Artırma yalnız eğitim setine uygulanır: döndürme, yatay ve dikey çevirme (atıkta yön önemsiz), yakınlaştırma, parlaklık, renk ve beyaz dengesi (zemin tonu kısa yoluna karşı).</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 2. Yöntem, eğitim, model kaydı <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Yöntem ve temel model</td><td>Klasik temel yöntem: HOG ve HSV renk histogramı öznitelikleri, SVM sınıflandırıcı. <b>Test sonucu:</b> doğruluk %71,3, macro F1 0,707. Derin temel model: sıfırdan eğitilen küçük CNN. Ana model: MobileNetV2 transfer learning, çünkü veri az ve model telefonda hızlı çalışıyor. Makaledeki sonuçlar da tabloya referans olarak girer.</td></tr>
+      <tr><td>Öznitelik çıkarımı ve mimari</td><td>HOG: 128×128 gri görüntü, 16×16 hücre, 2×2 blok, 9 yön, L2-Hys normalizasyonu. 1.764 sayı çıkar. Colab'daki OpenCV 5'te hazır HOG olmadığı için numpy ile kendimiz yazdık. Buna HSV renk histogramı eklenir (H 32, S 16, V 16 kutu, 64 sayı). SVM: RBF çekirdek, C=3, sınıf ağırlıklı. Küçük CNN: 3 blok Conv → ReLU → MaxPool, ardından Global Average Pooling ve Dense(9, softmax). MobileNetV2: ImageNet ağırlıkları, taban donuk, üstüne GAP → Dropout(0,3) → Dense(9, softmax). Sonra son katmanlarda ince ayar yapılır.</td></tr>
+      <tr><td>Eğitim süreci</td><td>Google Colab (GPU), TensorFlow/Keras, OpenCV, scikit-learn. Batch 32, Adam. Öğrenme oranı iki aşamalı: başta 1e-3, ince ayarda 1e-5. Erken durdurma ve sınıf ağırlıkları kullanılır. Epoch sayısı ve toplam süre kaydedilir.</td></tr>
+      <tr><td>Aşırı öğrenme</td><td>Veri artırma, dropout, erken durdurma, L2. Etkiyi göstermek için bir de artırmasız eğitim yapılır, iki koşunun eğitim ve doğrulama eğrileri yan yana konur.</td></tr>
+      <tr><td>Model kaydı</td><td>TFLite, float32 ve float16 olarak. Boyutları karşılaştırılır. Giriş 1×224×224×3, 0-255 RGB. Sınıf sırası <code>labels.txt</code> dosyasında. Aynı 100 görüntüde Keras ve TFLite çıktıları karşılaştırılır. Web sunucusu da aynı <code>.tflite</code> dosyasını kullanır.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 3. Sonuçlar, görselleştirme, hata analizi <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Sonuçların sunumu</td><td>Tablo: klasik yöntem, küçük CNN, MobileNetV2 ve makaledeki sonuçlar. Ölçütler: doğruluk, macro F1, sınıf başına precision ve recall. Makale rastgele bölme kullandığı için birebir karşılaştırılamaz. Bizim grup bazlı bölmemiz daha zorlu bir test, bunu sunumda söyleriz. Test seti yalnız bir kez, en sonda kullanılır. <b>Sonuç (test doğruluğu / macro F1):</b> klasik 0,713 / 0,707 · küçük CNN artırmasız 0,766 / 0,771 · küçük CNN artırmalı 0,639 / 0,630 · <b>MobileNetV2 0,803 / 0,805</b> (macro AUC 0,979).</td></tr>
+      <tr><td>Grafikler</td><td>Eğitim ve doğrulama eğrileri, normalize karışıklık matrisi, her sınıf için ROC ve PR eğrileri (bire karşı hepsi). Hepsi başlıklı ve eksen adlı.</td></tr>
+      <tr><td>Görsel sonuçlar</td><td>Doğru ve yanlış tahmin örnekleri. Görüntünün üstünde tahmin edilen sınıf ve güven yüzdesi yazılı.</td></tr>
+      <tr><td>Hata analizi</td><td>Beklenen karışmalar: plastik ↔ cam (şeffaflık), karton ↔ kağıt, metal ya da plastik (baskılı ambalaj), "diğer çöp" (dağınık bir sınıf). Koşula göre: iki zemin türü için ayrı doğruluk. Ayrıca kendi telefonumuzla 60-100 fotoğraf çekilir: gri zemin, farklı zemin, loş ışık, ezik ya da kirli ambalaj. Her koşul için hata tablosu çıkarılır.</td></tr>
+      <tr><td>Açıklanabilirlik ve sınırlılıklar</td><td>Grad-CAM ile modelin nesneye mi zemine mi baktığı gösterilir. Sınırlılıklar: tek tesis ve tek zemin, başka ortamda veri kayması beklenir. Zemin tonu ile sınıf arasında ilişki var (kısa yol riski). Karede tek nesne varsayılıyor. "Diğer çöp" dağınık bir sınıf. Kamera bilgisi yok.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 4. Mobil ve web uygulaması <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Arayüz (UI)</td><td>Tek ana ekran, iki büyük düğme: "Fotoğraf Çek" ve "Galeriden Seç". Sonuç kartında sınıf adı, güven çubuğu, ilk 3 tahmin ve atılacak kutunun rengi. Web ve mobilde aynı Flutter arayüzü.</td></tr>
+      <tr><td>Kullanıcı deneyimi (UX)</td><td>Kamera izni reddedilirse açıklama ve ayarlar düğmesi. Eğitim koşuluna benzesin diye "Nesneyi düz bir zemine koy, yukarıdan çek" ipucu. Güven düşükse "Emin değilim, tekrar çek" mesajı. Web'de sunucuya ulaşılamazsa anlaşılır bir hata mesajı.</td></tr>
+      <tr><td>Model entegrasyonu</td><td>Android: Flutter ve <code>flutter_litert</code>, model telefonun içinde. Web: Flutter web, görüntüyü FastAPI sunucusuna gönderir (REST API), sunucu aynı <code>.tflite</code> dosyasını çalıştırır. Normalizasyon modelin içinde. Uygulama yalnız aynı yöntemle (bilinear) 224×224'e küçültür. 20 görüntüde Python ve uygulama çıktıları karşılaştırılır.</td></tr>
+      <tr><td>Teknik çalışırlık</td><td>Ortalama tahmin süresi (ms), bellek kullanımı, model boyutu. Çevrimdışı senaryo: Android uçak modunda çalışır, ekran kaydıyla gösterilir. Çevrimiçi senaryo: web sunucu üzerinden çalışır, sunucu kapalıyken ne olduğu da gösterilir.</td></tr>
+      <tr><td>Sonuç ve kaynakça</td><td>RealWaste makalesi ve UCI DOI'si (atıf zorunlu), MobileNetV2 (Sandler ve ark., 2018), Grad-CAM (Selvaraju ve ark., 2017), HOG (Dalal ve Triggs, 2005).</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Makaledeki referans sonuçlar</h2>
+  <p class="small">Kendi test setlerinde, rastgele bölmeyle.</p>
+  <div class="scroll"><table class="num-table">
+    <tr><th>Model</th><th class="r">Doğruluk</th></tr>
+    <tr><td>Inception V3</td><td class="r">%89,19</td></tr>
+    <tr><td>DenseNet121</td><td class="r">%89,19</td></tr>
+    <tr><td>MobileNetV2</td><td class="r">%88,15</td></tr>
+    <tr><td>InceptionResNetV2</td><td class="r">%87,32</td></tr>
+    <tr><td>VGG-16</td><td class="r">%85,65</td></tr>
+    <tr><td>Temiz görüntülerle eğitilen en iyi model, gerçek atıkta</td><td class="r">%49,69</td></tr>
+  </table></div>
+  <p class="small" style="margin-top:10px">Inception V3'te en zayıf sınıflar: diğer çöp (%74,0) ve karton (%80,4). En iyileri: kağıt (%98,2) ve yemek atığı (%97,6).</p>
+</section>
+
+<section>
+  <h2>Uygulamada kutu renkleri</h2>
+  <p class="small">Sıfır Atık renk kodlarına göre. Sonuç ekranında sınıfla birlikte gösterilir.</p>
+  <div class="bins">
+    <div class="bin" style="background:var(--kagit)"><b>Mavi</b>Kağıt, karton</div>
+    <div class="bin light" style="background:var(--plastik)"><b>Sarı</b>Plastik</div>
+    <div class="bin" style="background:var(--cam)"><b>Yeşil</b>Cam</div>
+    <div class="bin" style="background:#78838a"><b>Gri</b>Metal</div>
+    <div class="bin" style="background:#7a5230"><b>Kahverengi</b>Yemek atığı, bitki</div>
+    <div class="bin" style="background:#d94f8a"><b>Pembe</b>Tekstil</div>
+    <div class="bin" style="background:#3d4448"><b>Koyu gri</b>Diğer çöp</div>
+  </div>
+</section>
+
+<section>
+  <h2>Takvim (22 Aralık sunumuna)</h2>
+  <div class="scroll"><table>
+    <tr><th>Tarih</th><th>İş</th></tr>
+    <tr><td>28 Kas - 4 Ara</td><td><span class="done">Yapıldı:</span> veri indirildi ve kontrol edildi, gruplama ve bölme bitti (<code>ciktilar/splits.csv</code>). Kalite grafikleri ve klasik yöntem de bitti (test %71,3). Kalan: kendi atık fotoğraflarımızı çekmek, gri zeminde ve farklı zeminlerde.</td></tr>
+    <tr><td>5 - 11 Ara</td><td><span class="done">Erken bitti (30 Kas):</span> küçük CNN, MobileNetV2, artırmasız deneme, eğriler, test, grafikler, Grad-CAM, TFLite dönüşümü ve kontrolü. Kalan: hata analizini kendi fotoğraflarımızla genişletmek, isteğe bağlı MobileNetV2 iyileştirmesi.</td></tr>
+    <tr><td>12 - 18 Ara</td><td>Flutter uygulaması (Android ve web), FastAPI sunucusu, telefonda ve tarayıcıda ölçümler.</td></tr>
+    <tr><td>19 - 21 Ara</td><td>Slaytlar (bölümler 4 soruyla aynı sırada), prova, yedek demo videosu.</td></tr>
+    <tr><td><b>22 Ara Salı</b></td><td><b>Sunum</b></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Hoca nereden sorabilir</h2>
+  <dl class="qa">
+    <dt>Neden TrashNet değil de RealWaste?</dt>
+    <dd>TrashNet temiz nesnelerle, beyaz zeminde çekilmiş. Makalede bu tür verilerle eğitilen modeller gerçek atıkta en fazla %49,69 almış, RealWaste ile eğitilen MobileNetV2 %88,15 almış.</dd>
+    <dt>Aynı nesnenin birden çok fotoğrafı varken bölmeyi nasıl yaptın?</dt>
+    <dd>Benzer görüntüleri grupladık, her grubu tek bir sete koyduk. Sonra test görüntülerinin eğitimdeki en yakın komşusunu kontrol ettik.</dd>
+    <dt>Bölmeyi biri tekrar çalıştırsa aynı sonucu alır mı?</dt>
+    <dd>Evet. scikit-learn'ün hazır fonksiyonu farklı sürümlerde farklı bölme verdi, bu yüzden kısa bir fonksiyonu kendimiz yazdık. Yerelde ve Colab'da birebir aynı bölme çıktı. Ekipte herkes aynı <code>splits.csv</code> dosyasını kullanıyor.</dd>
+    <dt>Sonucun neden makaleden farklı?</dt>
+    <dd>Makale rastgele böldü, biz nesne gruplarına göre böldük. Bizim test daha zorlu, sonuç biraz daha düşük çıkabilir.</dd>
+    <dt>Model zemine mi bakıyor?</dt>
+    <dd>Zemin tonu ile sınıf arasında ilişki bulduk. Grad-CAM ile ve iki zemin türünde ayrı ölçerek kontrol ettik. Renk artırması bunu azaltıyor.</dd>
+    <dt>Neden yalnız doğruluk değil de macro F1?</dt>
+    <dd>En büyük sınıf en küçüğün 2,9 katı. Doğruluk büyük sınıfların başarısını öne çıkarır, macro F1 her sınıfa eşit ağırlık verir.</dd>
+    <dt>Veri artırma neden yalnız eğitim setinde?</dt>
+    <dd>Doğrulama ve test setleri gerçek görüntüleri temsil etmeli. Artırma oraya uygulanırsa ölçüm bozulur.</dd>
+    <dt>Histogram eşitleme ve filtreleme neden kullanılmadı?</dt>
+    <dd>Doğrulama setinde ölçtük. CLAHE fark yaratmadı (0,716'ya karşı 0,717), median filtre düşürdü (0,704). Fayda sağlamayan bir adımı eklemedik.</dd>
+    <dt>HOG'u neden kendiniz yazdınız?</dt>
+    <dd>Colab'daki OpenCV 5.0'da hazır <code>HOGDescriptor</code> yok. Kendi kodumuz (gradyan, hücre histogramı, blok normalizasyonu) her ortamda aynı sonucu verdi: yerel ve Colab sonuçları 4 ondalığa kadar aynı.</dd>
+    <dt>Veri artırma küçük CNN'de neden işe yaramadı?</dt>
+    <dd>Artırmalı model daha yavaş öğrendi. Doğrulama kaybı dalgalı olduğu için erken durdurma onu 38. turda durdurdu (doğrulama %59). Artırmasız model 60 tur boyunca iyileşti (%76). İkisinde de eğitim ile doğrulama arasındaki açık yaklaşık 0,1. Yani bu küçük ağ için artırma fazla güçlüydü ya da daha uzun eğitim isterdi. MobileNetV2'de artırmayla %80,3 aldık.</dd>
+    <dt>Model zemine mi bakıyor?</dt>
+    <dd>Grad-CAM'e göre hayır, çoğunlukla nesneye bakıyor. Yanlış tahminlerde bile ısı haritası nesnenin üstünde, ama sınıfı karıştırıyor (örneğin mavi ambalajlı kartonu tekstil sanıyor).</dd>
+    <dt>Neden sıfırdan CNN değil de transfer learning?</dt>
+    <dd>4.752 görüntü sıfırdan derin bir ağ eğitmek için az. ImageNet'te öğrenilmiş öznitelikler daha iyi genelliyor. Küçük CNN'i temel model olarak karşılaştırıyoruz.</dd>
+    <dt>TFLite'a çevirince sonuç değişti mi?</dt>
+    <dd>Aynı 100 görüntüde Keras ve TFLite çıktılarını karşılaştırdık.</dd>
+    <dt>Telefonla çekilen fotoğrafta neden zorlanıyor?</dt>
+    <dd>Veri tek tesiste, gri beton zeminde çekilmiş. Farklı zemin ve ışık veri kaymasına yol açar. Kendi fotoğraflarımızla bunu ölçtük.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Listeye yazılacak</h2>
+  <div class="copy"><div>
+    <span>Veri Seti Adı</span><b>RealWaste (Single, Iranmanesh ve Raad, 2023)</b>
+    <span>Görüntü Sayısı</span><b>4752</b>
+    <span>Veri Seti Linki</span><b>https://archive.ics.uci.edu/dataset/908/realwaste</b>
+  </div></div>
+  <div class="note"><b>Not:</b> Aynı gün sunum yapanlarla yöntem benzer olabilir, ama kod ve slaytlar kişiye özel olmalı. Kağıtta "akademik bütünlük" maddesi var. Çağrı da listede "Classification" altında. Proje ortak mı, ayrı mı, netleştirilmeli.</div>
+</section>
+
+<section>
+  <h2>Yedek seçenek</h2>
+  <p><b>TrashNet</b> (<a href="https://github.com/garythung/trashnet">github.com/garythung/trashnet</a>): 2.527 görüntü, 6 sınıf, MIT lisansı. Hoca RealWaste'i kabul etmezse kullanılır. İsteğe bağlı ek deney olarak da kullanılabilir: RealWaste'te eğitilen model TrashNet'in ortak 6 sınıfında test edilir. Böylece veri kayması somut bir sayıyla gösterilir.</p>
+</section>
+
+<footer>
+  <p>Kaynaklar:</p>
+  <ul>
+    <li>Single, S., Iranmanesh, S., Raad, R. (2023). RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning. <i>Information</i>, 14(12), 633. <a href="https://doi.org/10.3390/info14120633">doi.org/10.3390/info14120633</a></li>
+    <li>RealWaste [Dataset], UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5SS4G">doi.org/10.24432/C5SS4G</a> · Yazarların deposu: <a href="https://github.com/sam-single/realwaste">github.com/sam-single/realwaste</a></li>
+    <li>Kutu renkleri: Atık Getirme Merkezleri ve Sıfır Atık Uygulamalarına İlişkin Usul ve Esaslar (haber özeti üzerinden).</li>
+    <li>Veri kontrolü: kendi ölçümlerimiz, 28 Kasım 2026. Bkz. <a href="veri_kontrol/RealWaste_Kontrol_Raporu.md">veri_kontrol/RealWaste_Kontrol_Raporu.md</a>.</li>
+  </ul>
+  <p>Hazırlanma: 28 Kasım 2026. Önceki sürüm: TrashNet-Proje-Onerisi.html</p>
+</footer>
+
+</main>
+</body>
+</html>

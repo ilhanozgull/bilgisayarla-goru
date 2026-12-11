@@ -1,0 +1,179 @@
+{
+  "model": "Klasik: HOG + renk + SVM (RBF)",
+  "tarih": "2026-11-28 18:35",
+  "ortam": "yerel",
+  "surumler": {
+    "python": "3.14.6",
+    "opencv": "4.14.0",
+    "numpy": "2.5.0",
+    "sklearn": "1.9.0"
+  },
+  "ayarlar": {
+    "oznitelik": "HOG + renk",
+    "on_isleme": "yok",
+    "C": 3,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "hog": {
+      "boyut": 128,
+      "hucre": 16,
+      "blok_hucre": 2,
+      "yon": 9,
+      "normalizasyon": "L2-Hys",
+      "uygulama": "numpy (kendi kodumuz)",
+      "surum": "v2-numpy-hog"
+    },
+    "hsv_kutu": [
+      32,
+      16,
+      16
+    ]
+  },
+  "deney1_oznitelik": {
+    "Yalnız HOG": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.5118881118881119,
+      "dogrulama_macro_f1": 0.4988898476323538,
+      "sure_sn": 15.23039436340332
+    },
+    "Yalnız renk (HSV)": {
+      "egitim_dogruluk": 0.9434246163105627,
+      "dogrulama_dogruluk": 0.6797202797202797,
+      "dogrulama_macro_f1": 0.6805909905379515,
+      "sure_sn": 0.7169482707977295
+    },
+    "HOG + renk": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7216783216783217,
+      "dogrulama_macro_f1": 0.7155928889930201,
+      "sure_sn": 13.423383235931396
+    }
+  },
+  "deney2_on_isleme": {
+    "yok": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7216783216783217,
+      "dogrulama_macro_f1": 0.7155928889930201,
+      "sure_sn": 13.589058876037598
+    },
+    "clahe": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7174825174825175,
+      "dogrulama_macro_f1": 0.7164963608706023,
+      "sure_sn": 13.719202280044556
+    },
+    "median": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7090909090909091,
+      "dogrulama_macro_f1": 0.7043437156722676,
+      "sure_sn": 13.46700668334961
+    }
+  },
+  "deney3_C": {
+    "0.3": {
+      "egitim_dogruluk": 0.7661751429431237,
+      "dogrulama_dogruluk": 0.6041958041958042,
+      "dogrulama_macro_f1": 0.5954732793668955,
+      "sure_sn": 13.856420755386353
+    },
+    "1": {
+      "egitim_dogruluk": 0.9199518507372856,
+      "dogrulama_dogruluk": 0.6783216783216783,
+      "dogrulama_macro_f1": 0.6731250669856426,
+      "sure_sn": 13.239197015762329
+    },
+    "3": {
+      "egitim_dogruluk": 0.9912729461330123,
+      "dogrulama_dogruluk": 0.7188811188811188,
+      "dogrulama_macro_f1": 0.713926610781498,
+      "sure_sn": 13.600028038024902
+    },
+    "10": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7216783216783217,
+      "dogrulama_macro_f1": 0.7155928889930201,
+      "sure_sn": 13.489261627197266
+    },
+    "30": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7202797202797203,
+      "dogrulama_macro_f1": 0.7147787338007086,
+      "sure_sn": 13.437636375427246
+    },
+    "100": {
+      "egitim_dogruluk": 1.0,
+      "dogrulama_dogruluk": 0.7202797202797203,
+      "dogrulama_macro_f1": 0.7147787338007086,
+      "sure_sn": 13.77839994430542
+    }
+  },
+  "test": {
+    "dogruluk": 0.7128851540616247,
+    "macro_f1": 0.7067152159586636,
+    "goruntu": 714,
+    "sinif": {
+      "Karton": {
+        "kesinlik": 0.571,
+        "duyarlılık": 0.638,
+        "F1": 0.603,
+        "test görüntüsü": 69
+      },
+      "Yemek atığı": {
+        "kesinlik": 0.764,
+        "duyarlılık": 0.887,
+        "F1": 0.821,
+        "test görüntüsü": 62
+      },
+      "Cam": {
+        "kesinlik": 0.788,
+        "duyarlılık": 0.825,
+        "F1": 0.806,
+        "test görüntüsü": 63
+      },
+      "Metal": {
+        "kesinlik": 0.804,
+        "duyarlılık": 0.689,
+        "F1": 0.742,
+        "test görüntüsü": 119
+      },
+      "Diğer çöp": {
+        "kesinlik": 0.561,
+        "duyarlılık": 0.432,
+        "F1": 0.489,
+        "test görüntüsü": 74
+      },
+      "Kağıt": {
+        "kesinlik": 0.714,
+        "duyarlılık": 0.733,
+        "F1": 0.724,
+        "test görüntüsü": 75
+      },
+      "Plastik": {
+        "kesinlik": 0.686,
+        "duyarlılık": 0.775,
+        "F1": 0.728,
+        "test görüntüsü": 138
+      },
+      "Tekstil": {
+        "kesinlik": 0.7,
+        "duyarlılık": 0.583,
+        "F1": 0.636,
+        "test görüntüsü": 48
+      },
+      "Bitki": {
+        "kesinlik": 0.806,
+        "duyarlılık": 0.818,
+        "F1": 0.812,
+        "test görüntüsü": 66
+      }
+    },
+    "zemin_dogruluk": {
+      "gri": 0.6965811965811965,
+      "soguk": 0.7439024390243902
+    }
+  },
+  "sure_ms": {
+    "oznitelik_cikarimi": 2.8626333282451437,
+    "svm_tahmini": 2.5258508383059035
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "n": 4752,
+  "pair_counts_phash_le": {
+    "0": 0,
+    "2": 3,
+    "4": 14,
+    "6": 74,
+    "8": 335,
+    "10": 1222,
+    "12": 4387
+  },
+  "pair_counts_both_le": {
+    "0": {
+      "pairs": 0,
+      "cross_class": 0,
+      "images_involved": 0
+    },
+    "2": {
+      "pairs": 0,
+      "cross_class": 0,
+      "images_involved": 0
+    },
+    "4": {
+      "pairs": 1,
+      "cross_class": 0,
+      "images_involved": 2
+    },
+    "6": {
+      "pairs": 3,
+      "cross_class": 1,
+      "images_involved": 6
+    },
+    "8": {
+      "pairs": 18,
+      "cross_class": 9,
+      "images_involved": 34
+    },
+    "10": {
+      "pairs": 96,
+      "cross_class": 37,
+      "images_involved": 160
+    },
+    "12": {
+      "pairs": 419,
+      "cross_class": 222,
+      "images_involved": 564
+    }
+  },
+  "nn_phash_hist": {
+    "14": 1458,
+    "12": 1305,
+    "16": 748,
+    "18": 147,
+    "8": 278,
+    "10": 699,
+    "4": 18,
+    "6": 84,
+    "20": 9,
+    "2": 6
+  },
+  "groups_t4": {
+    "n_groups": 1,
+    "size_hist": {
+      "2": 1
+    },
+    "largest": [
+      [
+        "Food Organics\\Food Organics_81.jpg",
+        "Food Organics\\Food Organics_82.jpg"
+      ]
+    ]
+  },
+  "groups_t8": {
+    "n_groups": 16,
+    "size_hist": {
+      "2": 14,
+      "3": 2
+    },
+    "largest": [
+      [
+        "Metal\\Metal_216.jpg",
+        "Metal\\Metal_217.jpg",
+        "Plastic\\Plastic_57.jpg"
+      ],
+      [
+        "Metal\\Metal_705.jpg",
+        "Textile Trash\\Textile Trash_125.jpg",
+        "Textile Trash\\Textile Trash_219.jpg"
+      ],
+      [
+        "Food Organics\\Food Organics_73.jpg",
+        "Food Organics\\Food Organics_76.jpg"
+      ],
+      [
+        "Food Organics\\Food Organics_81.jpg",
+        "Food Organics\\Food Organics_82.jpg"
+      ],
+      [
+        "Glass\\Glass_189.jpg",
+        "Glass\\Glass_249.jpg"
+      ]
+    ]
+  },
+  "closest_pairs": [
+    {
+      "pd": 2,
+      "dd": 15,
+      "a": "Metal\\Metal_655.jpg",
+      "b": "Metal\\Metal_658.jpg"
+    },
+    {
+      "pd": 2,
+      "dd": 15,
+      "a": "Plastic\\Plastic_204.jpg",
+      "b": "Plastic\\Plastic_763.jpg"
+    },
+    {
+      "pd": 2,
+      "dd": 22,
+      "a": "Plastic\\Plastic_216.jpg",
+      "b": "Plastic\\Plastic_218.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 1,
+      "a": "Food Organics\\Food Organics_81.jpg",
+      "b": "Food Organics\\Food Organics_82.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 13,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_401.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_70.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 13,
+      "a": "Plastic\\Plastic_218.jpg",
+      "b": "Plastic\\Plastic_230.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 16,
+      "a": "Plastic\\Plastic_688.jpg",
+      "b": "Plastic\\Plastic_733.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 17,
+      "a": "Cardboard\\Cardboard_132.jpg",
+      "b": "Metal\\Metal_559.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 18,
+      "a": "Food Organics\\Food Organics_150.jpg",
+      "b": "Metal\\Metal_326.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 18,
+      "a": "Metal\\Metal_738.jpg",
+      "b": "Plastic\\Plastic_763.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 19,
+      "a": "Metal\\Metal_127.jpg",
+      "b": "Textile Trash\\Textile Trash_219.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 19,
+      "a": "Plastic\\Plastic_199.jpg",
+      "b": "Plastic\\Plastic_774.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 23,
+      "a": "Food Organics\\Food Organics_199.jpg",
+      "b": "Food Organics\\Food Organics_73.jpg"
+    },
+    {
+      "pd": 4,
+      "dd": 23,
+      "a": "Metal\\Metal_738.jpg",
+      "b": "Plastic\\Plastic_204.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 3,
+      "a": "Metal\\Metal_216.jpg",
+      "b": "Metal\\Metal_217.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 7,
+      "a": "Metal\\Metal_705.jpg",
+      "b": "Textile Trash\\Textile Trash_219.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 10,
+      "a": "Plastic\\Plastic_234.jpg",
+      "b": "Textile Trash\\Textile Trash_213.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 11,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_191.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_194.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 12,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_477.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_99.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 12,
+      "a": "Plastic\\Plastic_157.jpg",
+      "b": "Plastic\\Plastic_301.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 12,
+      "a": "Plastic\\Plastic_218.jpg",
+      "b": "Plastic\\Plastic_313.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 13,
+      "a": "Cardboard\\Cardboard_132.jpg",
+      "b": "Cardboard\\Cardboard_158.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 13,
+      "a": "Food Organics\\Food Organics_150.jpg",
+      "b": "Glass\\Glass_294.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 14,
+      "a": "Food Organics\\Food Organics_73.jpg",
+      "b": "Food Organics\\Food Organics_77.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 14,
+      "a": "Metal\\Metal_193.jpg",
+      "b": "Metal\\Metal_345.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 14,
+      "a": "Metal\\Metal_655.jpg",
+      "b": "Metal\\Metal_692.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 14,
+      "a": "Plastic\\Plastic_190.jpg",
+      "b": "Plastic\\Plastic_668.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 15,
+      "a": "Food Organics\\Food Organics_45.jpg",
+      "b": "Metal\\Metal_31.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 15,
+      "a": "Metal\\Metal_593.jpg",
+      "b": "Metal\\Metal_597.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 15,
+      "a": "Metal\\Metal_700.jpg",
+      "b": "Metal\\Metal_735.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 15,
+      "a": "Plastic\\Plastic_216.jpg",
+      "b": "Plastic\\Plastic_221.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 16,
+      "a": "Metal\\Metal_713.jpg",
+      "b": "Plastic\\Plastic_121.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 16,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_129.jpg",
+      "b": "Plastic\\Plastic_634.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 16,
+      "a": "Plastic\\Plastic_157.jpg",
+      "b": "Plastic\\Plastic_227.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 16,
+      "a": "Plastic\\Plastic_216.jpg",
+      "b": "Plastic\\Plastic_251.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 17,
+      "a": "Cardboard\\Cardboard_134.jpg",
+      "b": "Plastic\\Plastic_102.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 17,
+      "a": "Metal\\Metal_435.jpg",
+      "b": "Plastic\\Plastic_100.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 17,
+      "a": "Metal\\Metal_674.jpg",
+      "b": "Plastic\\Plastic_799.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 17,
+      "a": "Plastic\\Plastic_218.jpg",
+      "b": "Plastic\\Plastic_221.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 18,
+      "a": "Cardboard\\Cardboard_83.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_119.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 18,
+      "a": "Metal\\Metal_223.jpg",
+      "b": "Metal\\Metal_381.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 18,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_111.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_232.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 19,
+      "a": "Metal\\Metal_193.jpg",
+      "b": "Metal\\Metal_700.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 19,
+      "a": "Metal\\Metal_345.jpg",
+      "b": "Metal\\Metal_700.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 19,
+      "a": "Metal\\Metal_410.jpg",
+      "b": "Plastic\\Plastic_127.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 19,
+      "a": "Plastic\\Plastic_216.jpg",
+      "b": "Plastic\\Plastic_230.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 19,
+      "a": "Plastic\\Plastic_255.jpg",
+      "b": "Plastic\\Plastic_313.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 20,
+      "a": "Metal\\Metal_519.jpg",
+      "b": "Plastic\\Plastic_542.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 20,
+      "a": "Metal\\Metal_617.jpg",
+      "b": "Plastic\\Plastic_197.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 20,
+      "a": "Metal\\Metal_697.jpg",
+      "b": "Metal\\Metal_774.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Food Organics\\Food Organics_104.jpg",
+      "b": "Metal\\Metal_324.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Glass\\Glass_117.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_97.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Metal\\Metal_738.jpg",
+      "b": "Plastic\\Plastic_186.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_114.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_28.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_225.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_485.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 21,
+      "a": "Plastic\\Plastic_216.jpg",
+      "b": "Plastic\\Plastic_255.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 22,
+      "a": "Food Organics\\Food Organics_126.jpg",
+      "b": "Miscellaneous Trash\\Miscellaneous Trash_249.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 22,
+      "a": "Miscellaneous Trash\\Miscellaneous Trash_114.jpg",
+      "b": "Plastic\\Plastic_85.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 23,
+      "a": "Plastic\\Plastic_218.jpg",
+      "b": "Plastic\\Plastic_255.jpg"
+    },
+    {
+      "pd": 6,
+      "dd": 24,
+      "a": "Metal\\Metal_628.jpg",
+      "b": "Plastic\\Plastic_85.jpg"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Projesi Önerisi: Geri Dönüşüm Asistanı</title>
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --card: #ffffff;
+    --ink: #1c2321;
+    --muted: #5d6763;
+    --line: #e2e6e3;
+    --accent: #2f7d4f;
+    --accent-soft: #e6f2ea;
+    --warn: #8a5a00;
+    --warn-soft: #fff4dc;
+    --cam: #2e7d32;
+    --kagit: #1565c0;
+    --plastik: #e0a800;
+    --metal: #78838a;
+    --cop: #2b2b2b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121614;
+      --card: #1b201e;
+      --ink: #e7ece9;
+      --muted: #a1aba6;
+      --line: #2c3430;
+      --accent: #5cc184;
+      --accent-soft: #1f3328;
+      --warn: #f0c16a;
+      --warn-soft: #33291a;
+      --cop: #9aa3a0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { padding: 8px 0 4px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 6px;
+  }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 0 0 10px; }
+  .lead { font-size: 17px; color: var(--muted); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 16px; margin-top: 16px;
+  }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); word-break: break-word; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  .step { background: var(--accent-soft); border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 14px; }
+  .step b { display: block; font-size: 22px; color: var(--accent); }
+  @media (max-width: 520px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+
+  .bars { margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+  .track { background: var(--line); border-radius: 6px; height: 14px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .bin { border-radius: 10px; padding: 10px; color: #fff; font-size: 14px; }
+  .bin b { display: block; font-size: 15px; }
+  .bin.plastik { color: #1c1c1c; }
+  @media (max-width: 520px) { .bins { grid-template-columns: repeat(2, 1fr); } }
+
+  .q { border-left: 4px solid var(--accent); padding-left: 12px; margin-top: 18px; }
+  .q h3 { margin-top: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 16px; }
+  .q .pts { color: var(--accent); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; border-top: none; }
+  td:first-child { width: 34%; font-weight: 600; }
+  .scroll { overflow-x: auto; }
+
+  .note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 15px; }
+  .note b { color: var(--warn); }
+  .copy { background: var(--accent-soft); border-radius: 10px; padding: 12px; font-size: 15px; }
+  .copy div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+  .copy b { overflow-wrap: anywhere; }
+  .copy span { color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">Bilgisayarla Görü · Final projesi önerisi · Sınıflandırma</p>
+  <h1>Geri Dönüşüm Asistanı: atığın fotoğrafını çek, hangi kutuya gideceğini söylesin</h1>
+  <p class="lead">TrashNet veri seti, küçük bir CNN ile MobileNetV2 karşılaştırması ve telefonda internetsiz çalışan bir uygulama. Puanlama kağıdının 20 maddesinin her biri için ne yapılacağı aşağıda.</p>
+</header>
+
+<section>
+  <h2>Proje tek bakışta</h2>
+  <div class="flow">
+    <div class="step"><b>1</b>Fotoğraf çek ya da galeriden seç</div>
+    <div class="step"><b>2</b>224×224'e küçült</div>
+    <div class="step"><b>3</b>Telefondaki model 6 sınıftan birini seçer</div>
+    <div class="step"><b>4</b>Sonuç ve atılacak kutunun rengi</div>
+  </div>
+  <h3>Neden bu proje</h3>
+  <ul>
+    <li><b>Küçük ve hızlı:</b> 2.527 görüntü, eğitim birkaç dakika.</li>
+    <li><b>Kağıttaki sorulara hazır cevaplar:</b> lisans açık, fotoğrafların hangi telefonla, hangi ışıkta, hangi zeminde çekildiği yazılı.</li>
+    <li><b>Anlatacak malzeme bol:</b> sınıflar dengesiz, plastik ile cam, kağıt ile karton birbirine karışır. Hata analizi ve Grad-CAM için doğal örnekler.</li>
+    <li><b>Demosu kolay:</b> sınıfa bir pet şişe, bir içecek kutusu, bir kağıt getirip beyaz bir A4 üstünde çekmek yeter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Veri seti künyesi</h2>
+  <dl class="facts">
+    <dt>Ad</dt><dd>TrashNet</dd>
+    <dt>Hazırlayan</dt><dd>Gary Thung ve Mindy Yang, Stanford CS229 ders projesi (2016)</dd>
+    <dt>Link</dt><dd><a href="https://github.com/garythung/trashnet">github.com/garythung/trashnet</a></dd>
+    <dt>Lisans</dt><dd>MIT (Hugging Face sayfasında). Sahibi, kullananların depoya atıf yapmasını istiyor.</dd>
+    <dt>Görüntü</dt><dd>2.527, RGB, yeniden boyutlu sürüm 512×384</dd>
+    <dt>Etiket</dt><dd>Klasör adı = sınıf, her görüntüde tek nesne</dd>
+    <dt>Çekim</dt><dd>Nesne beyaz poster kartonu üstünde, gün ışığı ve/veya oda ışığı, iPhone 7 Plus, iPhone 5S ve iPhone SE</dd>
+    <dt>Referans</dt><dd>Orijinal çalışmanın test doğruluğu yaklaşık %75 (README). Kendi sonucunu buna göre karşılaştırabilirsin.</dd>
+  </dl>
+
+  <h3>Sınıf dağılımı</h3>
+  <div class="bars">
+    <div class="bar"><span>Kağıt</span><div class="track"><div class="fill" style="width:100%;background:var(--kagit)"></div></div><span class="num">594</span></div>
+    <div class="bar"><span>Cam</span><div class="track"><div class="fill" style="width:84.3%;background:var(--cam)"></div></div><span class="num">501</span></div>
+    <div class="bar"><span>Plastik</span><div class="track"><div class="fill" style="width:81.1%;background:var(--plastik)"></div></div><span class="num">482</span></div>
+    <div class="bar"><span>Metal</span><div class="track"><div class="fill" style="width:69.0%;background:var(--metal)"></div></div><span class="num">410</span></div>
+    <div class="bar"><span>Karton</span><div class="track"><div class="fill" style="width:67.8%;background:var(--kagit);opacity:.7"></div></div><span class="num">403</span></div>
+    <div class="bar"><span>Çöp</span><div class="track"><div class="fill" style="width:23.1%;background:var(--cop)"></div></div><span class="num">137</span></div>
+  </div>
+  <p style="margin-top:10px;font-size:15px;color:var(--muted)">"Çöp" sınıfı diğerlerinin dörtte biri kadar. Bu yüzden ana ölçüt doğruluk değil macro F1 olmalı ve eğitimde sınıf ağırlığı kullanılmalı.</p>
+</section>
+
+<section>
+  <h2>Puanlama kağıdına göre yapılacaklar</h2>
+  <p style="color:var(--muted);font-size:15px">Her soru 25 puan, her madde 5 puan.</p>
+
+  <div class="q">
+    <h3>Soru 1. Problem, veri seti, ön işleme <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Problem ve başarı ölçütü</td><td>6 sınıflı görüntü sınıflandırma. Ana ölçüt macro F1 (sınıflar dengesiz, küçük sınıf ortalamada kaybolmasın), yanında doğruluk.</td></tr>
+      <tr><td>Veri setinin kaynağı</td><td>Yukarıdaki künye ve sınıf dağılımı grafiği. Etik: görüntülerde kişisel veri yok, lisans akademik kullanıma açık.</td></tr>
+      <tr><td>Elde etme koşulları ve kalite</td><td>Beyaz zemin, gün ışığı/oda ışığı, üç iPhone modeli. Her görüntü için bulanıklık (Laplacian varyansı) ve parlaklık ölçülüp histogramla gösterilir, en bulanık ve en karanlık örnekler ayrıca gösterilir.</td></tr>
+      <tr><td>Ön işleme</td><td>512×384 → 224×224, RGB kalır (renk cam ve plastiği ayırmaya yardım eder), [-1, 1] normalizasyonu modelin içine katman olarak konur. Histogram eşitleme denenir, etkisi bir örnekle gösterilip neden seçildiği/seçilmediği anlatılır.</td></tr>
+      <tr><td>Veri bölme ve artırma</td><td>%70 / %15 / %15, her sınıf ayrı ayrı (stratified), sabit tohum. Aynı nesnenin birden fazla fotoğrafı olabilir: algısal hash ile yakın kopyalar kontrol edilir, varsa aynı gruba konup birlikte bölünür (sızıntı önlenir). Artırma yalnız eğitim setine: döndürme, yatay/dikey çevirme (atıkta yön önemsiz), parlaklık, yakınlaştırma.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 2. Yöntem, eğitim, model kaydı <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Yöntem ve temel model</td><td>Temel model: sıfırdan eğitilen küçük CNN. Ana model: MobileNetV2 transfer learning (az veri, telefonda hızlı). Orijinal çalışmanın %75'i de tabloya referans olarak girer.</td></tr>
+      <tr><td>Mimari</td><td>Küçük CNN: 3 blok Conv → ReLU → MaxPool, sonra Global Average Pooling ve Dense(6, softmax). MobileNetV2: ImageNet ağırlıkları, taban donuk, üstüne GAP → Dropout(0,3) → Dense(6, softmax), sonra son katmanlarda ince ayar.</td></tr>
+      <tr><td>Eğitim süreci</td><td>TensorFlow/Keras, kullanılan bilgisayar, batch 32, Adam, öğrenme oranları, epoch sayısı, toplam süre. Dengesizlik için sınıf ağırlıkları.</td></tr>
+      <tr><td>Aşırı öğrenme</td><td>Veri artırma, dropout, erken durdurma. Etkiyi göstermek için bir de artırmasız eğitim yapılır, iki koşunun eğitim/doğrulama eğrileri yan yana konur.</td></tr>
+      <tr><td>Model kaydı</td><td>TFLite (float32 ve float16, boyutları karşılaştırılır). Giriş 1×224×224×3, 0-255 RGB; sınıf sırası <code>labels.txt</code>. Aynı 100 görüntüde Keras ve TFLite çıktıları karşılaştırılır.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 3. Sonuçlar, görselleştirme, hata analizi <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Sonuçların sunumu</td><td>Tablo: küçük CNN, MobileNetV2 ve orijinal çalışma; doğruluk, macro F1, sınıf başına precision/recall. Test seti yalnız bir kez, en sonda kullanılır.</td></tr>
+      <tr><td>Grafikler</td><td>Eğitim/doğrulama eğrileri, normalize karışıklık matrisi, her sınıf için ROC ve PR eğrileri. Hepsi başlıklı ve eksen adlı.</td></tr>
+      <tr><td>Görsel sonuçlar</td><td>Doğru ve yanlış tahmin örnekleri, görüntünün üstünde tahmin ve güven yüzdesi.</td></tr>
+      <tr><td>Hata analizi</td><td>Beklenen karışmalar: plastik ↔ cam (ikisi de şeffaf olabilir), kağıt ↔ karton (benzer doku). Kendi telefonunla çektiğin 60-100 fotoğrafta koşullara göre hata tablosu: loş ışık, renkli zemin, ezik veya kirli ambalaj.</td></tr>
+      <tr><td>Açıklanabilirlik ve sınırlılıklar</td><td>Grad-CAM ile modelin nesnenin neresine baktığı. Sınırlılıklar: beyaz zeminde çekilmiş veri, gerçek çöp kutusu ortamında düşüş beklenir (veri kayması); karede tek nesne varsayımı; "çöp" sınıfında az örnek; ezik/kirli atık veri setinde az.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="q">
+    <h3>Soru 4. Mobil uygulama <span class="pts">25</span></h3>
+    <div class="scroll"><table>
+      <tr><th>Madde</th><th>Bu projede</th></tr>
+      <tr><td>Arayüz (UI)</td><td>Tek ana ekran, iki büyük düğme (Fotoğraf Çek, Galeriden Seç). Sonuç kartında sınıf adı, güven çubuğu ve atılacak kutunun rengi.</td></tr>
+      <tr><td>Kullanıcı deneyimi (UX)</td><td>Kamera izni reddedilirse açıklama ve ayarlar düğmesi. "Nesneyi düz bir zemine koy" ipucu. Güven düşükse "Emin değilim, tekrar çek" mesajı.</td></tr>
+      <tr><td>Model entegrasyonu</td><td>Android: Flutter + <code>flutter_litert</code>, model telefonun içinde. Normalizasyon modelin içinde olduğu için uygulama yalnız yeniden boyutlandırır, eğitimle eşleşme hatası riski düşer. iPhone'da Windows'tan derleme olmadığı için model bilgisayarda küçük bir sunucuda (REST API) çalışır, kağıt bunu kabul ediyor.</td></tr>
+      <tr><td>Teknik çalışırlık</td><td>Ortalama tahmin süresi (ms), bellek kullanımı, model boyutu, uçak modunda çalıştığının ekran kaydı.</td></tr>
+      <tr><td>Sonuç ve kaynakça</td><td>TrashNet deposu (atıf isteniyor), MobileNetV2 (Sandler ve ark., 2018), Grad-CAM (Selvaraju ve ark., 2017).</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Uygulamada kutu renkleri</h2>
+  <p style="font-size:15px;color:var(--muted)">Sonuç ekranında sınıfla birlikte Sıfır Atık renk kodu gösterilebilir.</p>
+  <div class="bins">
+    <div class="bin" style="background:var(--kagit)"><b>Mavi</b>Kağıt, karton</div>
+    <div class="bin plastik" style="background:var(--plastik)"><b>Sarı</b>Plastik</div>
+    <div class="bin" style="background:var(--cam)"><b>Yeşil</b>Cam</div>
+    <div class="bin" style="background:#78838a"><b>Gri</b>Metal</div>
+    <div class="bin" style="background:#2b2b2b"><b>Siyah</b>Geri dönüşmeyen (çöp)</div>
+  </div>
+</section>
+
+<section>
+  <h2>Takvim (22 Aralık sunumuna)</h2>
+  <div class="scroll"><table>
+    <tr><th>Tarih</th><th>İş</th></tr>
+    <tr><td>28 Kas - 4 Ara</td><td>Veriyi indir, keşif grafikleri, kalite ölçümleri, kopya kontrolü, bölme. Kendi atık fotoğraflarını çek.</td></tr>
+    <tr><td>5 - 11 Ara</td><td>Küçük CNN, MobileNetV2, eğriler, artırmasız deneme, test, grafikler, Grad-CAM, hata analizi, TFLite.</td></tr>
+    <tr><td>12 - 18 Ara</td><td>Mobil uygulama, telefonda ölçümler.</td></tr>
+    <tr><td>19 - 21 Ara</td><td>Slaytlar (bölümler 4 soruyla aynı sırada), prova, demo videosu yedeği.</td></tr>
+    <tr><td><b>22 Ara Salı</b></td><td><b>Sunum</b></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Hoca nereden sorabilir</h2>
+  <ul>
+    <li>Neden sıfırdan CNN değil de transfer learning?</li>
+    <li>Neden yalnız doğruluk değil de macro F1?</li>
+    <li>Sınıf dengesizliğini nasıl ele aldın?</li>
+    <li>Veri artırma neden yalnız eğitim setinde?</li>
+    <li>Sızıntı nedir, nasıl önledin?</li>
+    <li>Grad-CAM ne gösteriyor, model yanlışlarda neye bakıyor?</li>
+    <li>TFLite'a çevirince sonuç değişti mi, nasıl kontrol ettin?</li>
+    <li>Beyaz zeminde eğitilen model gerçek çöp kutusunda neden zorlanır?</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Listeye yazılacak</h2>
+  <div class="copy"><div>
+    <span>Veri Seti Adı</span><b>TrashNet (Thung &amp; Yang, Stanford)</b>
+    <span>Görüntü Sayısı</span><b>2527</b>
+    <span>Veri Seti Linki</span><b>https://github.com/garythung/trashnet</b>
+  </div></div>
+  <div class="note"><b>Not:</b> Aynı gün sunum yapanlarla yöntem benzer olabilir, ama kod ve slaytlar kişiye özel olmalı. Kağıtta "akademik bütünlük" maddesi var.</div>
+</section>
+
+<section>
+  <h2>Yedek seçenek</h2>
+  <p><b>İşaret dili rakamları:</b> <a href="https://www.kaggle.com/datasets/ardamavi/sign-language-digits-dataset">Sign Language Digits Dataset</a> (Kaggle). Ankara Ayrancı Anadolu Lisesi öğrencileri hazırlamış, lisans CC BY-SA 4.0, 10 sınıf (0-9), 218 öğrenci × 10 örnek, yaklaşık 34 MB. Demosu en kolayı (yalnız el), ama fotoğrafların çekim koşulları yazılı değil.</p>
+</section>
+
+<footer>Kaynaklar: TrashNet GitHub README ve Hugging Face sayfası, Kaggle veri seti bilgileri. Hazırlanma: 27 Kasım 2026.</footer>
+
+</main>
+</body>
+</html>

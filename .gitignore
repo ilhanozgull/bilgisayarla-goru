@@ -1,0 +1,24 @@
+# Ham veri ve büyük dosyalar git'e girmez (UCI'dan yeniden indirilebilir)
+data/
+models/*.pth
+ciktilar/embeddings_*.npy
+ciktilar/embeddings_*.txt
+ciktilar/klasik_oznitelikler/
+
+# Ortam
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.idea/
+
+# Hocanın ve sınıfın belgeleri (paylaşılmaz)
+paylaş.docx
+Sunum Listesi.docx
+örnek1.pdf
+örnek2.pdf
+
+# Alt klasör ortamları ve araç ayarları
+**/.venv/
+**/node_modules/
+.claude/
+mobil/.git_expo_yedek/

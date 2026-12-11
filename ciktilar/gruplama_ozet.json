@@ -1,0 +1,124 @@
+{
+  "tarih": "2026-11-28 17:48",
+  "ortam": "yerel",
+  "surumler": {
+    "python": "3.14.6",
+    "torch": "2.12.1+cpu",
+    "numpy": "2.5.0",
+    "pandas": "3.0.6"
+  },
+  "model": "torchvision MobileNetV2 IMAGENET1K_V2 (sınıflandırma katmanı çıkarıldı, 1280 boyut)",
+  "kurallar": {
+    "T_YUKSEK": 0.88,
+    "T_ARDISIK": 0.7,
+    "K_ARDISIK": 3,
+    "T_YAKIN": 0.83,
+    "K_YAKIN": 50
+  },
+  "bolme": {
+    "yontem": "grup_bolme: açgözlü, grup bazlı, sınıf oranlarını koruyan (sürümden bağımsız)",
+    "oranlar": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "seed": 42
+  },
+  "referans_splits_ile_ayni": true,
+  "goruntu": 4752,
+  "grup_sayisi": 3169,
+  "coklu_grup_sayisi": 714,
+  "coklu_gruptaki_goruntu": 2297,
+  "en_buyuk_grup": 37,
+  "cift_kural1": 264,
+  "cift_kural1_farkli_sinif": 2,
+  "cift_kural2": 1778,
+  "cift_kural3": 248,
+  "dogrulanmis_ayni_yakalanan": "14/15",
+  "bolum_sayilari": {
+    "train": 3323,
+    "val": 715,
+    "test": 714
+  },
+  "sinif_bolum": {
+    "Cardboard": {
+      "train": 323,
+      "val": 69,
+      "test": 69
+    },
+    "Food Organics": {
+      "train": 287,
+      "val": 62,
+      "test": 62
+    },
+    "Glass": {
+      "train": 294,
+      "val": 63,
+      "test": 63
+    },
+    "Metal": {
+      "train": 552,
+      "val": 119,
+      "test": 119
+    },
+    "Miscellaneous Trash": {
+      "train": 346,
+      "val": 75,
+      "test": 74
+    },
+    "Paper": {
+      "train": 350,
+      "val": 75,
+      "test": 75
+    },
+    "Plastic": {
+      "train": 645,
+      "val": 138,
+      "test": 138
+    },
+    "Textile Trash": {
+      "train": 222,
+      "val": 48,
+      "test": 48
+    },
+    "Vegetation": {
+      "train": 304,
+      "val": 66,
+      "test": 66
+    }
+  },
+  "zemin_kume_merkezleri": [
+    -3.93,
+    41.09
+  ],
+  "sizinti": {
+    ">=0.95": {
+      "grup_bazli": 0,
+      "rastgele": 0
+    },
+    ">=0.9": {
+      "grup_bazli": 0,
+      "rastgele": 8
+    },
+    ">=0.85": {
+      "grup_bazli": 7,
+      "rastgele": 72
+    },
+    ">=0.8": {
+      "grup_bazli": 85,
+      "rastgele": 201
+    }
+  },
+  "farkli_sinif_ciftleri": [
+    [
+      "Paper/Paper_494.jpg",
+      "Plastic/Plastic_187.jpg",
+      0.8874
+    ],
+    [
+      "Paper/Paper_496.jpg",
+      "Plastic/Plastic_187.jpg",
+      0.8856
+    ]
+  ]
+}

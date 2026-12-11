@@ -1,0 +1,203 @@
+{
+  "root": "C:/Users/ilhan/AppData/Local/Temp/claude/207c128dd22c9ae8/fb5e3ac6-321b-43f4-b58f-381ab775ac28/scratchpad/dl_realwaste/extracted/realwaste-main/RealWaste",
+  "n_images_ok": 4752,
+  "n_problems": 0,
+  "problems": [],
+  "non_image_files": [],
+  "n_non_image_files": 0,
+  "classes": {
+    "Cardboard": 461,
+    "Food Organics": 411,
+    "Glass": 420,
+    "Metal": 790,
+    "Miscellaneous Trash": 495,
+    "Paper": 500,
+    "Plastic": 921,
+    "Textile Trash": 318,
+    "Vegetation": 436
+  },
+  "formats": {
+    "JPEG": 4752
+  },
+  "modes": {
+    "RGB": 4752
+  },
+  "sizes": [
+    [
+      "524x524",
+      4752
+    ]
+  ],
+  "n_distinct_sizes": 1,
+  "extensions": {
+    ".jpg": 4752
+  },
+  "gray_images": 0,
+  "with_exif": 0,
+  "exif_tags_top": [],
+  "make_model": [],
+  "with_datetime": 0,
+  "software": [],
+  "icc": 0,
+  "progressive": 0,
+  "jpeg_quality": {
+    "p0": 95.0,
+    "p1": 95.0,
+    "p5": 95.0,
+    "p25": 95.0,
+    "p50": 95.0,
+    "p75": 95.0,
+    "p95": 95.0,
+    "p99": 95.0,
+    "p100": 95.0,
+    "mean": 95.0
+  },
+  "bytes": {
+    "p0": 48835.0,
+    "p1": 69830.1,
+    "p5": 86388.1,
+    "p25": 113532.75,
+    "p50": 136988.0,
+    "p75": 178184.75,
+    "p95": 215659.85,
+    "p99": 232593.96,
+    "p100": 248649.0,
+    "mean": 144846.038
+  },
+  "brightness": {
+    "p0": 109.62,
+    "p1": 127.611,
+    "p5": 138.61,
+    "p25": 150.368,
+    "p50": 157.115,
+    "p75": 164.29,
+    "p95": 171.825,
+    "p99": 176.764,
+    "p100": 186.67,
+    "mean": 156.62
+  },
+  "contrast": {
+    "p0": 15.68,
+    "p1": 18.98,
+    "p5": 22.44,
+    "p25": 31.828,
+    "p50": 39.485,
+    "p75": 48.912,
+    "p95": 65.294,
+    "p99": 75.054,
+    "p100": 92.59,
+    "mean": 41.15
+  },
+  "lap_var": {
+    "p0": 96.98,
+    "p1": 252.445,
+    "p5": 442.206,
+    "p25": 1113.183,
+    "p50": 2613.075,
+    "p75": 6209.915,
+    "p95": 17399.233,
+    "p99": 27069.888,
+    "p100": 44616.75,
+    "mean": 5034.342
+  },
+  "noise_sigma": {
+    "p0": 0.797,
+    "p1": 1.488,
+    "p5": 2.262,
+    "p25": 4.51,
+    "p50": 7.109,
+    "p75": 12.57,
+    "p95": 26.144,
+    "p99": 34.502,
+    "p100": 48.023,
+    "mean": 10.063
+  },
+  "clip_dark_gt5pct": 37,
+  "clip_bright_gt5pct": 0,
+  "exact_dup_groups": 0,
+  "per_class_quality": {
+    "Cardboard": {
+      "n": 461,
+      "brightness_med": 155.8,
+      "lap_var_med": 2296.5,
+      "noise_med": 5.48,
+      "num_min": 1,
+      "num_max": 461,
+      "num_missing": 0
+    },
+    "Food Organics": {
+      "n": 411,
+      "brightness_med": 154.8,
+      "lap_var_med": 3924.3,
+      "noise_med": 10.99,
+      "num_min": 1,
+      "num_max": 411,
+      "num_missing": 0
+    },
+    "Glass": {
+      "n": 420,
+      "brightness_med": 158.2,
+      "lap_var_med": 747.3,
+      "noise_med": 3.61,
+      "num_min": 1,
+      "num_max": 420,
+      "num_missing": 0
+    },
+    "Metal": {
+      "n": 790,
+      "brightness_med": 154.8,
+      "lap_var_med": 1895.1,
+      "noise_med": 5.24,
+      "num_min": 1,
+      "num_max": 790,
+      "num_missing": 0
+    },
+    "Miscellaneous Trash": {
+      "n": 495,
+      "brightness_med": 164.2,
+      "lap_var_med": 2500.6,
+      "noise_med": 7.86,
+      "num_min": 1,
+      "num_max": 495,
+      "num_missing": 0
+    },
+    "Paper": {
+      "n": 500,
+      "brightness_med": 153.3,
+      "lap_var_med": 2458.3,
+      "noise_med": 6.23,
+      "num_min": 1,
+      "num_max": 500,
+      "num_missing": 0
+    },
+    "Plastic": {
+      "n": 921,
+      "brightness_med": 155.5,
+      "lap_var_med": 2357.4,
+      "noise_med": 7.11,
+      "num_min": 1,
+      "num_max": 921,
+      "num_missing": 0
+    },
+    "Textile Trash": {
+      "n": 318,
+      "brightness_med": 157.7,
+      "lap_var_med": 2118.9,
+      "noise_med": 7.08,
+      "num_min": 1,
+      "num_max": 318,
+      "num_missing": 0
+    },
+    "Vegetation": {
+      "n": 436,
+      "brightness_med": 164.4,
+      "lap_var_med": 12976.3,
+      "noise_med": 23.26,
+      "num_min": 1,
+      "num_max": 436,
+      "num_missing": 0
+    }
+  },
+  "exact_dup_examples": [],
+  "exact_dup_cross_class": 0
+}

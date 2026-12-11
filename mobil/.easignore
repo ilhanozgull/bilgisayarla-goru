@@ -1,0 +1,9 @@
+# Expo bulut derlemesine gönderilmeyecekler
+node_modules/
+.git/
+.claude/
+.expo/
+dist/
+android/
+ios/
+*.jks
