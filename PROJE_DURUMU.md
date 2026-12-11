@@ -154,7 +154,7 @@ Neden sunucu değil: Hugging Face Docker/Gradio Space'leri 2026 ortasından beri
 - Fotoğraf kaynağı seçmeli: "Fotoğraf yükle / çek" (telefonda arka kamerayı da açar) ya da "Canlı kamera" (yalnız seçilince izin ister).
 - `web/test_web.py` (Streamlit AppTest, tarayıcısız): boş sayfa, bozuk dosya hatası, canlı kamera, 18 test görüntüsü → 17/18 (telefon uygulamasının beklenen sonucuyla aynı; tek hata cardboard_29).
 - Yerelde Streamlit 1.68 ile açılıp görüntüsü kontrol edildi.
-- **Yayında (11 Aralık):** https://atik-ayristirma.streamlit.app (Streamlit Community Cloud, depo `ilhanozgull/bilgisayarla-goru`, dal `main`, ana dosya `web/streamlit_app.py`, Python 3.13). Depo özel olduğu için Streamlit'e GitHub'da özel depo izni verildi. Tema ayarı depo kökündeki `.streamlit/config.toml`'dan okunuyor (Cloud yalnız kökü okur).
+- **Yayında (11 Aralık):** https://atik-ayristirma.streamlit.app (Streamlit Community Cloud, depo `ilhanozgull/bilgisayarla-goru`, dal `main`, ana dosya `web/streamlit_app.py`, Python 3.13). Depo özel olduğu için Streamlit'e GitHub'da özel depo izni verildi. Uygulama herkese açık yapıldı (Share > Make this app public); depo özel kalıyor. Tema ayarı depo kökündeki `.streamlit/config.toml`'dan okunuyor (Cloud yalnız kökü okur).
 - Bulutta deneme: Glass_115 → Cam %100, hazırlama 48 ms, model 142 ms.
 - 12 saat ziyaret olmazsa uyur; sunumdan önce açıp uyandırmak gerekir.
 
