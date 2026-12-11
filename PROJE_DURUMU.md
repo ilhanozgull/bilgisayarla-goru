@@ -146,13 +146,17 @@ Neden sunucu değil: Hugging Face Docker/Gradio Space'leri 2026 ortasından beri
 - **İlk APK (5 Aralık):** Expo projesi `@ilhanozgull/atik-ayristirma`, profil `apk` (`eas.json`), yalnız ARM işlemciler (armeabi-v7a, arm64-v8a). Derleme 8 dakika, 117 MB. İndirme: https://expo.dev/artifacts/eas/no46IJ5OFKvpvFYHBNjIU3ZuLbP0-jy-v3ZfJXPOByQ.apk · Derleme sayfası: https://expo.dev/accounts/ilhanozgull/projects/atik-ayristirma/builds/37db847e-e7ce-4887-bf48-e19187fbf0d6
 - Yeni derleme: `mobil` klasöründe `$env:EAS_NO_VCS=1; npx.cmd eas-cli@latest build -p android --profile apk`
 - 11 Aralık: 1.0.0 bir arkadaşın Android telefonunda denendi, gerçek nesneleri iyi tanıyor; Bilgi sekmesindeki cihaz testi hata verdi. Sürüm 1.0.1 (versionCode 2) cihaz testi olmadan yeniden derlendi.
+- **APK 1.0.1:** https://expo.dev/accounts/ilhanozgull/projects/atik-ayristirma/builds/4dce8edd-d58f-4a78-a2a4-9a802da0ee78
 
 ### Web demosu (5 Aralık, yerelde hazır)
 
 - `web/`: `streamlit_app.py` (sunucudaki PIL ön işlemesi), `model/` (TFLite + etiketler), `requirements.txt`, `.streamlit/config.toml` (yeşil tema), `README.md`.
 - Fotoğraf kaynağı seçmeli: "Fotoğraf yükle / çek" (telefonda arka kamerayı da açar) ya da "Canlı kamera" (yalnız seçilince izin ister).
 - `web/test_web.py` (Streamlit AppTest, tarayıcısız): boş sayfa, bozuk dosya hatası, canlı kamera, 18 test görüntüsü → 17/18 (telefon uygulamasının beklenen sonucuyla aynı; tek hata cardboard_29).
-- Yerelde Streamlit 1.68 ile açılıp görüntüsü kontrol edildi. Yayın için Streamlit Community Cloud girişi gerekiyor (İlhan); ana dosya yolu `web/streamlit_app.py`.
+- Yerelde Streamlit 1.68 ile açılıp görüntüsü kontrol edildi.
+- **Yayında (11 Aralık):** https://atik-ayristirma.streamlit.app (Streamlit Community Cloud, depo `ilhanozgull/bilgisayarla-goru`, dal `main`, ana dosya `web/streamlit_app.py`, Python 3.13). Depo özel olduğu için Streamlit'e GitHub'da özel depo izni verildi. Tema ayarı depo kökündeki `.streamlit/config.toml`'dan okunuyor (Cloud yalnız kökü okur).
+- Bulutta deneme: Glass_115 → Cam %100, hazırlama 48 ms, model 142 ms.
+- 12 saat ziyaret olmazsa uyur; sunumdan önce açıp uyandırmak gerekir.
 
 ### GitHub (11 Aralık)
 
