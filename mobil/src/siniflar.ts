@@ -21,14 +21,15 @@ export const SINIFLAR: Sinif[] = [
   { ad: 'Vegetation', tr: 'Bitki', kutu: 'Kahverengi', kutuRenk: '#7A4E2D', ipucu: 'Yaprak, çim ve dallar organik atık kutusuna.' },
 ];
 
-/** 04 defterinde seçilen eşik: tahminlerin %91'i üstünde kalıyor, onların doğruluğu %93. */
+/** Güven eşiği (v3, RealWaste testi): tahminlerin %89'u üstünde kalıyor, onların doğruluğu %95. */
 export const GUVEN_ESIGI = 0.6;
 
+/** v3 modeli (06 defteri): RealWaste + ek veri setleri + telefon fotoğraflarıyla eğitildi. */
 export const MODEL_BILGISI = {
   ad: 'ConvNeXtTiny + EfficientNetV2B0 topluluğu',
   dosya: 'model_float16.tflite (68 MB)',
-  testDogruluk: 0.895,
-  testMacroF1: 0.9,
+  testDogruluk: 0.889,
+  testMacroF1: 0.893,
   girdi: '224 × 224 RGB, 0-255 (normalizasyon modelin içinde)',
   testGoruntusu: 714,
 };

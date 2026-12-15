@@ -1,0 +1,27 @@
+no,nesne,gercek,ilk_tahmin,emin
+1,föydeki belge,Kağıt,Kağıt,1
+2,kol saati,—,Karton,0
+3,kol saati,—,Karton,1
+4,metal parça,Metal,Diğer çöp,0
+5,kol saati,—,Tekstil,0
+6,poşet,Plastik,Plastik,1
+7,poşet,Plastik,Kağıt,1
+8,kol saati,—,Diğer çöp,1
+9,içi dolu poşet,—,Plastik,0
+10,defter,Kağıt,Kağıt,1
+11,süt kutusu,Karton,Kağıt,1
+12,buruşuk kağıt ambalaj,Kağıt,Kağıt,1
+13,deri eşya köşesi,—,Karton,0
+14,rulo kağıt,Kağıt,Kağıt,0
+15,banknot,Kağıt,Kağıt,1
+16,kitap,Kağıt,Kağıt,1
+17,radyatör vanası,Plastik,Plastik,0
+18,süt kutusu,Karton,Kağıt,1
+19,kitap sayfası,Kağıt,Kağıt,1
+20,pet şişe,Plastik,Plastik,1
+21,kumaş,Tekstil,Tekstil,1
+22,radyatör,—,Metal,0
+23,siyah kumaş,Tekstil,Diğer çöp,0
+24,plastik tahta silgisi,Plastik,Plastik,0
+25,beyaz plastik kutu,Plastik,Metal,1
+26,peçete,Kağıt,Kağıt,1

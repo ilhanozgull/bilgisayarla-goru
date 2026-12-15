@@ -1,0 +1,107 @@
+{
+  "eski": {
+    "n": 47,
+    "nesne": 24,
+    "dogruluk": 0.3617021276595745,
+    "nesne_basina": 0.5163690476190476,
+    "kutu_dogrulugu": 0.6382978723404256,
+    "emin_orani": 0.6808510638297872,
+    "emin_olanlarda_dogruluk": 0.46875,
+    "emin_ve_yanlis": 17,
+    "ambalaj_haric": {
+      "n": 39,
+      "dogruluk": 0.41025641025641024,
+      "nesne_basina": 0.5782312925170068
+    },
+    "ambalaj": {
+      "n": 8,
+      "dogruluk": 0.125
+    },
+    "zemin": {
+      "dis_ahsap": 0.0,
+      "dis_mavi": 0.0,
+      "dis_plastik": 0.375,
+      "masa": 0.3333333333333333,
+      "ortu": 1.0,
+      "yer": 0.5555555555555556
+    },
+    "sinif": {
+      "Karton": "6/15",
+      "Cam": "2/2",
+      "Diğer çöp": "1/1",
+      "Kağıt": "2/4",
+      "Plastik": "5/16",
+      "Bitki": "1/9"
+    }
+  },
+  "v2": {
+    "n": 47,
+    "nesne": 24,
+    "dogruluk": 0.46808510638297873,
+    "nesne_basina": 0.5744047619047619,
+    "kutu_dogrulugu": 0.723404255319149,
+    "emin_orani": 0.6170212765957447,
+    "emin_olanlarda_dogruluk": 0.6551724137931034,
+    "emin_ve_yanlis": 10,
+    "ambalaj_haric": {
+      "n": 39,
+      "dogruluk": 0.5128205128205128,
+      "nesne_basina": 0.6326530612244897
+    },
+    "ambalaj": {
+      "n": 8,
+      "dogruluk": 0.25
+    },
+    "zemin": {
+      "dis_ahsap": 0.0,
+      "dis_mavi": 0.0,
+      "dis_plastik": 0.375,
+      "masa": 0.5416666666666666,
+      "ortu": 1.0,
+      "yer": 0.5555555555555556
+    },
+    "sinif": {
+      "Karton": "7/15",
+      "Cam": "2/2",
+      "Diğer çöp": "1/1",
+      "Kağıt": "2/4",
+      "Plastik": "9/16",
+      "Bitki": "1/9"
+    }
+  },
+  "v3": {
+    "n": 47,
+    "nesne": 24,
+    "dogruluk": 0.6382978723404256,
+    "nesne_basina": 0.6984126984126985,
+    "kutu_dogrulugu": 0.851063829787234,
+    "emin_orani": 0.7021276595744681,
+    "emin_olanlarda_dogruluk": 0.7272727272727273,
+    "emin_ve_yanlis": 9,
+    "ambalaj_haric": {
+      "n": 39,
+      "dogruluk": 0.6153846153846154,
+      "nesne_basina": 0.7029478458049887
+    },
+    "ambalaj": {
+      "n": 8,
+      "dogruluk": 0.75
+    },
+    "zemin": {
+      "dis_ahsap": 0.25,
+      "dis_mavi": 0.0,
+      "dis_plastik": 0.375,
+      "masa": 0.6666666666666666,
+      "ortu": 1.0,
+      "yer": 1.0
+    },
+    "sinif": {
+      "Karton": "8/15",
+      "Cam": "2/2",
+      "Diğer çöp": "1/1",
+      "Kağıt": "2/4",
+      "Plastik": "14/16",
+      "Bitki": "3/9"
+    }
+  }
+}

@@ -3,8 +3,9 @@
 1) Boş sayfa hatasız açılıyor mu?
 2) Bozuk dosyada anlaşılır hata veriyor mu?
 3) Kamera girişi çalışıyor mu?
-4) Uygulamaya gömülü 18 test görüntüsünün hepsi dosya yüklemeyle sınıflandırılıyor mu?
+4) Test bölümünden 18 görüntünün (her sınıftan 2, tohum 42 ile seçilmişti) hepsi dosya yüklemeyle sınıflandırılıyor mu?
 
+Görüntüler data/realwaste klasöründen okunur (git'e girmez, 01 defteri indirir).
 Çalıştırma (DersProje klasöründen): sunucu\\.venv\\Scripts\\python.exe web\\test_web.py
 """
 
@@ -17,7 +18,12 @@ from streamlit.testing.v1 import AppTest
 
 KOK = Path(__file__).resolve().parent
 UYGULAMA = str(KOK / "streamlit_app.py")
-TEST_DIR = KOK.parent / "mobil" / "assets" / "test"
+VERI_DIR = KOK.parent / "data" / "realwaste" / "RealWaste"
+ORNEKLER = {
+    "Cardboard": (83, 29), "Food Organics": (307, 141), "Glass": (129, 115), "Metal": (136, 642),
+    "Miscellaneous Trash": (120, 455), "Paper": (89, 373), "Plastic": (40, 39),
+    "Textile Trash": (16, 83), "Vegetation": (172, 415),
+}
 BILGI = json.loads((KOK / "model" / "model_bilgisi.json").read_text(encoding="utf-8"))
 TR = {s["ad"]: s["tr"] for s in BILGI["siniflar"]}
 
@@ -50,7 +56,7 @@ print("2) Bozuk dosya: anlaşılır hata gösterildi")
 at = yeni()
 assert not at.get("camera_input"), "Canlı kamera seçilmeden açılmamalı"
 at.segmented_control(key="kaynak").set_value("🎥 Canlı kamera").run()
-cam = (TEST_DIR / "glass_115.jpg").read_bytes()
+cam = (VERI_DIR / "Glass" / "Glass_115.jpg").read_bytes()
 at.camera_input(key="kamera").upload("kamera.jpg", cam, "image/jpeg").run()
 assert not at.exception, at.exception
 metin = sayfa_metni(at)
@@ -58,12 +64,11 @@ assert "Cam" in metin, "Kamera fotoğrafı için sonuç görünmedi"
 print("3) Kamera girişi: Cam fotoğrafı -> sonuç gösterildi")
 
 # 4) 18 test görüntüsü
-kaynak = (KOK.parent / "mobil" / "src" / "testGoruntuleri.ts").read_text(encoding="utf-8")
-ogeler = re.findall(r"ad: '([^']+)', sinif: '([^']+)'", kaynak)
+ogeler = [(f"{sinif}_{no}.jpg", sinif) for sinif, nolar in ORNEKLER.items() for no in nolar]
 dogru = 0
 for ad, sinif in ogeler:
     at = yeni()
-    at.file_uploader(key="dosya").upload(ad, (TEST_DIR / ad).read_bytes(), "image/jpeg").run()
+    at.file_uploader(key="dosya").upload(ad, (VERI_DIR / sinif / ad).read_bytes(), "image/jpeg").run()
     assert not at.exception, (ad, at.exception)
     metin = sayfa_metni(at)
     # Emin olunan tahminde sınıf adı büyük yazıyla, emin değilse uyarıda "En yakın tahmin X" olarak geçer

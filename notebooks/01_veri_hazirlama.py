@@ -571,7 +571,7 @@ cift_paftasi([("1-6", ornekler[:6]), ("7-12", ornekler[6:12])], "grup_bolme_kala
 # ## 11) Kaydet
 # `splits.csv` sonraki defterlerin girdisi. Eğitim, doğrulama ve test setleri bu dosyadan okunur.
 #
-# Ekipte herkes **aynı** `splits.csv` dosyasını kullanmalı. Projede üretilmiş dosyayı Drive'daki `DersProje/ciktilar` klasörüne koyarsanız defter yeni sonucu onunla karşılaştırır:
+# Bütün defterler **aynı** `splits.csv` dosyasını kullanmalı. Projede üretilmiş dosyayı Drive'daki `DersProje/ciktilar` klasörüne koyarsanız defter yeni sonucu onunla karşılaştırır:
 # - Birebir aynıysa dosyaya dokunmaz.
 # - Fark çıkarsa var olan dosyayı korur, yeni sonucu `splits_yeni.csv` olarak yazar.
 #

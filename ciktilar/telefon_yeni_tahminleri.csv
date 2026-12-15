@@ -1,0 +1,48 @@
+dosya,gercek,eski_tahmin,eski_guven,v2_tahmin,v2_guven,v3_tahmin,v3_guven
+plastik/telefon_kilifi_masa_1.jpeg,Plastik,Metal,0.513,Plastik,0.374,Plastik,0.56
+plastik/telefon_kilifi_masa_2.jpeg,Plastik,Metal,0.483,Plastik,0.499,Plastik,0.785
+plastik/ambalajli_seker_masa_1.jpeg,Plastik,Diğer çöp,0.414,Cam,0.375,Yemek atığı,0.325
+plastik/telefon_kilifi_masa_3.jpeg,Plastik,Metal,0.447,Plastik,0.274,Plastik,0.506
+karton/ilac_kutusu_flextra_masa_1.jpeg,Karton,Kağıt,0.992,Kağıt,0.994,Kağıt,0.59
+karton/ilac_kutusu_flextra_masa_2.jpeg,Karton,Kağıt,0.978,Kağıt,0.965,Kağıt,0.792
+karton/ilac_kutusu_flextra_masa_3.jpeg,Karton,Kağıt,0.858,Kağıt,0.891,Karton,0.557
+plastik/pet_sise_fatsu_masa_1.jpeg,Plastik,Plastik,0.82,Plastik,0.999,Plastik,1.0
+plastik/bal_sisesi_masa_1.jpeg,Plastik,Plastik,0.823,Plastik,0.873,Plastik,0.97
+cam/tursu_kavanozu_masa_1.jpeg,Cam,Cam,0.998,Cam,0.982,Cam,0.951
+cam/tursu_kavanozu_ortu_1.jpeg,Cam,Cam,0.778,Cam,0.672,Cam,0.706
+plastik/ambalajli_seker_masa_2.jpeg,Plastik,Yemek atığı,0.493,Yemek atığı,0.824,Yemek atığı,0.865
+plastik/pet_sise_kardag_masa_1.jpeg,Plastik,Plastik,0.919,Plastik,1.0,Plastik,1.0
+plastik/saklama_kabi_masa_1.jpeg,Plastik,Plastik,0.455,Metal,0.867,Plastik,0.535
+plastik/saklama_kabi_masa_2.jpeg,Plastik,Diğer çöp,0.556,Plastik,0.791,Plastik,0.862
+karton/koli_acik_yer_1.jpeg,Karton,Karton,0.996,Karton,0.911,Karton,0.985
+karton/koli_1_yer_1.jpeg,Karton,Karton,0.995,Karton,0.964,Karton,0.997
+karton/koli_2_yer_1.jpeg,Karton,Karton,0.994,Karton,0.98,Karton,0.996
+karton/sut_kutusu_yer_1.jpeg,Karton,Karton,0.567,Karton,0.84,Karton,0.981
+diger/keceli_kalem_masa_1.jpeg,Diğer çöp,Diğer çöp,0.812,Diğer çöp,0.804,Diğer çöp,0.894
+karton/sut_kutusu_masa_1.jpeg,Karton,Kağıt,0.495,Plastik,0.367,Plastik,0.903
+karton/sut_kutusu_masa_2.jpeg,Karton,Kağıt,0.997,Kağıt,0.572,Kağıt,0.489
+karton/sut_kutusu_masa_3.jpeg,Karton,Kağıt,0.974,Kağıt,0.7,Plastik,0.635
+karton/sut_kutusu_masa_4.jpeg,Karton,Kağıt,0.992,Kağıt,0.902,Plastik,0.641
+karton/sut_kutusu_masa_5.jpeg,Karton,Kağıt,0.499,Karton,0.668,Karton,0.845
+kagit/brosur_pru_masa_1.jpeg,Kağıt,Kağıt,0.995,Kağıt,0.999,Kağıt,0.997
+kagit/brosur_yks_masa_1.jpeg,Kağıt,Kağıt,0.999,Kağıt,0.997,Kağıt,0.997
+plastik/ambalaj_alfabe_yer_1.jpeg,Plastik,Plastik,0.744,Plastik,0.687,Plastik,0.996
+karton/sut_kutusu_yer_2.jpeg,Karton,Plastik,0.374,Kağıt,0.37,Karton,0.774
+plastik/ambalaj_alfabe_masa_1.jpeg,Plastik,Metal,0.42,Plastik,0.699,Plastik,0.937
+plastik/ambalaj_alfabe_masa_2.jpeg,Plastik,Karton,0.499,Kağıt,0.466,Plastik,0.89
+plastik/ambalaj_alfabe_yer_2.jpeg,Plastik,Karton,0.601,Diğer çöp,0.817,Plastik,0.928
+bitki/yaprak_sari_dis_plastik_1.jpeg,Bitki,Diğer çöp,0.638,Yemek atığı,0.899,Yemek atığı,0.898
+bitki/yaprak_sari_dis_ahsap_1.jpeg,Bitki,Yemek atığı,0.618,Yemek atığı,0.996,Yemek atığı,0.989
+bitki/yaprak_turuncu_dis_plastik_1.jpeg,Bitki,Diğer çöp,0.614,Diğer çöp,0.472,Bitki,0.415
+bitki/yaprak_turuncu_dis_ahsap_1.jpeg,Bitki,Diğer çöp,0.701,Diğer çöp,0.567,Bitki,0.274
+bitki/yaprak_cinar_dis_plastik_1.jpeg,Bitki,Bitki,0.861,Bitki,0.712,Bitki,0.637
+bitki/yaprak_cinar_dis_ahsap_1.jpeg,Bitki,Diğer çöp,0.78,Diğer çöp,0.545,Kağıt,0.608
+bitki/yaprak_kahve_dis_plastik_1.jpeg,Bitki,Yemek atığı,0.482,Yemek atığı,0.555,Yemek atığı,0.548
+bitki/yaprak_kahve_dis_ahsap_1.jpeg,Bitki,Diğer çöp,0.76,Tekstil,0.36,Yemek atığı,0.467
+bitki/yaprak_5_dis_mavi_1.jpeg,Bitki,Yemek atığı,0.476,Diğer çöp,0.488,Yemek atığı,0.695
+karton/cikolatali_sut_kutusu_dis_plastik_1.jpeg,Karton,Karton,0.976,Karton,0.929,Karton,0.992
+karton/cikolatali_sut_kutusu_dis_plastik_2.jpeg,Karton,Karton,0.618,Karton,0.666,Plastik,0.552
+kagit/kagit_bardak_dis_plastik_1.jpeg,Kağıt,Karton,0.8,Karton,0.474,Karton,0.552
+kagit/kagit_bardak_dis_plastik_2.jpeg,Kağıt,Karton,0.624,Karton,0.34,Karton,0.52
+plastik/ambalaj_eti_yer_1.jpeg,Plastik,Karton,0.627,Kağıt,0.465,Plastik,0.82
+plastik/ambalaj_eti_yer_2.jpeg,Plastik,Karton,0.803,Kağıt,0.329,Plastik,0.804

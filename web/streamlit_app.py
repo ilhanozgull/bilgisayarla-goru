@@ -1,8 +1,8 @@
 """Atık Ayrıştırma: web demosu (Streamlit).
 
-Telefondaki uygulamayla aynı model: ConvNeXtTiny + EfficientNetV2B0 topluluğu (TFLite float16).
+Telefondaki uygulamayla aynı model: ConvNeXtTiny + EfficientNetV2B0 topluluğu, v3 (TFLite float16).
 Ön işleme sunucudakiyle aynı (sunucu/app.py): EXIF yönü, ortadan kare kırpma, 224x224 bilinear,
-0-255 float32. Bu yöntem 714 test görüntüsünde %88,9 doğruluk verdi.
+0-255 float32. Bu yöntem 714 test görüntüsünde %88,7 doğruluk verdi (v3; Colab 0,889).
 
 Yerelde: streamlit run streamlit_app.py
 """
@@ -145,10 +145,11 @@ with st.expander("Model ve yöntem hakkında"):
     st.markdown(f"""
 - **Model:** ConvNeXtTiny + EfficientNetV2B0 topluluğu (iki ağın olasılık ortalaması), TFLite float16, 68 MB.
 - **Test sonucu:** doğruluk %{BILGI['test']['dogruluk'] * 100:.1f}, macro F1 {BILGI['test']['macro_f1']:.3f} (714 test görüntüsü, eğitimde hiç kullanılmadı).
-- **Seçim:** 5 model (MobileNetV2, MobileNetV3, EfficientNetV2B0, DenseNet121, ConvNeXtTiny) ve hibritler aynı koşullarda yarıştı; kazanan doğrulama setine göre seçildi.
+- **Seçim:** 5 model (MobileNetV2, MobileNetV3, EfficientNetV2B0, DenseNet121, ConvNeXtTiny) ve hibritler aynı koşullarda yarıştı; kazanan doğrulama setine göre seçildi. Sonra bu topluluk ek veriyle yeniden eğitildi (v3).
+- **Neden yeniden eğitildi:** yalnız RealWaste'le eğitilen model evde çekilen fotoğraflarda zayıftı. Ek veriyle eğitilen v3, eğitimde kullanılmayan 47 ev fotoğrafında doğruluğu %36'dan %64'e çıkardı (küçük bir test, yön gösterir).
 - **Ön işleme:** fotoğraf ortadan kare kırpılır, 224×224'e küçültülür; normalizasyon modelin içindedir.
-- **Güven eşiği %{ESIK * 100:.0f}:** test setinde tahminlerin %91'i eşiğin üstünde, bunların doğruluğu %93.
-- **Veri seti:** RealWaste (UCI Machine Learning Repository), 4.752 fotoğraf, 9 sınıf, lisans CC BY-NC-SA 4.0.
+- **Güven eşiği %{ESIK * 100:.0f}:** test setinde eşiğin üstünde kalan tahmin oranı %{BILGI['guven_esigi_0_6']['kapsam'] * 100:.0f}, bunların doğruluğu %{BILGI['guven_esigi_0_6']['ustundekilerin_dogrulugu'] * 100:.0f}.
+- **Veri seti:** RealWaste (UCI Machine Learning Repository), 4.752 fotoğraf, 9 sınıf, lisans CC BY-NC-SA 4.0. Ek eğitim verisi: Garbage Dataset ve Recyclable and Household Waste (Kaggle, MIT), TACO (CC BY 4.0), telefonla çekilen fotoğraflar.
 - **Android uygulaması:** aynı model telefonun içinde, internetsiz çalışır.
 """)
 st.caption("Bilgisayarla Görü dersi projesi · Giresun Üniversitesi Bilgisayar Mühendisliği")

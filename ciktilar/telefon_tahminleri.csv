@@ -1,0 +1,104 @@
+dosya,gercek,eski_tahmin,eski_guven,yeni_tahmin,yeni_guven
+cam/parfum_sisesi_masa_1.jpeg,Cam,Plastik,0.844,Plastik,0.704
+cam/parfum_sisesi_masa_2.jpeg,Cam,Plastik,0.672,Plastik,0.852
+cam/parfum_sisesi_ortu_1.jpeg,Cam,Diğer çöp,0.363,Cam,0.661
+cam/surup_sisesi_masa_1.jpeg,Cam,Plastik,0.565,Plastik,0.851
+cam/surup_sisesi_masa_2.jpeg,Cam,Cam,0.55,Plastik,0.611
+cam/surup_sisesi_ortu_1.jpeg,Cam,Plastik,0.459,Plastik,0.617
+cam/surup_sisesi_ortu_2.jpeg,Cam,Plastik,0.709,Plastik,0.604
+diger/cakmak_masa_1.jpeg,Diğer çöp,Cam,0.514,Plastik,0.637
+diger/cakmak_ortu_1.jpeg,Diğer çöp,Diğer çöp,0.938,Diğer çöp,0.379
+diger/kalem_masa_1.jpeg,Diğer çöp,Diğer çöp,0.9,Diğer çöp,0.683
+diger/kalem_ortu_1.jpeg,Diğer çöp,Diğer çöp,0.972,Diğer çöp,0.459
+kagit/bloknot_masa_1.jpeg,Kağıt,Kağıt,0.952,Kağıt,0.991
+kagit/bloknot_ortu_1.jpeg,Kağıt,Kağıt,0.939,Kağıt,0.995
+kagit/pecete_masa_1.jpeg,Kağıt,Kağıt,0.937,Kağıt,0.99
+karton/ilac_kutusu_katarin_masa_1.jpeg,Karton,Karton,0.536,Kağıt,0.684
+karton/ilac_kutusu_katarin_masa_2.jpeg,Karton,Karton,0.598,Kağıt,0.677
+karton/ilac_kutusu_katarin_ortu_1.jpeg,Karton,Kağıt,0.997,Kağıt,0.971
+karton/ilac_kutusu_katarin_ortu_2.jpeg,Karton,Kağıt,0.996,Kağıt,0.974
+karton/ilac_kutusu_levopront_masa_1.jpeg,Karton,Kağıt,0.707,Kağıt,0.952
+karton/ilac_kutusu_levopront_masa_2.jpeg,Karton,Karton,0.534,Kağıt,0.828
+karton/ilac_kutusu_levopront_ortu_1.jpeg,Karton,Kağıt,0.997,Kağıt,0.91
+karton/ilac_kutusu_levopront_ortu_2.jpeg,Karton,Kağıt,0.912,Kağıt,0.769
+karton/ilac_kutusu_levopront_ortu_3.jpeg,Karton,Kağıt,0.997,Kağıt,0.978
+karton/ilac_kutusu_madecassol_masa_1.jpeg,Karton,Kağıt,0.639,Kağıt,0.499
+karton/ilac_kutusu_madecassol_ortu_1.jpeg,Karton,Kağıt,0.95,Kağıt,0.775
+karton/ilac_kutusu_madecassol_ortu_2.jpeg,Karton,Kağıt,0.861,Kağıt,0.921
+karton/ilac_kutusu_madecassol_ortu_3.jpeg,Karton,Kağıt,0.625,Kağıt,0.734
+karton/ilac_kutusu_parol_masa_1.jpeg,Karton,Karton,0.659,Kağıt,0.468
+karton/ilac_kutusu_parol_masa_2.jpeg,Karton,Kağıt,0.797,Kağıt,0.839
+karton/ilac_kutusu_parol_ortu_1.jpeg,Karton,Kağıt,0.998,Kağıt,0.997
+karton/ilac_kutusu_parol_ortu_2.jpeg,Karton,Kağıt,1.0,Kağıt,0.998
+karton/parfum_kutusu_masa_1.jpeg,Karton,Kağıt,0.737,Kağıt,0.839
+karton/parfum_kutusu_ortu_1.jpeg,Karton,Kağıt,0.834,Kağıt,0.963
+metal/sprey_deodorant_masa_1.jpeg,Metal,Metal,0.974,Plastik,0.54
+metal/sprey_deodorant_masa_2.jpeg,Metal,Metal,0.925,Plastik,0.651
+metal/sprey_deodorant_ortu_1.jpeg,Metal,Metal,0.809,Metal,0.612
+metal/sprey_deodorant_ortu_2.jpeg,Metal,Metal,0.772,Metal,0.7
+metal/tiras_kopugu_masa_1.jpeg,Metal,Metal,0.753,Metal,0.85
+metal/tiras_kopugu_masa_2.jpeg,Metal,Metal,0.999,Metal,0.99
+metal/tiras_kopugu_ortu_1.jpeg,Metal,Metal,0.976,Metal,0.849
+metal/tiras_kopugu_ortu_2.jpeg,Metal,Metal,0.979,Metal,0.822
+plastik/ambalaj_calis_masa_1.jpeg,Plastik,Karton,0.799,Diğer çöp,0.465
+plastik/ambalaj_calis_masa_2.jpeg,Plastik,Karton,0.809,Diğer çöp,0.511
+plastik/ambalaj_calis_ortu_1.jpeg,Plastik,Kağıt,0.511,Diğer çöp,0.384
+plastik/ambalaj_cips_masa_1.jpeg,Plastik,Kağıt,0.592,Plastik,0.661
+plastik/ambalaj_cips_masa_2.jpeg,Plastik,Karton,0.535,Plastik,0.38
+plastik/ambalaj_cips_ortu_1.jpeg,Plastik,Kağıt,0.475,Plastik,0.527
+plastik/ambalaj_cips_ortu_2.jpeg,Plastik,Kağıt,0.678,Tekstil,0.508
+plastik/ambalaj_haribo_masa_1.jpeg,Plastik,Karton,0.845,Karton,0.43
+plastik/ambalaj_haribo_ortu_1.jpeg,Plastik,Kağıt,0.636,Karton,0.49
+plastik/ambalaj_haribo_ortu_2.jpeg,Plastik,Kağıt,0.712,Karton,0.348
+plastik/ambalaj_kekstra_masa_1.jpeg,Plastik,Karton,0.741,Plastik,0.694
+plastik/ambalaj_kekstra_masa_2.jpeg,Plastik,Karton,0.732,Plastik,0.783
+plastik/ambalaj_kekstra_masa_3.jpeg,Plastik,Karton,0.916,Diğer çöp,0.402
+plastik/ambalaj_kekstra_masa_4.jpeg,Plastik,Karton,0.985,Diğer çöp,0.529
+plastik/ambalaj_kekstra_ortu_1.jpeg,Plastik,Karton,0.576,Karton,0.273
+plastik/ambalaj_kekstra_ortu_2.jpeg,Plastik,Kağıt,0.581,Plastik,0.419
+plastik/ambalaj_kekstra_ortu_3.jpeg,Plastik,Kağıt,0.727,Diğer çöp,0.499
+plastik/ambalaj_kekstra_ortu_4.jpeg,Plastik,Kağıt,0.706,Plastik,0.344
+plastik/ambalaj_kutla_masa_1.jpeg,Plastik,Karton,0.499,Diğer çöp,0.54
+plastik/ambalaj_kutla_ortu_1.jpeg,Plastik,Diğer çöp,0.856,Diğer çöp,0.501
+plastik/ambalaj_kutla_ortu_2.jpeg,Plastik,Diğer çöp,0.476,Diğer çöp,0.458
+plastik/ambalaj_luppo_masa_1.jpeg,Plastik,Karton,0.488,Kağıt,0.519
+plastik/ambalaj_luppo_ortu_1.jpeg,Plastik,Kağıt,0.888,Kağıt,0.523
+plastik/ambalaj_wapps_masa_1.jpeg,Plastik,Karton,0.804,Diğer çöp,0.483
+plastik/ambalaj_wapps_masa_2.jpeg,Plastik,Karton,0.737,Diğer çöp,0.392
+plastik/ambalaj_wapps_masa_3.jpeg,Plastik,Karton,0.659,Diğer çöp,0.314
+plastik/ambalaj_wapps_ortu_1.jpeg,Plastik,Kağıt,0.698,Kağıt,0.818
+plastik/ambalaj_wapps_ortu_2.jpeg,Plastik,Kağıt,0.615,Kağıt,0.659
+plastik/pet_sise_masa_1.jpeg,Plastik,Plastik,0.528,Plastik,0.997
+plastik/pet_sise_masa_2.jpeg,Plastik,Plastik,0.92,Plastik,1.0
+plastik/pet_sise_masa_3.jpeg,Plastik,Plastik,0.629,Plastik,1.0
+plastik/pet_sise_masa_4.jpeg,Plastik,Plastik,0.897,Plastik,1.0
+plastik/pet_sise_ortu_1.jpeg,Plastik,Plastik,0.909,Plastik,1.0
+plastik/pet_sise_ortu_2.jpeg,Plastik,Plastik,0.988,Plastik,1.0
+plastik/pet_sise_ortu_3.jpeg,Plastik,Plastik,0.992,Plastik,1.0
+plastik/sampuan_sisesi_masa_1.jpeg,Plastik,Kağıt,0.588,Plastik,0.979
+plastik/sampuan_sisesi_masa_2.jpeg,Plastik,Metal,0.524,Plastik,0.99
+plastik/sampuan_sisesi_ortu_1.jpeg,Plastik,Kağıt,0.504,Plastik,0.967
+plastik/sampuan_sisesi_ortu_2.jpeg,Plastik,Plastik,0.496,Plastik,0.978
+plastik/stick_deodorant_masa_1.jpeg,Plastik,Metal,0.67,Plastik,0.614
+plastik/stick_deodorant_masa_2.jpeg,Plastik,Metal,0.775,Metal,0.746
+plastik/stick_deodorant_masa_3.jpeg,Plastik,Metal,0.997,Metal,0.704
+plastik/stick_deodorant_ortu_1.jpeg,Plastik,Metal,0.99,Metal,0.71
+plastik/stick_deodorant_ortu_2.jpeg,Plastik,Metal,0.995,Metal,0.73
+tekstil/beyaz_tisort_masa_1.jpeg,Tekstil,Kağıt,0.586,Tekstil,0.473
+tekstil/beyaz_tisort_masa_2.jpeg,Tekstil,Kağıt,0.768,Diğer çöp,0.426
+tekstil/beyaz_tisort_ortu_1.jpeg,Tekstil,Diğer çöp,0.468,Tekstil,0.873
+tekstil/beyaz_tisort_ortu_2.jpeg,Tekstil,Kağıt,0.48,Tekstil,0.75
+tekstil/gri_kazak_masa_1.jpeg,Tekstil,Tekstil,0.97,Tekstil,1.0
+tekstil/gri_kazak_ortu_1.jpeg,Tekstil,Tekstil,0.987,Tekstil,0.997
+tekstil/kot_pantolon_masa_1.jpeg,Tekstil,Tekstil,0.785,Tekstil,0.997
+tekstil/kot_pantolon_ortu_1.jpeg,Tekstil,Tekstil,0.411,Tekstil,0.999
+tekstil/kot_pantolon_ortu_2.jpeg,Tekstil,Diğer çöp,0.519,Tekstil,0.999
+tekstil/siyah_giysi_masa_1.jpeg,Tekstil,Tekstil,0.497,Tekstil,0.998
+tekstil/siyah_giysi_ortu_1.jpeg,Tekstil,Diğer çöp,0.734,Tekstil,0.996
+tekstil/siyah_giysi_ortu_2.jpeg,Tekstil,Kağıt,0.453,Tekstil,0.851
+yemek/elma_masa_1.jpeg,Yemek atığı,Yemek atığı,0.652,Yemek atığı,0.979
+yemek/elma_ortu_1.jpeg,Yemek atığı,Diğer çöp,0.813,Yemek atığı,0.627
+yemek/mandalina_kabugu_masa_1.jpeg,Yemek atığı,Yemek atığı,0.577,Yemek atığı,0.624
+yemek/mandalina_kabugu_ortu_1.jpeg,Yemek atığı,Diğer çöp,0.82,Yemek atığı,0.678
+yemek/muz_kabugu_masa_1.jpeg,Yemek atığı,Yemek atığı,0.35,Yemek atığı,0.482
+yemek/muz_kabugu_ortu_1.jpeg,Yemek atığı,Diğer çöp,0.749,Yemek atığı,0.515

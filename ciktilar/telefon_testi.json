@@ -1,0 +1,68 @@
+{
+  "eski": {
+    "n": 103,
+    "nesne": 30,
+    "dogruluk": 0.33980582524271846,
+    "nesne_basina": 0.38166666666666665,
+    "kutu_dogrulugu": 0.4854368932038835,
+    "emin_orani": 0.6990291262135923,
+    "emin_olanlarda_dogruluk": 0.3472222222222222,
+    "emin_ve_yanlis": 47,
+    "ambalaj_haric": {
+      "n": 75,
+      "dogruluk": 0.4666666666666667,
+      "nesne_basina": 0.4978260869565217
+    },
+    "ambalaj": {
+      "n": 28,
+      "dogruluk": 0.0
+    },
+    "zemin": {
+      "masa": 0.43137254901960786,
+      "ortu": 0.25
+    },
+    "sinif": {
+      "Karton": "4/19",
+      "Yemek atığı": "3/6",
+      "Cam": "1/7",
+      "Metal": "8/8",
+      "Diğer çöp": "3/4",
+      "Kağıt": "3/3",
+      "Plastik": "8/44",
+      "Tekstil": "5/12"
+    }
+  },
+  "yeni": {
+    "n": 103,
+    "nesne": 30,
+    "dogruluk": 0.47572815533980584,
+    "nesne_basina": 0.5177777777777778,
+    "kutu_dogrulugu": 0.6601941747572816,
+    "emin_orani": 0.6893203883495146,
+    "emin_olanlarda_dogruluk": 0.5633802816901409,
+    "emin_ve_yanlis": 31,
+    "ambalaj_haric": {
+      "n": 75,
+      "dogruluk": 0.56,
+      "nesne_basina": 0.6210144927536232
+    },
+    "ambalaj": {
+      "n": 28,
+      "dogruluk": 0.25
+    },
+    "zemin": {
+      "masa": 0.45098039215686275,
+      "ortu": 0.5
+    },
+    "sinif": {
+      "Karton": "0/19",
+      "Yemek atığı": "6/6",
+      "Cam": "1/7",
+      "Metal": "6/8",
+      "Diğer çöp": "3/4",
+      "Kağıt": "3/3",
+      "Plastik": "19/44",
+      "Tekstil": "11/12"
+    }
+  }
+}

@@ -1,6 +1,9 @@
 # Ham veri ve büyük dosyalar git'e girmez (UCI'dan yeniden indirilebilir)
 data/
 models/*.pth
+models/v2/
+models/v3/
+models/eski/
 ciktilar/embeddings_*.npy
 ciktilar/embeddings_*.txt
 ciktilar/klasik_oznitelikler/

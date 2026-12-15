@@ -56,8 +56,13 @@ export function BilgiEkrani({ modelHali }: { modelHali: ModelHali }) {
       <Kart>
         <Baslik ikon="library" metin="Veri seti ve lisans" />
         <Text style={s.govde}>
-          RealWaste veri seti (UCI Machine Learning Repository): 4.752 gerçek atık fotoğrafı, 9 sınıf. Lisans CC BY-NC-SA
-          4.0. Bölme grup bazlı yapıldı: aynı nesnenin fotoğrafları hep aynı bölümde.
+          Ana veri seti RealWaste (UCI Machine Learning Repository): 4.752 gerçek atık fotoğrafı, 9 sınıf. Lisans CC BY-NC-SA
+          4.0. Bölme grup bazlı yapıldı: aynı nesnenin fotoğrafları hep aynı bölümde. Test doğruluğu RealWaste'in test
+          bölümündedir.
+        </Text>
+        <Text style={s.govde}>
+          Ev ortamındaki fotoğraflarda daha iyi çalışması için eğitime ek veri katıldı: Garbage Dataset ve Recyclable and
+          Household Waste (Kaggle, MIT), TACO (CC BY 4.0) ve telefonla çekilen fotoğraflar.
         </Text>
         <Text style={s.soluk}>Bilgisayarla Görü dersi projesi · Giresun Üniversitesi Bilgisayar Mühendisliği</Text>
       </Kart>
