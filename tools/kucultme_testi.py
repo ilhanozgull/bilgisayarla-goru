@@ -18,7 +18,10 @@ Android'in Bitmap.createScaledBitmap(..., filter=true) davranışı numpy ile ta
 edilir: piksel merkezli bilinear örnekleme, kenarda kenetleme, her adımdan sonra
 8 bite yuvarlama (Android her adımda 8 bitlik bitmap üretir).
 
-Çalıştırma: sunucu\\.venv\\Scripts\\python.exe tools\\kucultme_testi.py [adet]
+İlk koşu (5 Aralık) test setinde ve o günkü modelleydi (models/eski): ciktilar/kucultme_testi.json. Yöntem seçimi test setine
+dayanmasın diye 18 Aralık'ta v3 ile doğrulama setinde tekrarlandı: bolum=val cikti=kucultme_testi_dogrulama_v3.json
+
+Çalıştırma: sunucu\\.venv\\Scripts\\python.exe tools\\kucultme_testi.py [bolum=val] [cikti=ad.json] [adet=100]
 """
 
 import csv
@@ -32,6 +35,8 @@ from ai_edge_litert.interpreter import Interpreter
 from PIL import Image
 
 KOK = Path(__file__).resolve().parents[1]
+ARG = dict(a.split("=", 1) for a in sys.argv[1:])
+BOLUM, CIKTI = ARG.get("bolum", "test"), ARG.get("cikti", "kucultme_testi.json")
 GORUNTU = 224
 model = Interpreter(model_path=str(KOK / "sunucu" / "model" / "model_float16.tflite"), num_threads=4)
 model.allocate_tensors()
@@ -78,9 +83,9 @@ def tahmin(dizi: np.ndarray) -> int:
     return int(np.argmax(model.get_tensor(CIKIS["index"])[0]))
 
 
-satirlar = [s for s in csv.DictReader(open(KOK / "ciktilar" / "splits.csv", encoding="utf-8")) if s["bolum"] == "test"]
-if len(sys.argv) > 1:
-    satirlar = satirlar[: int(sys.argv[1])]
+satirlar = [s for s in csv.DictReader(open(KOK / "ciktilar" / "splits.csv", encoding="utf-8")) if s["bolum"] == BOLUM]
+if "adet" in ARG:
+    satirlar = satirlar[: int(ARG["adet"])]
 VARYANT = ["ref_pil", "dogrudan_524", "yarilama_524", "buyuk_pil", "buyuk_dogrudan", "buyuk_yarilama"]
 dogru = {v: 0 for v in VARYANT}
 t0 = time.time()
@@ -109,4 +114,4 @@ print("\nSONUÇ (doğruluk, n=%d):" % n)
 for v in VARYANT:
     print(f"  {v:15s} {sonuc[v]:.4f}")
 print("Yarılama zinciri örnekleri:", {k: yarilama_zinciri(k) for k in (524, 2096, 3024, 4000)})
-(KOK / "ciktilar" / "kucultme_testi.json").write_text(json.dumps({"n": n, "dogruluk": sonuc}, indent=2), encoding="utf-8")
+(KOK / "ciktilar" / CIKTI).write_text(json.dumps({"bolum": BOLUM, "n": n, "dogruluk": sonuc}, indent=2), encoding="utf-8")

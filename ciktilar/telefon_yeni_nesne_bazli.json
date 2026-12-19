@@ -1,0 +1,30 @@
+{
+  "fotograf": 47,
+  "nesne": 24,
+  "v3_v2": {
+    "fotograf": {
+      "yalniz_yeni_dogru": 9,
+      "yalniz_eski_dogru": 1,
+      "mcnemar_p": 0.0215
+    },
+    "nesne": {
+      "yeni_daha_iyi": 6,
+      "eski_daha_iyi": 1,
+      "esit": 17,
+      "isaret_testi_p": 0.125
+    }
+  },
+  "v3_eski": {
+    "fotograf": {
+      "yalniz_yeni_dogru": 14,
+      "yalniz_eski_dogru": 1,
+      "mcnemar_p": 0.001
+    },
+    "nesne": {
+      "yeni_daha_iyi": 7,
+      "eski_daha_iyi": 1,
+      "esit": 16,
+      "isaret_testi_p": 0.0703
+    }
+  }
+}

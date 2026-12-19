@@ -1,0 +1,21 @@
+{
+  "n": 103,
+  "telefon_ortalama_parlaklik": 98.9,
+  "realwaste_ortalama_parlaklik": 156.6,
+  "dogruluk": {
+    "eski": {
+      "özgün": 0.3398,
+      "parlaklık düzeltilmiş": 0.3398,
+      "ortadan %80 kırpılmış": 0.3204,
+      "ortadan %60 kırpılmış": 0.3786,
+      "parlaklık + %80 kırpma": 0.3398
+    },
+    "v2": {
+      "özgün": 0.4757,
+      "parlaklık düzeltilmiş": 0.4951,
+      "ortadan %80 kırpılmış": 0.5146,
+      "ortadan %60 kırpılmış": 0.466,
+      "parlaklık + %80 kırpma": 0.5146
+    }
+  }
+}

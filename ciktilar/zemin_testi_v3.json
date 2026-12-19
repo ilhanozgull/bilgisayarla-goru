@@ -1,0 +1,219 @@
+{
+  "n_test": 714,
+  "n_uygun": 689,
+  "ozgun_tum_test_dogruluk": 0.8865546218487395,
+  "kosullar": {
+    "ozgun": {
+      "dogruluk": 0.8853410740203193,
+      "ozgunle_ayni_tahmin": 1.0,
+      "emin_orani": 0.8940493468795355,
+      "emin_olanlarda_dogruluk": 0.9448051948051948,
+      "dogru_kaybi": 0,
+      "dogru_kazanci": 0,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.7846153846153846,
+        "Food Organics": 0.967741935483871,
+        "Glass": 0.9193548387096774,
+        "Metal": 0.8898305084745762,
+        "Miscellaneous Trash": 0.7746478873239436,
+        "Paper": 0.9594594594594594,
+        "Plastic": 0.8602941176470589,
+        "Textile Trash": 0.9787234042553191,
+        "Vegetation": 0.8888888888888888
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 135,
+        "Metal": 118,
+        "Paper": 76,
+        "Miscellaneous Trash": 68,
+        "Food Organics": 67,
+        "Glass": 62,
+        "Cardboard": 56,
+        "Vegetation": 54,
+        "Textile Trash": 53
+      }
+    },
+    "zemin_ton_degisik": {
+      "dogruluk": 0.8214804063860668,
+      "ozgunle_ayni_tahmin": 0.8795355587808418,
+      "emin_orani": 0.8026124818577649,
+      "emin_olanlarda_dogruluk": 0.8878842676311031,
+      "dogru_kaybi": 60,
+      "dogru_kazanci": 16,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.676923076923077,
+        "Food Organics": 0.8870967741935484,
+        "Glass": 0.8225806451612904,
+        "Metal": 0.8813559322033898,
+        "Miscellaneous Trash": 0.5915492957746479,
+        "Paper": 0.9054054054054054,
+        "Plastic": 0.8676470588235294,
+        "Textile Trash": 0.8936170212765957,
+        "Vegetation": 0.7962962962962963
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 153,
+        "Metal": 119,
+        "Paper": 78,
+        "Cardboard": 69,
+        "Food Organics": 68,
+        "Miscellaneous Trash": 56,
+        "Glass": 54,
+        "Textile Trash": 47,
+        "Vegetation": 45
+      }
+    },
+    "zemin_duz_gri": {
+      "dogruluk": 0.7387518142235123,
+      "ozgunle_ayni_tahmin": 0.7924528301886793,
+      "emin_orani": 0.7169811320754716,
+      "emin_olanlarda_dogruluk": 0.8562753036437247,
+      "dogru_kaybi": 113,
+      "dogru_kazanci": 12,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.6461538461538462,
+        "Food Organics": 0.9516129032258065,
+        "Glass": 0.3870967741935484,
+        "Metal": 0.8728813559322034,
+        "Miscellaneous Trash": 0.43661971830985913,
+        "Paper": 0.7432432432432432,
+        "Plastic": 0.8308823529411765,
+        "Textile Trash": 0.9361702127659575,
+        "Vegetation": 0.7037037037037037
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 170,
+        "Metal": 143,
+        "Food Organics": 86,
+        "Paper": 63,
+        "Cardboard": 61,
+        "Textile Trash": 55,
+        "Miscellaneous Trash": 44,
+        "Vegetation": 39,
+        "Glass": 28
+      }
+    },
+    "zemin_kahverengi": {
+      "dogruluk": 0.7329462989840348,
+      "ozgunle_ayni_tahmin": 0.7590711175616836,
+      "emin_orani": 0.6240928882438317,
+      "emin_olanlarda_dogruluk": 0.8372093023255814,
+      "dogru_kaybi": 128,
+      "dogru_kazanci": 23,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.6923076923076923,
+        "Food Organics": 0.9193548387096774,
+        "Glass": 0.2903225806451613,
+        "Metal": 0.8559322033898306,
+        "Miscellaneous Trash": 0.5774647887323944,
+        "Paper": 0.7837837837837838,
+        "Plastic": 0.8308823529411765,
+        "Textile Trash": 0.9574468085106383,
+        "Vegetation": 0.5
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 177,
+        "Metal": 130,
+        "Paper": 82,
+        "Food Organics": 76,
+        "Miscellaneous Trash": 67,
+        "Cardboard": 62,
+        "Textile Trash": 50,
+        "Vegetation": 27,
+        "Glass": 18
+      }
+    },
+    "zemin_yesil": {
+      "dogruluk": 0.6981132075471698,
+      "ozgunle_ayni_tahmin": 0.7343976777939042,
+      "emin_orani": 0.6516690856313497,
+      "emin_olanlarda_dogruluk": 0.8262806236080178,
+      "dogru_kaybi": 147,
+      "dogru_kazanci": 18,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.6,
+        "Food Organics": 0.9032258064516129,
+        "Glass": 0.2903225806451613,
+        "Metal": 0.864406779661017,
+        "Miscellaneous Trash": 0.4084507042253521,
+        "Paper": 0.7837837837837838,
+        "Plastic": 0.8529411764705882,
+        "Textile Trash": 0.8936170212765957,
+        "Vegetation": 0.3888888888888889
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 178,
+        "Metal": 138,
+        "Paper": 89,
+        "Food Organics": 74,
+        "Cardboard": 64,
+        "Miscellaneous Trash": 54,
+        "Textile Trash": 51,
+        "Vegetation": 21,
+        "Glass": 20
+      }
+    },
+    "zemin_siyah": {
+      "dogruluk": 0.6574746008708273,
+      "ozgunle_ayni_tahmin": 0.6937590711175616,
+      "emin_orani": 0.6821480406386067,
+      "emin_olanlarda_dogruluk": 0.7872340425531915,
+      "dogru_kaybi": 174,
+      "dogru_kazanci": 17,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.4461538461538462,
+        "Food Organics": 0.9193548387096774,
+        "Glass": 0.1774193548387097,
+        "Metal": 0.8050847457627118,
+        "Miscellaneous Trash": 0.43661971830985913,
+        "Paper": 0.6891891891891891,
+        "Plastic": 0.875,
+        "Textile Trash": 0.8723404255319149,
+        "Vegetation": 0.35185185185185186
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 239,
+        "Metal": 114,
+        "Food Organics": 75,
+        "Paper": 72,
+        "Miscellaneous Trash": 58,
+        "Textile Trash": 55,
+        "Cardboard": 45,
+        "Vegetation": 19,
+        "Glass": 12
+      }
+    },
+    "nesne_silinmis": {
+      "dogruluk": 0.3570391872278665,
+      "ozgunle_ayni_tahmin": 0.35268505079825835,
+      "emin_orani": 0.3367198838896952,
+      "emin_olanlarda_dogruluk": 0.5474137931034483,
+      "dogru_kaybi": 381,
+      "dogru_kazanci": 17,
+      "sinif_duyarliligi": {
+        "Cardboard": 0.49230769230769234,
+        "Food Organics": 0.5,
+        "Glass": 0.5967741935483871,
+        "Metal": 0.00847457627118644,
+        "Miscellaneous Trash": 0.30985915492957744,
+        "Paper": 0.47297297297297297,
+        "Plastic": 0.5441176470588235,
+        "Textile Trash": 0.02127659574468085,
+        "Vegetation": 0.24074074074074073
+      },
+      "tahmin_dagilimi": {
+        "Plastic": 177,
+        "Paper": 147,
+        "Miscellaneous Trash": 135,
+        "Cardboard": 86,
+        "Glass": 68,
+        "Food Organics": 59,
+        "Vegetation": 13,
+        "Metal": 3,
+        "Textile Trash": 1
+      }
+    }
+  },
+  "taban_en_cok_sinif": 0.19738751814223512,
+  "taban_yalniz_zemin_tonu": 0.262699564586357
+}

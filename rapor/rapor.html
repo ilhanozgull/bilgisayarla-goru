@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Atık Ayrıştırma · BİLM-437 Final Projesi Raporu · İlhan Özgül</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- ============ KAPAK ============ -->
+<section class="sayfa kapak">
+  <div class="halka">♻</div>
+  <div class="ders">BİLM-437 · Bilgisayarlı Görü ve Görüntü Tanıma · Final projesi raporu</div>
+  <h1>Atık Ayrıştırma:<br>fotoğraftan atık türü ve doğru kutu</h1>
+  <div class="alt-baslik">Gerçek atık fotoğraflarıyla (RealWaste) eğitilmiş 9 sınıflı görüntü sınıflandırma modeli,
+    telefonda internetsiz çalışan Android uygulaması ve web demosu</div>
+  <div class="kim">
+    <b>İlhan Özgül</b><br>
+    <span id="ogrenci-no"></span>
+    Ders sorumlusu: Doç. Dr. Muhammet Çakmak
+  </div>
+  <div class="sag">
+    Giresun Üniversitesi<br>
+    Bilgisayar Mühendisliği<br>
+    Aralık 2026
+  </div>
+</section>
+
+<!-- ============ İÇİNDEKİLER + HARİTA ============ -->
+<section class="sayfa" data-bolum="İçindekiler">
+  <div class="etiket">İçindekiler</div>
+  <h2>İçindekiler ve soru haritası</h2>
+  <p class="ozet">Rapor sınav kağıdındaki dört soruyu sırayla izler. Sağdaki tablo her değerlendirme ölçütünün hangi sayfada anlatıldığını gösterir.</p>
+  <div class="iki-sag">
+    <div><table id="icindekiler"></table>
+      <div class="kutu"><p><b>Okuma kılavuzu:</b> Her sayfanın üst bandında hangi sorunun hangi ölçütüne ait olduğu yazar. Tablolardaki sayılar proje defterlerinin ve test betiklerinin çıktılarından alınmıştır. Köşeli parantez içindeki sayılar kaynakçaya gönderir.</p></div></div>
+    <div><table id="harita" class="harita"></table></div>
+  </div>
+</section>
+
+<!-- ============ ÖZET ============ -->
+<section class="sayfa" data-bolum="Proje özeti" data-icerik="Proje tek sayfada" data-ana="1">
+  <div class="etiket">Özet</div>
+  <h2>Proje tek sayfada</h2>
+  <p class="ozet">Atığın fotoğrafından malzeme türünü ve atılacağı geri dönüşüm kutusunu bulan bir model ve bu modeli telefonda çalıştıran bir uygulama.</p>
+  <div class="iki">
+    <div>
+      <h3>Ne yapıldı</h3>
+      <ul>
+        <li><b>Problem:</b> 9 sınıflı görüntü sınıflandırma (karton, yemek atığı, cam, metal, diğer çöp, kağıt, plastik, tekstil, bitki). Ana ölçüt macro F1.</li>
+        <li><b>Veri:</b> RealWaste <span class="at" data-k="realwaste uci"></span>, gerçek bir atık tesisinde çekilmiş 4.752 fotoğraf. Aynı nesnenin fotoğrafları aynı bölüme düşecek şekilde grup bazlı bölündü: 3.323 eğitim, 715 doğrulama, 714 test.</li>
+        <li><b>Yöntemler:</b> klasik temel yöntem (HOG + HSV renk histogramı + SVM), sıfırdan küçük bir CNN, ImageNet ağırlıklı 5 hazır model, hibrit (CNN öznitelik + SVM) ve topluluk (iki ağın ortalaması).</li>
+        <li><b>Veri kayması:</b> evde çekilen fotoğraflarda model zayıf kaldı. Ek veri setleriyle yeniden eğitildi (v3).</li>
+        <li><b>Uygulama:</b> Android uygulaması, model telefonun içinde (TFLite float16, 68 MB), internet gerekmez. Ayrıca Streamlit web demosu.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Test sonuçları (RealWaste test seti, 714 görüntü)</h3>
+      <table>
+        <tr><th>Yöntem</th><th class="s">Doğruluk</th><th class="s">Macro F1</th></tr>
+        <tr><td>Klasik: HOG + renk + SVM (temel)</td><td class="s">0,713</td><td class="s">0,707</td></tr>
+        <tr><td>MobileNetV2 (ilk derin model)</td><td class="s">0,803</td><td class="s">0,805</td></tr>
+        <tr><td>ConvNeXtTiny (en iyi tek ağ)</td><td class="s">0,888</td><td class="s">0,893</td></tr>
+        <tr><td>Hibrit: ConvNeXtTiny öznitelik + SVM</td><td class="s">0,903</td><td class="s">0,910</td></tr>
+        <tr><td>Topluluk: ConvNeXtTiny + EfficientNetV2B0</td><td class="s">0,895</td><td class="s">0,900</td></tr>
+        <tr class="vurgu"><td>Uygulamadaki model (v3, ek veriyle)</td><td class="s">0,889</td><td class="s">0,893</td></tr>
+      </table>
+      <p class="kucuk soluk">v3 değeri Colab'dan. Telefondaki dosya bilgisayarda çalıştırılınca 0,887 / 0,891 (2 görüntü fark, Soru 3.1).</p>
+      <div class="kutu">
+        <p><b>Evde çekilen 47 fotoğrafta</b> (eğitimde hiç kullanılmadı) doğruluk ilk modelde 0,362, v3'te 0,638. Küçük bir test; yön gösterir, kesin değer değildir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SORU 1 AYIRAÇ ============ -->
+<section class="sayfa ayirac" data-bolum="Soru 1" data-icerik="Soru 1 · Problem tanımı, veri seti ve ön işleme">
+  <div class="no">01</div>
+  <h2>Problem tanımı, görüntü veri seti ve ön işleme</h2>
+  <div class="soru">“Dönem projeniz kapsamında ele aldığınız bilgisayarla görü problemini ve başarı ölçütünüzü tanımlayınız. Kullandığınız görüntü veri setini, görüntülerin elde edilme koşullarını, uyguladığınız görüntü ön işleme adımlarını ve veri bölme stratejinizi açıklayınız.”</div>
+  <table>
+    <tr><th>Ölçüt</th><th>Bu bölümde</th><th class="s">Puan</th></tr>
+    <tr><td>1.1 Problem tanımı ve başarı ölçütü</td><td>9 sınıflı sınıflandırma, macro F1</td><td class="s">5</td></tr>
+    <tr><td>1.2 Veri setinin kaynağı ve tanıtılması</td><td>RealWaste, lisans, sayılar</td><td class="s">5</td></tr>
+    <tr><td>1.3 Elde etme koşulları ve veri kalitesi</td><td>Çekim, zemin, kalite ölçümleri</td><td class="s">5</td></tr>
+    <tr><td>1.4 Görüntü ön işleme</td><td>Boyut, renk, normalizasyon, histogram, filtre</td><td class="s">5</td></tr>
+    <tr><td>1.5 Veri bölme ve veri artırma</td><td>Grup bazlı bölme, sızıntı kontrolü</td><td class="s">5</td></tr>
+  </table>
+</section>
+
+<!-- 1.1 Problem ve görev türü -->
+<section class="sayfa" data-bolum="Soru 1 · Problem tanımı" data-olcut="1.1" data-icerik="1.1 Problem ve görev türü">
+  <div class="etiket">1.1 · Problem tanımı</div>
+  <h2>Problem: atık hangi kutuya gider?</h2>
+  <p class="ozet">Kullanıcı atığın fotoğrafını çeker; sistem malzeme türünü ve atılacağı kutunun rengini söyler.</p>
+  <div class="iki-sol">
+    <div>
+      <h3>Neden önemli</h3>
+      <p>Geri dönüşümün ilk adımı atığın kaynağında doğru kutuya ayrılmasıdır. Yanlış kutuya atılan atık hem o kutudaki malzemeyi kirletir hem de tesiste ayrıca ayıklanmayı gerektirir. Kullanıcı çoğu zaman bir ambalajın karton mu, kağıt mı, plastik mi olduğundan emin değildir.</p>
+      <h3>Görev türü: tek etiketli görüntü sınıflandırma</h3>
+      <ul>
+        <li><b>Girdi:</b> tek bir atığın fotoğrafı (RGB).</li>
+        <li><b>Çıktı:</b> 9 sınıfın olasılıkları. En yüksek olasılıklı sınıf atığın türü, türden de kutu rengi bulunur.</li>
+        <li><b>Neden nesne tespiti ya da segmentasyon değil:</b> RealWaste'te etiket görüntü düzeyindedir (her fotoğraf bir sınıf klasöründe), sınırlayıcı kutu ya da maske yoktur. Fotoğrafların çoğunda tek nesne vardır. Uygulamada da kullanıcı tek bir atığı çeker.</li>
+        <li><b>Sınırlılık:</b> bir karede birden çok atık varsa sistem yine tek tür söyler (Soru 3'te).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sınıflar ve kutu renkleri</h3>
+      <table>
+        <tr><th>Sınıf (RealWaste)</th><th>Türkçe</th><th>Kutu</th></tr>
+        <tr><td>Cardboard</td><td>Karton</td><td>Mavi</td></tr>
+        <tr><td>Paper</td><td>Kağıt</td><td>Mavi</td></tr>
+        <tr><td>Plastic</td><td>Plastik</td><td>Sarı</td></tr>
+        <tr><td>Glass</td><td>Cam</td><td>Yeşil</td></tr>
+        <tr><td>Metal</td><td>Metal</td><td>Gri</td></tr>
+        <tr><td>Food Organics</td><td>Yemek atığı</td><td>Kahverengi</td></tr>
+        <tr><td>Vegetation</td><td>Bitki</td><td>Kahverengi</td></tr>
+        <tr><td>Textile Trash</td><td>Tekstil</td><td>Pembe</td></tr>
+        <tr><td>Miscellaneous Trash</td><td>Diğer çöp</td><td>Koyu gri</td></tr>
+      </table>
+      <p class="kucuk soluk">Kağıt, plastik, cam, metal (açık gri), organik ve diğer atık renkleri Sıfır Atık Yönetmeliği'ne göre <span class="at" data-k="sifiratik"></span>. Yönetmelik tekstil için renk vermiyor; pembe, yaygın kullanımdan alındı <span class="at" data-k="uludag"></span>. Karton ile kağıt aynı (mavi) kutuya gider; bu yüzden ikisi karışsa bile kullanıcı doğru kutuya yönlendirilir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.1 Başarı ölçütü -->
+<section class="sayfa" data-bolum="Soru 1 · Başarı ölçütü" data-olcut="1.1" data-icerik="1.1 Başarı ölçütü">
+  <div class="etiket">1.1 · Başarı ölçütü</div>
+  <h2>Ana ölçüt macro F1, çünkü sınıflar dengesiz</h2>
+  <p class="ozet">En büyük sınıf (plastik, 921) en küçük sınıfın (tekstil, 318) yaklaşık 2,9 katı. Doğruluk büyük sınıfların başarısını öne çıkarır.</p>
+  <div class="iki">
+    <div>
+      <h3>Tanımlar (her sınıf c için)</h3>
+      <div class="formul">
+        Kesinlik<sub>c</sub> = TP<sub>c</sub> / (TP<sub>c</sub> + FP<sub>c</sub>)<br>
+        Duyarlılık<sub>c</sub> = TP<sub>c</sub> / (TP<sub>c</sub> + FN<sub>c</sub>)<br>
+        F1<sub>c</sub> = 2 · Kesinlik<sub>c</sub> · Duyarlılık<sub>c</sub> / (Kesinlik<sub>c</sub> + Duyarlılık<sub>c</sub>)<br>
+        <b>Macro F1 = (F1<sub>1</sub> + … + F1<sub>9</sub>) / 9</b><br>
+        Doğruluk = doğru tahmin sayısı / tüm tahminler
+      </div>
+      <p><b>Neden macro F1:</b> her sınıfa eşit ağırlık verir. Model tekstil gibi küçük bir sınıfı hep yanlış bilse doğruluk az düşer, macro F1 belirgin düşer. Ayrıca hem yanlış alarmı (kesinlik) hem kaçırmayı (duyarlılık) birlikte ölçer.</p>
+      <p><b>Doğruluk da raporlanıyor:</b> RealWaste makalesi <span class="at" data-k="realwaste"></span> sonuçlarını doğrulukla verdiği için karşılaştırma yapabilmek amacıyla.</p>
+    </div>
+    <div>
+      <h3>Yardımcı ölçütler</h3>
+      <ul>
+        <li><b>Sınıf bazında kesinlik, duyarlılık, F1</b> ve karışıklık matrisi: hangi sınıfların karıştığını gösterir.</li>
+        <li><b>Macro ROC-AUC ve PR eğrileri:</b> eşikten bağımsız ayırma gücü.</li>
+        <li><b>Güven eşiği (uygulama için):</b> en yüksek olasılık 0,6'nın altındaysa uygulama “emin değilim, tekrar çek” der. İki sayı izlenir: eşiği geçen tahmin oranı (kapsam) ve eşiği geçenlerin doğruluğu.</li>
+        <li><b>Kutu doğruluğu:</b> tahmin edilen kutu rengi doğru mu (karton ile kağıt aynı kutuda). Kullanıcı açısından asıl önemli olan budur; telefon testlerinde kullanıldı.</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Kural:</b> model, hiperparametre ve ön işleme seçimleri doğrulama setinde macro F1'e göre yapıldı; test sonuçları seçimden sonra, her model için bir kez raporlandı.</p><p><b>İstisnalar:</b> v2 ile v3 arasındaki son seçim yeni ev fotoğraflarıyla yapıldı (2.3). Uygulamanın iki ayarı (0,6 güven eşiği ve telefondaki küçültme yöntemi) önce test görüntülerinde denendi, sonra doğrulama setinde de sınandı (3.4, 4.3).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.2 Veri seti: kaynak, lisans, etik -->
+<section class="sayfa" data-bolum="Soru 1 · Veri seti" data-olcut="1.2" data-icerik="1.2 Veri seti: kaynak, lisans, etik">
+  <div class="etiket">1.2 · Veri setinin kaynağı</div>
+  <h2>RealWaste: gerçek atık tesisinde çekilmiş fotoğraflar</h2>
+  <p class="ozet">Single, Iranmanesh ve Raad (2023), Wollongong Üniversitesi <span class="at" data-k="realwaste"></span>. UCI Machine Learning Repository'de yayımlanmış <span class="at" data-k="uci"></span>.</p>
+  <div class="iki">
+    <div>
+      <h3>Kaynak</h3>
+      <ul>
+        <li><b>Makale:</b> S. Single, S. Iranmanesh, R. Raad, “RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning,” <i>Information</i>, 14(12), 633, 2023.</li>
+        <li><b>Veri:</b> UCI Machine Learning Repository, DOI 10.24432/C5SS4G (archive.ics.uci.edu/dataset/908/realwaste).</li>
+        <li>Resmi <code>realwaste.zip</code> (688.545.323 bayt) indirildi; 4.752 görüntünün hepsi tek tek açılıp ölçüldü.</li>
+      </ul>
+      <h3>Neden RealWaste (TrashNet yerine)</h3>
+      <ul>
+        <li>TrashNet <span class="at" data-k="trashnet"></span> 2.527 görüntü ve hepsi beyaz zeminde, stüdyo tipi çekilmiş. Gerçek atığa genellemesi zayıf: makalede TrashNet'ten türetilen temiz bir veri setiyle (DiversionNet) eğitilen modeller gerçek atıkta en fazla %49,69 doğruluk alabiliyor <span class="at" data-k="realwaste"></span>.</li>
+        <li>RealWaste'te nesneler gerçek çöp kutularından alınmış; kirli, ezik, yırtık atıklar var.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lisans ve etik uygunluk</h3>
+      <ul>
+        <li><b>Lisans iki kaynakta farklı:</b> UCI sayfası CC BY 4.0, zip içindeki README ve yazarların GitHub deposu CC BY-NC-SA 4.0 diyor. Sıkı olan esas alındı: ticari olmayan kullanım (ders projesi uygun), atıf zorunlu, türetilen veri aynı lisansla paylaşılır.</li>
+        <li><b>Kişisel veri:</b> görüntüler insanları değil atıkları gösteriyor. Yine de kağıt sınıfında bir zarfın üstünde el yazısıyla isim var (Paper_56). Bu görüntü raporda gösterilmedi.</li>
+        <li><b>Sayı farkı:</b> makale 4.808 görüntüden söz ediyor, yayımlanan sürümde 4.752 var. Yayımlanan sürüm kullanıldı.</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Ek veri (Soru 2'deki yeniden eğitimde):</b> Garbage Dataset <span class="at" data-k="garbage"></span> ve Recyclable and Household Waste <span class="at" data-k="evatigi"></span> (ikisi Kaggle, MIT lisansı), TACO <span class="at" data-k="taco"></span> (Zenodo, CC BY 4.0) ve kendi telefonumuzla çektiğimiz fotoğraflar (kendi eşyalarımız, kişi yok). Bu bölümdeki bütün sayılar yalnız RealWaste içindir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.2 Veri seti: sayılar -->
+<section class="sayfa" data-bolum="Soru 1 · Veri seti" data-olcut="1.2" data-icerik="1.2 Veri seti: sayılar ve sınıf dağılımı">
+  <div class="etiket">1.2 · Veri setinin tanıtılması</div>
+  <h2>4.752 görüntü, 9 sınıf, 524×524 RGB</h2>
+  <p class="ozet">Bütün dosyalar JPEG, 3 kanal, aynı boyutta. Bozuk dosya ya da birebir aynı kopya yok.</p>
+  <div class="iki-sol">
+    <div>
+      <table class="sik">
+        <tr><th>Sınıf</th><th class="s">Görüntü</th><th class="s">Eğitim</th><th class="s">Doğrulama</th><th class="s">Test</th></tr>
+        <tr><td>Plastik</td><td class="s">921</td><td class="s">645</td><td class="s">138</td><td class="s">138</td></tr>
+        <tr><td>Metal</td><td class="s">790</td><td class="s">552</td><td class="s">119</td><td class="s">119</td></tr>
+        <tr><td>Kağıt</td><td class="s">500</td><td class="s">350</td><td class="s">75</td><td class="s">75</td></tr>
+        <tr><td>Diğer çöp</td><td class="s">495</td><td class="s">346</td><td class="s">75</td><td class="s">74</td></tr>
+        <tr><td>Karton</td><td class="s">461</td><td class="s">323</td><td class="s">69</td><td class="s">69</td></tr>
+        <tr><td>Bitki</td><td class="s">436</td><td class="s">304</td><td class="s">66</td><td class="s">66</td></tr>
+        <tr><td>Cam</td><td class="s">420</td><td class="s">294</td><td class="s">63</td><td class="s">63</td></tr>
+        <tr><td>Yemek atığı</td><td class="s">411</td><td class="s">287</td><td class="s">62</td><td class="s">62</td></tr>
+        <tr><td>Tekstil</td><td class="s">318</td><td class="s">222</td><td class="s">48</td><td class="s">48</td></tr>
+        <tr class="vurgu"><td>Toplam</td><td class="s">4.752</td><td class="s">3.323</td><td class="s">715</td><td class="s">714</td></tr>
+      </table>
+      <table class="sik">
+        <tr><th>Özellik</th><th>Değer</th></tr>
+        <tr><td>Çözünürlük, kanal</td><td>524×524 piksel, 3 kanal (RGB)</td></tr>
+        <tr><td>Biçim</td><td>JPEG, kalite yaklaşık 95; dosya 48–249 KB (ortanca 137 KB)</td></tr>
+        <tr><td>Etiket türü</td><td>Görüntü düzeyinde tek sınıf (klasör adı); kutu ya da maske yok</td></tr>
+        <tr><td>Dengesizlik</td><td>921 / 318 ≈ 2,9 → sınıf ağırlıkları ve macro F1</td></tr>
+      </table>
+    </div>
+    <figure>
+      <img src="../veri_kontrol/gorseller/s1_random_per_class.png" style="height:360px">
+      <figcaption>Her sınıftan rastgele 8 örnek (satırlar: sınıflar)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 1.3 Elde etme koşulları -->
+<section class="sayfa" data-bolum="Soru 1 · Elde etme koşulları" data-olcut="1.3" data-icerik="1.3 Görüntü elde etme koşulları">
+  <div class="etiket">1.3 · Görüntü elde etme koşulları</div>
+  <h2>Yukarıdan, beton zemin üstünde, tek nesne</h2>
+  <p class="ozet">Kamera bilgisi yayımlanmamış; zemin tonu ise sınıfa göre değişiyor ve bu bir kısa yol riski.</p>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Bilgi</th><th>Değer</th></tr>
+        <tr><td>Yer</td><td>Wollongong (Avustralya), atık tesisi; ev atığı denetimi sırasında</td></tr>
+        <tr><td>Nesneler</td><td>Belediye, geri dönüşüm ve organik atık kutularından alınmış</td></tr>
+        <tr><td>Açı ve zemin</td><td>Yukarıdan, beton zemin üstünde; çoğu karede tek nesne</td></tr>
+        <tr><td>Kamera / sensör</td><td>Makalede yazmıyor; dosyalarda EXIF yok (silinmiş)</td></tr>
+        <tr><td>Çözünürlük</td><td>Yayımlanan sürüm 524×524'e küçültülmüş; tam çözünürlük yalnız yazarlardan istenerek alınabiliyor</td></tr>
+        <tr><td>Işık</td><td>Makalede ayrıntı yok. Zemin renginde iki küme çıkması farklı gün ya da ışık koşulunu düşündürüyor</td></tr>
+      </table>
+      <div class="kutu uyari">
+        <p><b>Kısa yol riski:</b> görüntülerin kenarındaki zemin rengi iki kümeye ayrılıyor: “soğuk/mavimsi” (%34,9) ve “gri/sıcak” (%65,1). Yalnız kenar renginin 3 sayısından (R, G, B) sınıf tahmin eden basit bir model %37,5 doğruluk aldı; her şeye en büyük sınıfı söylemek %19,4. Yani bir model nesneye değil zemine bakarak da bir şey öğrenebilir.</p>
+      </div>
+    </div>
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/zemin_tonu_sinif.png" style="height:180px">
+        <figcaption>Soğuk (mavimsi) zemindeki görüntü oranı: camda %75, bitkide %1</figcaption>
+      </figure>
+      <figure style="margin-top:8px">
+        <img src="../veri_kontrol/gorseller/s6_background_clusters.png" style="height:98px">
+        <figcaption>Üst sıra “soğuk” zemin kümesi, alt sıra “gri” zemin kümesi</figcaption>
+      </figure>
+      <p class="kucuk" style="margin-top:6px"><b>Alınan önlemler:</b> eğitimde renk artırması (ton, doygunluk, parlaklık), sonuçların iki zemin için ayrı raporlanması, Grad-CAM ve zemin değiştirme testi (Soru 3).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.3 Kalite ölçümleri -->
+<section class="sayfa" data-bolum="Soru 1 · Veri kalitesi" data-olcut="1.3" data-icerik="1.3 Veri kalitesi: ölçümler">
+  <div class="etiket">1.3 · Veri kalitesi</div>
+  <h2>Kalite ölçümleri: parlaklık, kontrast, keskinlik, gürültü</h2>
+  <p class="ozet">4.752 görüntünün hepsi ölçüldü. Aşırı karanlık, patlamış ya da belirgin bulanık görüntü yok.</p>
+  <div class="iki-sol">
+    <figure>
+      <img src="../ciktilar/sekiller/02_kalite_histogramlari.png" style="height:352px">
+      <figcaption>Dört kalite ölçüsünün dağılımı (02 defteri)</figcaption>
+    </figure>
+    <div>
+      <table>
+        <tr><th>Ölçü</th><th class="s">En düşük</th><th class="s">Ortanca</th><th class="s">En yüksek</th></tr>
+        <tr><td>Parlaklık (gri ortalama, 0-255)</td><td class="s">110</td><td class="s">157</td><td class="s">187</td></tr>
+        <tr><td>Kontrast (gri std)</td><td class="s">15,7</td><td class="s">39,5</td><td class="s">92,6</td></tr>
+        <tr><td>Keskinlik (Laplacian varyansı)</td><td class="s">97</td><td class="s">2.621</td><td class="s">44.780</td></tr>
+        <tr><td>Gürültü σ (Immerkær <span class="at" data-k="immerkaer"></span>)</td><td class="s">0,8</td><td class="s">7,1</td><td class="s">48,0</td></tr>
+      </table>
+      <ul class="kucuk">
+        <li><b>Pozlama:</b> piksellerinin %5'inden fazlası beyaza patlamış (≥250) görüntü yok. 37 görüntüde piksellerin %5'inden fazlası çok koyu (≤5); bunlar karanlık çekim değil, koyu nesneler: toprak ve yaprak yığını, siyah giysi, folyo.</li>
+        <li><b>Bulanıklık:</b> en düşük keskinlik düz yüzeyli nesnelerde (beyaz kapak, şeffaf cam). Gözle bakıldığında belirgin bulanık görüntü yok.</li>
+        <li><b>Gürültü ve keskinlik dokuya bağlı:</b> ortanca gürültü bitkide 23,3, camda 3,6; ortanca keskinlik bitkide 13.039, camda 748. Bu ölçüler sınıfın dokusunu da yansıtıyor, yalnız çekim kalitesini değil.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- 1.4 Ön işleme adımları -->
+<section class="sayfa" data-bolum="Soru 1 · Ön işleme" data-olcut="1.4" data-icerik="1.4 Ön işleme adımları">
+  <div class="etiket">1.4 · Görüntü ön işleme</div>
+  <h2>Denenen ön işleme adımları</h2>
+  <p class="ozet">Üç örnek görüntü üzerinde: yeniden boyutlandırma, renk uzayı dönüşümü, histogram eşitleme ve filtreleme.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/02_on_isleme_ornekleri.png" style="height:258px">
+    <figcaption>Soldan sağa: orijinal 524×524, 224×224, gri, HSV'nin H, S, V kanalları, global eşitleme, CLAHE, median 5×5, Gauss σ=1,5</figcaption>
+  </figure>
+  <div class="uc" style="margin-top:10px">
+    <div class="kutu"><p><b>Yeniden boyutlandırma:</b> derin modeller 224×224 bekler. Klasik yöntemde HOG için 128×128 gri kullanıldı (16 piksellik hücrelerle 8×8 hücre ızgarası).</p></div>
+    <div class="kutu"><p><b>Renk uzayı:</b> HOG gri görüntüde kenar yönüne bakar. Renk histogramı HSV'de alındı: ton (H) parlaklıktan (V) ayrı olduğu için ışık değişimine daha dayanıklı.</p></div>
+    <div class="kutu"><p><b>Histogram ve filtre:</b> CLAHE <span class="at" data-k="clahe"></span> yalnız LAB'ın parlaklık kanalına uygulandı, renkler bozulmadı. Median ve Gauss gürültüyü azaltır ama dokuyu da siler. Sonuçları sonraki iki sayfada.</p></div>
+  </div>
+</section>
+
+<!-- 1.4 Kullanılan ön işleme hattı -->
+<section class="sayfa" data-bolum="Soru 1 · Ön işleme" data-olcut="1.4" data-icerik="1.4 Kullanılan ön işleme ve gerekçesi">
+  <div class="etiket">1.4 · Görüntü ön işleme</div>
+  <h2>Kullanılan ön işleme ve gerekçesi</h2>
+  <p class="ozet">Eğitimde, testte ve uygulamada aynı adımlar uygulanır; aksi hâlde model telefonda farklı bir görüntü görür.</p>
+  <table>
+    <tr><th style="width:150px">Adım</th><th>Derin modeller (uygulamadaki dahil)</th><th>Klasik yöntem (HOG + renk + SVM)</th><th style="width:250px">Gerekçe</th></tr>
+    <tr><td>Yeniden boyutlandırma</td><td>524 → 224×224, bilinear, antialias açık</td><td>524 → 128×128, alan ortalaması (INTER_AREA)</td><td>Modelin giriş boyutu; antialias küçültmede kenar kırıklarını önler</td></tr>
+    <tr><td>Renk uzayı</td><td>RGB olduğu gibi</td><td>Gri (HOG için), HSV (renk histogramı için)</td><td>Hazır ağlar ImageNet'te <span class="at" data-k="imagenet"></span> RGB ile eğitildi; HSV tonu parlaklıktan ayırır</td></tr>
+    <tr><td>Normalizasyon</td><td>Modelin içinde bir katman: ConvNeXtTiny ve EfficientNetV2B0'da ağın kendi ön işleme katmanı. Dışarıdan 0-255 float32 verilir</td><td>HOG bloklarında L2-Hys (0,2'de kırpma); SVM öncesi StandardScaler (yalnız eğitim setine uydurularak)</td><td>Normalizasyon modelin içinde olunca telefon tarafında unutulma ya da farklı yapılma riski kalmaz</td></tr>
+    <tr><td>Histogram eşitleme</td><td>Yok</td><td>Denendi (CLAHE), kullanılmadı</td><td>Doğrulamada fark yok (macro F1 ikisinde de 0,716)</td></tr>
+    <tr><td>Filtreleme</td><td>Yok</td><td>Denendi (median 5×5), kullanılmadı</td><td>Doğrulamada düşürdü (0,716 → 0,704)</td></tr>
+    <tr><td>Kırpma (uygulamada)</td><td colspan="2">EXIF yönü düzeltilir, fotoğraf ortadan kare kırpılır, sonra 224×224'e küçültülür</td><td>Telefon fotoğrafı kare değil; eğitim görüntüleri kare</td></tr>
+  </table>
+  <div class="kutu">
+    <p><b>Telefonda küçültme ayrıca ölçüldü:</b> Android'in tek adımlı küçültmesi antialias yapmadığı için doğruluk 0,889'dan 0,852'ye düştü. Uygulamada fotoğraf ikişer kez yarılanarak küçültülüyor (ör. 3024 → 1512 → 756 → 378 → 224); bu yöntemle 0,887. Ayrıntı Soru 4'te.</p>
+  </div>
+</section>
+
+<!-- 1.4 Histogram eşitleme ve filtre deneyi -->
+<section class="sayfa" data-bolum="Soru 1 · Ön işleme" data-olcut="1.4" data-icerik="1.4 Histogram eşitleme ve filtre denemesi">
+  <div class="etiket">1.4 · Görüntü ön işleme</div>
+  <h2>Histogram eşitleme ve filtre: denendi, işe yaramadı</h2>
+  <p class="ozet">Ön işleme kararları da doğrulama setinde, klasik yöntemle ölçülerek verildi.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/02_histogram_esitleme.png" style="height:185px">
+    <figcaption>Koyu bir örneğin gri seviye histogramı: orijinal (ort. 137, std 63), global eşitleme (128, 73), CLAHE (126, 70)</figcaption>
+  </figure>
+  <div class="iki" style="margin-top:8px">
+    <figure>
+      <img src="../ciktilar/sekiller/02_deney2_on_isleme.png" style="height:150px">
+      <figcaption>Deney 2: HOG + renk + SVM, doğrulama seti</figcaption>
+    </figure>
+    <div>
+      <table>
+        <tr><th>Ön işleme</th><th class="s">Doğrulama macro F1</th><th class="s">Doğruluk</th></tr>
+        <tr><td>İşlemsiz</td><td class="s">0,716</td><td class="s">0,722</td></tr>
+        <tr><td>CLAHE</td><td class="s">0,716</td><td class="s">0,717</td></tr>
+        <tr><td>Median 5×5</td><td class="s">0,704</td><td class="s">0,709</td></tr>
+      </table>
+      <p><b>Neden işe yaramadı:</b> görüntüler zaten iyi pozlanmış (parlaklık 110–187, patlama yok), eşitlemenin düzelteceği bir sorun yok. Median filtre ise bitki ve yemek atığını ayıran ince dokuyu siliyor.</p>
+      <p><b>Karar:</b> fark 0,005'ten küçükse basit seçenek alındı: işlemsiz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 Bölme: risk ve gruplama -->
+<section class="sayfa" data-bolum="Soru 1 · Veri bölme" data-olcut="1.5" data-icerik="1.5 Sızıntı riski ve gruplama">
+  <div class="etiket">1.5 · Veri bölme</div>
+  <h2>Aynı nesne birden çok kez çekilmiş: rastgele bölme sızdırır</h2>
+  <p class="ozet">Aynı nesnenin bir fotoğrafı eğitimde, öbürü testte olursa model ezberle başarılı görünür.</p>
+  <div class="iki">
+    <figure>
+      <img src="../veri_kontrol/gorseller/s7_same_object_check.png" style="height:350px">
+      <figcaption>Gözle doğrulanan aynı-nesne çiftleri (ör. Plastic_29/30 aynı saksı, Cardboard_132/158 aynı bardak)</figcaption>
+    </figure>
+    <div>
+      <p>Makale de test setini rastgele seçmiş; bu yüzden makaledeki %88–89 sonuç biraz iyimser olabilir. Algısal hash (pHash, dHash) bu tekrarları yakalayamadı: düz zemin hash'e baskın çıkıyor, hash'i yakın 419 çiftin 222'si farklı sınıftan.</p>
+      <h3>Gruplama: önce benzerleri bul</h3>
+      <p>Her görüntünün MobileNetV2 <span class="at" data-k="mnv2"></span> (ImageNet) öznitelik vektörü çıkarıldı, çiftler arasında kosinüs benzerliği hesaplandı. Üç kural:</p>
+      <ul>
+        <li>Benzerlik ≥ 0,88 ise her durumda aynı grup.</li>
+        <li>Aynı sınıf, dosya numarası farkı ≤ 3 ve benzerlik ≥ 0,70 ise aynı grup (art arda çekimler).</li>
+        <li>Aynı sınıf, numara farkı ≤ 50 ve benzerlik ≥ 0,83 ise aynı grup.</li>
+      </ul>
+      <p class="kucuk">Eşikler örnek paftalara gözle bakılarak ve 6 seçenek karşılaştırılarak seçildi.</p>
+      <div class="kutu">
+        <p><b>Sonuç:</b> 714 çok görüntülü grup, 2.297 görüntüyü kapsıyor; en büyüğü 37 görüntü (aynı tür çim yığınları). Gözle doğrulanmış 15 aynı-nesne çiftinden 14'ü aynı grupta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 Bölme ve sızıntı kontrolü -->
+<section class="sayfa" data-bolum="Soru 1 · Veri bölme" data-olcut="1.5" data-icerik="1.5 Grup bazlı bölme ve sızıntı kontrolü">
+  <div class="etiket">1.5 · Veri bölme</div>
+  <h2>Grup bazlı bölme: %70 eğitim, %15 doğrulama, %15 test</h2>
+  <p class="ozet">Her grup tek parça olarak tek bir bölüme konur; sınıf oranları her bölümde korunur.</p>
+  <div class="iki">
+    <div>
+      <ul>
+        <li><b>Yöntem:</b> kendi kısa fonksiyonumuz <code>grup_bolme</code>: grupları büyükten küçüğe, sınıf oranlarını koruyarak açgözlü biçimde dağıtır; tohum 42.</li>
+        <li><b>Neden hazır fonksiyon değil:</b> scikit-learn'ün <span class="at" data-k="sklearn"></span> <code>StratifiedGroupKFold</code>'u farklı sürümlerde farklı bölme verdi (yerelde 711 test görüntüsü, Colab'da 760; camın test payı %21). Kendi fonksiyonumuz yerelde ve Colab'da birebir aynı sonucu verdi.</li>
+        <li><b>Sonuç:</b> 3.323 eğitim, 715 doğrulama, 714 test. Her sınıfta eğitim payı %69,7–70,1, doğrulama %15,0–15,2, test %14,9–15,1.</li>
+        <li><b>Resmi dosya:</b> <code>ciktilar/splits.csv</code>; bütün eğitim defterleri bu dosyayı okur.</li>
+      </ul>
+      <h3>Sızıntı kontrolü</h3>
+      <p>Her test görüntüsünün eğitimdeki en benzer görüntüsü bulundu. Aynı oranlı rastgele bölmeyle karşılaştırma:</p>
+      <table>
+        <tr><th>Eğitimde benzeri olan test görüntüsü</th><th class="s">Rastgele bölme</th><th class="s">Grup bazlı</th></tr>
+        <tr><td>Benzerlik 0,90 üstü</td><td class="s">8</td><td class="s">0</td></tr>
+        <tr><td>Benzerlik 0,85 üstü</td><td class="s">72</td><td class="s">7</td></tr>
+        <tr><td>Benzerlik 0,80 üstü</td><td class="s">201</td><td class="s">85</td></tr>
+      </table>
+    </div>
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/sizinti_kontrolu.png" style="height:255px">
+        <figcaption>Test görüntüsünün eğitimdeki en benzer görüntüyle benzerliği</figcaption>
+      </figure>
+      <div class="kutu uyari" style="margin-top:8px">
+        <p><b>Kalan sınırlılık:</b> aynı nesnenin çok farklı açılardan çekilmiş fotoğrafları gruplanamıyor (ör. saksının üstü ve altı, benzerlik 0,65). Grup bazlı bölmede kalan benzer çiftlerin çoğu ise farklı ama benzeyen nesneler (buruşuk kağıt, folyo topu). Sızıntı küçük, ama sıfır değil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 Veri artırma -->
+<section class="sayfa" data-bolum="Soru 1 · Veri artırma" data-olcut="1.5" data-icerik="1.5 Veri artırma">
+  <div class="etiket">1.5 · Veri artırma</div>
+  <h2>Veri artırma yalnız eğitim verisine uygulandı</h2>
+  <p class="ozet">Her turda eğitim görüntüsü rastgele değiştirilir; doğrulama ve test görüntüleri hiç değiştirilmez.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/03_veri_artirma_ornekleri.png" style="width:880px">
+    <figcaption>Aynı eğitim görüntüsünün rastgele artırılmış 7 hâli</figcaption>
+  </figure>
+  <div class="iki" style="margin-top:8px">
+    <div>
+      <table>
+        <tr><th>İşlem</th><th>Ayar</th></tr>
+        <tr><td>Yatay ve dikey çevirme</td><td>%50 olasılıkla</td></tr>
+        <tr><td>90°'nin katları kadar döndürme</td><td>0, 90, 180, 270</td></tr>
+        <tr><td>Rastgele kırpma, sonra 224'e büyütme</td><td>Kenarın %80–100'ü</td></tr>
+        <tr><td>Parlaklık / kontrast</td><td>±0,12 / 0,85–1,15</td></tr>
+        <tr><td>Doygunluk / ton</td><td>0,8–1,2 / ±0,03</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="formul" style="font-family:Consolas,monospace;font-size:10.5px">
+        if artirma:  # yalnız veri_seti("train", artirma=True)<br>
+        &nbsp;&nbsp;ds = ds.map(lambda r, e: (artir(r), e))<br>
+        model.fit(veri_seti("train", artirma=True),<br>
+        &nbsp;&nbsp;validation_data=veri_seti("val"), ...)
+      </div>
+      <ul class="kucuk">
+        <li><b>Neden bu işlemler:</b> fotoğraflar yukarıdan çekildiği için yön anlamsız (döndürme, çevirme güvenli). Renk işlemleri zemin tonu kısa yoluna karşı.</li>
+        <li><b>Dengesizliğe karşı:</b> artırmaya ek olarak kayıpta sınıf ağırlıkları kullanıldı (Soru 2).</li>
+        <li><b>Bulgu:</b> sıfırdan eğitilen küçük CNN'de bu güçlü artırma işe yaramadı (test doğruluğu artırmasız 0,766, artırmalı 0,639). Hazır ağlarda kullanıldı. Ayrıntı Soru 2.4'te.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SORU 2 AYIRAÇ ============ -->
+<section class="sayfa ayirac" data-bolum="Soru 2" data-icerik="Soru 2 · Yöntem geliştirme, eğitim ve model kaydı">
+  <div class="no">02</div>
+  <h2>Yöntem geliştirme, eğitim ve model kaydı</h2>
+  <div class="soru">“Probleminiz için seçtiğiniz bilgisayarla görü yöntemini, öznitelik çıkarımını veya model mimarisini ve eğitim sürecinizi açıklayınız. Modelinizi mobil uygulamada kullanmak üzere nasıl kaydettiğinizi anlatınız.”</div>
+  <table>
+    <tr><th>Ölçüt</th><th>Bu bölümde</th><th class="s">Puan</th></tr>
+    <tr><td>2.1 Yöntem seçimi ve temel model</td><td>Klasik temel yöntem, derin öğrenme, karşılaştırma</td><td class="s">5</td></tr>
+    <tr><td>2.2 Öznitelik çıkarımı veya model mimarisi</td><td>HOG + HSV, küçük CNN, hazır ağlar, hibrit, topluluk</td><td class="s">5</td></tr>
+    <tr><td>2.3 Eğitim sürecinin anlatılması</td><td>Ortam, kütüphaneler, hiperparametreler, süre, v3</td><td class="s">5</td></tr>
+    <tr><td>2.4 Aşırı öğrenme ile mücadele</td><td>Eğriler, erken durdurma, dropout, artırma</td><td class="s">5</td></tr>
+    <tr><td>2.5 Model kaydı ve mobil entegrasyon hazırlığı</td><td>TFLite float16, giriş ve ön işleme tanımı</td><td class="s">5</td></tr>
+  </table>
+</section>
+
+<!-- 2.1 Yöntem seçimi -->
+<section class="sayfa" data-bolum="Soru 2 · Yöntem seçimi" data-olcut="2.1" data-icerik="2.1 Yöntem seçimi: adım adım">
+  <div class="etiket">2.1 · Yöntem seçimi ve temel model</div>
+  <h2>Basitten karmaşığa: her adım bir öncekiyle karşılaştırıldı</h2>
+  <p class="ozet">Önce klasik bir temel yöntem kuruldu; derin modellerin getirdiği kazanç ona göre ölçüldü.</p>
+  <div class="akis">
+    <div class="k a">Klasik temel<br>HOG + HSV + SVM</div><div class="ok">→</div>
+    <div class="k a">Sıfırdan<br>küçük CNN</div><div class="ok">→</div>
+    <div class="k a">Transfer öğrenme<br>MobileNetV2</div><div class="ok">→</div>
+    <div class="k a">5 hazır ağ<br>aynı tarifle</div><div class="ok">→</div>
+    <div class="k a">Hibrit ve<br>topluluk</div><div class="ok">→</div>
+    <div class="k d">Ek veriyle<br>yeniden eğitim (v3)</div>
+  </div>
+  <table>
+    <tr><th>Adım</th><th>Neden</th><th class="s">Test doğruluğu</th><th class="s">Test macro F1</th></tr>
+    <tr><td>Klasik: HOG + HSV renk + SVM</td><td>Temel çizgi: el yapımı öznitelikler ne kadarını çözüyor?</td><td class="s">0,713</td><td class="s">0,707</td></tr>
+    <tr><td>Küçük CNN (sıfırdan, 392 bin parametre)</td><td>Öznitelikleri veriden öğrenmek yetiyor mu?</td><td class="s">0,766</td><td class="s">0,771</td></tr>
+    <tr><td>MobileNetV2 (ImageNet ağırlıklı)</td><td>3.323 eğitim görüntüsü sıfırdan öğrenmek için az; hazır öznitelikler</td><td class="s">0,803</td><td class="s">0,805</td></tr>
+    <tr><td>ConvNeXtTiny (5 ağın en iyisi)</td><td>Hangi mimari bu veriye en uygun?</td><td class="s">0,888</td><td class="s">0,893</td></tr>
+    <tr><td>Hibrit: ConvNeXtTiny öznitelik + SVM</td><td>Derin öznitelik + klasik sınıflandırıcı</td><td class="s">0,903</td><td class="s">0,910</td></tr>
+    <tr><td>Topluluk: ConvNeXtTiny + EfficientNetV2B0</td><td>İki ağın olasılık ortalaması; tek TFLite dosyası olur</td><td class="s">0,895</td><td class="s">0,900</td></tr>
+    <tr class="vurgu"><td>v3: aynı topluluk, ek veriyle</td><td>Evde çekilen fotoğraflarda veri kayması</td><td class="s">0,889</td><td class="s">0,893</td></tr>
+  </table>
+  <div class="kutu">
+    <p><b>Uygulama için seçilen: topluluk.</b> Testte birinci hibritti (0,903), ama SVM tek bir TFLite dosyasına çevrilemiyor ve “emin değilim” uyarısı için güvenilir olasılık vermiyor. Topluluk testte 0,8 puan geride (yaklaşık 6 görüntü). Model seçimi doğrulama setinde yapıldı; tablodaki test sonuçları seçimden sonra, her model için bir kez raporlandı.</p>
+  </div>
+</section>
+
+<!-- 2.1 / 2.2 Klasik temel yöntem -->
+<section class="sayfa" data-bolum="Soru 2 · Klasik temel yöntem" data-olcut="2.1, 2.2" data-icerik="2.1 Klasik temel yöntem">
+  <div class="etiket">2.1 · Temel model · 2.2 · Öznitelik çıkarımı</div>
+  <h2>Klasik temel: HOG + HSV renk histogramı + SVM</h2>
+  <p class="ozet">Şekil ve doku için HOG <span class="at" data-k="hog"></span>, renk için HSV histogramı; ikisi uç uca eklenip RBF çekirdekli SVM <span class="at" data-k="svm"></span> ile sınıflandırıldı.</p>
+  <div class="akis">
+    <div class="k">Görüntü<br>524×524 RGB</div><div class="ok">→</div>
+    <div class="k">128×128'e küçült<br>(INTER_AREA)</div><div class="ok">→</div>
+    <div class="k a">Gri → HOG<br>1.764 sayı</div><div class="ok">+</div>
+    <div class="k a">HSV → histogram<br>32 + 16 + 16 = 64 sayı</div><div class="ok">→</div>
+    <div class="k">StandardScaler<br>1.828 sayı</div><div class="ok">→</div>
+    <div class="k d">SVM, RBF<br>C = 3, dengeli</div>
+  </div>
+  <div class="iki">
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/02_deney1_oznitelik.png" style="height:175px">
+        <figcaption>Deney 1: öznitelik seti, doğrulama seti (SVM, C=10)</figcaption>
+      </figure>
+      <p class="kucuk" style="margin-top:6px">Renk tek başına HOG'dan güçlü (0,681'e 0,499), ikisi birlikte en iyi (0,716). Şekil ve renk birbirini tamamlıyor.</p>
+    </div>
+    <div>
+      <ul>
+        <li><b>Neden SVM:</b> 1.828 boyutlu, 3.323 örnekli veride iyi çalışan, az ayarla güçlü sonuç veren bir sınıflandırıcı. RBF çekirdeği doğrusal olmayan sınırları öğrenir.</li>
+        <li><b>Dengesizliğe karşı:</b> <code>class_weight="balanced"</code>; küçük sınıfların hatası daha pahalı sayılır.</li>
+        <li><b>Ölçekleme:</b> StandardScaler yalnız eğitim setine uydurulup doğrulama ve teste uygulandı (sızıntı yok).</li>
+        <li><b>C seçimi:</b> 0,3–100 arası doğrulamada denendi; C=3 seçildi (2.4'te).</li>
+        <li><b>Hız:</b> öznitelik çıkarımı 2,9 ms, SVM tahmini 2,5 ms/görüntü (bilgisayarda).</li>
+        <li><b>Tekrarlanabilirlik:</b> Colab (OpenCV 5.0, scikit-learn 1.6) ile bilgisayar (OpenCV 4.14, scikit-learn 1.9) sonuçları 4 ondalığa kadar aynı.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2.2 HOG ayrıntısı -->
+<section class="sayfa" data-bolum="Soru 2 · Öznitelik çıkarımı" data-olcut="2.2" data-icerik="2.2 HOG öznitelikleri">
+  <div class="etiket">2.2 · Öznitelik çıkarımı</div>
+  <h2>HOG: hücrelerdeki kenar yönlerinin histogramı</h2>
+  <p class="ozet">Dalal ve Triggs'in yöntemi <span class="at" data-k="hog"></span> numpy ile yazıldı; Colab'daki OpenCV 5.0'da <span class="at" data-k="opencv"></span> <code>cv2.HOGDescriptor</code> bulunmuyor.</p>
+  <div class="iki-sag">
+    <div>
+      <ol>
+        <li><b>Gradyan:</b> her pikselde yatay ve dikey türev; büyüklük ve yön (0–180°).</li>
+        <li><b>Hücre histogramı:</b> 128×128 görüntü 16×16 piksellik hücrelere bölünür (8×8 hücre). Her hücrede gradyan yönleri 9 kutulu histograma, büyüklükle ağırlıklı ve komşu kutulara paylaştırılarak eklenir.</li>
+        <li><b>Blok normalizasyonu:</b> 2×2 hücrelik bloklar, bir hücre kaydırılarak (7×7 blok). Her blok L2-Hys ile normalize edilir: L2 normalizasyonu, 0,2'de kırpma, yeniden normalizasyon. Işık değişimine dayanıklılık sağlar.</li>
+        <li><b>Boyut:</b> 7 × 7 blok × 4 hücre × 9 yön = <b>1.764</b>.</li>
+      </ol>
+      <div class="kutu">
+        <p><b>HSV renk histogramı:</b> ton (H) 32, doygunluk (S) 16, parlaklık (V) 16 kutu; toplam 64 sayı. Ton parlaklıktan ayrı olduğu için camı plastikten, kartonu kağıttan ayırmaya yardım ediyor.</p>
+      </div>
+      <p class="kucuk soluk">Sınırlılık: HOG nesnenin dönüşüne duyarlı, malzemenin parlaklığını ya da saydamlığını doğrudan görmüyor. En zayıf sınıflar diğer çöp (F1 0,49) ve karton (0,60).</p>
+    </div>
+    <figure>
+      <img src="../ciktilar/sekiller/02_hog_gorsellestirme.png" style="width:500px">
+      <figcaption>Dört örnekte HOG: her hücredeki baskın kenar yönleri</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2.2 Küçük CNN -->
+<section class="sayfa" data-bolum="Soru 2 · Model mimarisi" data-olcut="2.2" data-icerik="2.2 Sıfırdan küçük CNN">
+  <div class="etiket">2.2 · Model mimarisi</div>
+  <h2>Sıfırdan eğitilen küçük CNN</h2>
+  <p class="ozet">Hazır ağ kullanmadan, öznitelikleri tamamen bu veriden öğrenen 4 bloklu bir evrişimli ağ.</p>
+  <div class="iki">
+    <div>
+      <table class="katman sik">
+        <tr><th>Katman</th><th>Çıkış boyutu</th></tr>
+        <tr><td>Girdi (0–255 RGB)</td><td>224 × 224 × 3</td></tr>
+        <tr><td>Rescaling(1/255)</td><td>224 × 224 × 3</td></tr>
+        <tr><td>Blok 1: Conv 3×3 (32) → BN → ReLU → MaxPool</td><td>112 × 112 × 32</td></tr>
+        <tr><td>Blok 2: Conv 3×3 (64) → BN → ReLU → MaxPool</td><td>56 × 56 × 64</td></tr>
+        <tr><td>Blok 3: Conv 3×3 (128) → BN → ReLU → MaxPool</td><td>28 × 28 × 128</td></tr>
+        <tr><td>Blok 4: Conv 3×3 (256) → BN → ReLU → MaxPool</td><td>14 × 14 × 256</td></tr>
+        <tr><td>GlobalAveragePooling</td><td>256</td></tr>
+        <tr><td>Dropout(0,3)</td><td>256</td></tr>
+        <tr><td>Dense(9) → Softmax</td><td>9 olasılık</td></tr>
+      </table>
+      <p class="kucuk">Toplam yaklaşık 392 bin parametre. Evrişimlerde L2 düzenlileştirme (1e-4), bias yok (BatchNorm zaten kaydırma yapıyor). Son katmandan önce dropout <span class="at" data-k="dropout"></span>.</p>
+    </div>
+    <div>
+      <h3>Tasarım kararları</h3>
+      <ul>
+        <li><b>Conv 3×3:</b> küçük çekirdekler üst üste konunca geniş alanı az parametreyle görür.</li>
+        <li><b>BatchNorm</b> <span class="at" data-k="bn"></span><b>:</b> eğitimi hızlandırır ve kararlı hâle getirir.</li>
+        <li><b>ReLU:</b> doğrusal olmayanlık; gradyan sönmesine karşı.</li>
+        <li><b>MaxPool:</b> her blokta boyutu yarıya indirir, küçük kaymalara dayanıklılık.</li>
+        <li><b>Global Average Pooling:</b> düzleştirme yerine; parametre sayısını ve aşırı öğrenmeyi azaltır.</li>
+        <li><b>Softmax çıktı:</b> 9 sınıfın olasılıkları (toplamı 1). Kayıp: seyrek kategorik çapraz entropi.</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Sonuç:</b> artırmasız hâli testte 0,766 doğruluk ile klasik yöntemi (0,713) geçti, ama ImageNet ağırlıklı MobileNetV2'nin (0,803) gerisinde kaldı. 3.323 eğitim görüntüsü sıfırdan güçlü öznitelik öğrenmeye yetmiyor; bu yüzden transfer öğrenmeye geçildi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.2 Transfer öğrenme: 5 hazır ağ -->
+<section class="sayfa" data-bolum="Soru 2 · Model mimarisi" data-olcut="2.2" data-icerik="2.2 Transfer öğrenme: 5 hazır ağ">
+  <div class="etiket">2.2 · Model mimarisi</div>
+  <h2>Transfer öğrenme: 5 hazır ağ aynı koşullarda yarıştı</h2>
+  <p class="ozet">ImageNet'te eğitilmiş taban + bu probleme özel küçük bir sınıflandırıcı başı. Hepsine aynı veri, aynı tarif, aynı tohum.</p>
+  <div class="akis">
+    <div class="k">Girdi 224×224×3<br>0–255 RGB</div><div class="ok">→</div>
+    <div class="k a">Ağın kendi ön işlemesi<br>(modelin içinde)</div><div class="ok">→</div>
+    <div class="k d">ImageNet tabanı<br>(sınıflandırıcısız)</div><div class="ok">→</div>
+    <div class="k">Global Average<br>Pooling</div><div class="ok">→</div>
+    <div class="k">Dropout<br>0,3</div><div class="ok">→</div>
+    <div class="k">Dense(9)<br>Softmax</div>
+  </div>
+  <table>
+    <tr><th>Taban ağ</th><th class="s">Parametre</th><th class="s">İnce ayarda açık</th><th>Ön işleme (modelin içinde)</th><th class="s">Eğitim</th><th class="s">Doğrulama macro F1</th></tr>
+    <tr class="vurgu"><td>ConvNeXtTiny <span class="at" data-k="convnext"></span></td><td class="s">27,8 M</td><td class="s">18,5 M</td><td>Ağın kendi katmanı</td><td class="s">20,7 dk</td><td class="s">0,890</td></tr>
+    <tr><td>EfficientNetV2B0 <span class="at" data-k="effv2"></span></td><td class="s">5,9 M</td><td class="s">3,1 M</td><td>Ağın kendi katmanı</td><td class="s">7,8 dk</td><td class="s">0,861</td></tr>
+    <tr><td>MobileNetV3Large <span class="at" data-k="mnv3"></span></td><td class="s">3,0 M</td><td class="s">2,5 M</td><td>Ağın kendi katmanı</td><td class="s">5,7 dk</td><td class="s">0,845</td></tr>
+    <tr><td>DenseNet121 <span class="at" data-k="densenet"></span></td><td class="s">7,0 M</td><td class="s">2,9 M</td><td>x/255, ImageNet ortalama/std</td><td class="s">12,0 dk</td><td class="s">0,841</td></tr>
+    <tr><td>MobileNetV2 <span class="at" data-k="mnv2"></span></td><td class="s">2,3 M</td><td class="s">1,8 M</td><td>x/127,5 − 1</td><td class="s">7,0 dk</td><td class="s">0,831</td></tr>
+  </table>
+  <div class="iki">
+    <ul class="kucuk">
+      <li><b>Neden bu beşi:</b> mobil için tasarlanmış hafif ağlar (MobileNetV2/V3, EfficientNetV2B0), klasik yoğun bağlantılı bir ağ (DenseNet121) ve güncel bir mimari (ConvNeXtTiny). Hepsi Keras'ta <span class="at" data-k="keras"></span> ImageNet ağırlıklarıyla hazır.</li>
+      <li><b>Ön işleme modelin içinde:</b> her ağın beklediği ölçekleme bir katman olarak modele kondu; uygulama hep ham 0–255 piksel verir.</li>
+    </ul>
+    <ul class="kucuk">
+      <li><b>ConvNeXtTiny neden önde:</b> en büyük ağ; büyük çekirdekli evrişimler ve katman normalizasyonuyla güncel bir tasarım. Bedeli boyut ve süre: 27,8 M parametre, en uzun eğitim.</li>
+      <li><b>Seçim doğrulamaya göre:</b> tablo doğrulama macro F1 sırasında. Test sonuçları Soru 3'te.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2.2 Hibrit ve topluluk -->
+<section class="sayfa" data-bolum="Soru 2 · Model mimarisi" data-olcut="2.2, 2.1" data-icerik="2.2 Hibrit ve topluluk">
+  <div class="etiket">2.2 · Model mimarisi</div>
+  <h2>Hibrit ve topluluk: iki farklı birleştirme</h2>
+  <p class="ozet">Hibrit derin öznitelikleri klasik bir sınıflandırıcıya verir; topluluk iki ağın kararlarının ortalamasını alır.</p>
+  <div class="iki">
+    <div>
+      <h3>Hibrit: ConvNeXtTiny öznitelik + SVM</h3>
+      <div class="akis">
+        <div class="k">Görüntü</div><div class="ok">→</div>
+        <div class="k a">Eğitilmiş ConvNeXtTiny<br>GAP çıkışı (768)</div><div class="ok">→</div>
+        <div class="k d">SVM, RBF<br>C = 3, dengeli</div>
+      </div>
+      <p class="kucuk">C doğrulamada seçildi. HOG + renk öznitelikleri de eklenerek denendi (C=1); doğrulamada daha kötü çıktı (0,898'e 0,907).</p>
+      <h3 style="margin-top:8px">Topluluk: ConvNeXtTiny + EfficientNetV2B0</h3>
+      <div class="akis">
+        <div class="k">Görüntü</div><div class="ok">→</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><div class="k a">ConvNeXtTiny → 9 olasılık</div><div class="k a">EfficientNetV2B0 → 9 olasılık</div></div><div class="ok">→</div>
+        <div class="k d">Ortalama<br>(Average katmanı)</div>
+      </div>
+      <p class="kucuk">Doğrulamada en iyi 2 ve en iyi 3 tek ağ birleştirildi; ikili daha iyi çıktı (0,894'e 0,889). İki ağ aynı girdiyi alan tek bir Keras modelinde birleştirildi; böylece tek bir TFLite dosyası oldu.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Model</th><th class="s">Doğrulama F1</th><th class="s">Test F1</th></tr>
+        <tr><td>Hibrit: ConvNeXtTiny + SVM</td><td class="s">0,907</td><td class="s">0,910</td></tr>
+        <tr><td>Hibrit: ConvNeXtTiny + HOG + renk + SVM</td><td class="s">0,898</td><td class="s">0,899</td></tr>
+        <tr class="vurgu"><td>Topluluk: ConvNeXtTiny + EfficientNetV2B0</td><td class="s">0,894</td><td class="s">0,900</td></tr>
+        <tr><td>ConvNeXtTiny (tek)</td><td class="s">0,890</td><td class="s">0,893</td></tr>
+        <tr><td>Topluluk: + MobileNetV3Large (üçlü)</td><td class="s">0,889</td><td class="s">0,888</td></tr>
+      </table>
+      <div class="kutu">
+        <p><b>Neden uygulamada topluluk:</b></p>
+        <ul>
+          <li>Tek TFLite dosyası; telefonda ek bir SVM kütüphanesi gerekmez.</li>
+          <li>Softmax olasılığı veriyor; “emin değilim” uyarısı (eşik 0,6) buna dayanıyor. SVM'in olasılığı ek kalibrasyon ister ve güvenilir değil.</li>
+          <li>Fark küçük: testte 0,8 puan doğruluk (yaklaşık 6 görüntü).</li>
+        </ul>
+      </div>
+      <p class="kucuk soluk">Not: uygulamadaki model hibrit değil, topluluktur. Raporun geri kalanında bu ayrım korunur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2.3 Eğitim süreci -->
+<section class="sayfa" data-bolum="Soru 2 · Eğitim süreci" data-olcut="2.3" data-icerik="2.3 Eğitim ortamı ve hiperparametreler">
+  <div class="etiket">2.3 · Eğitim süreci</div>
+  <h2>Eğitim ortamı, iki aşamalı tarif ve hiperparametreler</h2>
+  <p class="ozet">Bütün hazır ağlar aynı tarifle eğitildi; adil karşılaştırma için yalnız taban ağ değişti.</p>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>Ortam</th><th>Değer</th></tr>
+        <tr><td>Donanım</td><td>Google Colab, NVIDIA Tesla T4 GPU</td></tr>
+        <tr><td>Yazılım</td><td>Python 3.13, TensorFlow 2.21 <span class="at" data-k="tf"></span>, Keras 3.13 (v3'te 3.15), NumPy 2.4</td></tr>
+        <tr><td>Klasik yöntem</td><td>OpenCV, scikit-learn (SVM, StandardScaler)</td></tr>
+        <tr><td>Bilgisayar tarafı</td><td>Veri hazırlama, testler, TFLite çalıştırma (ai-edge-litert)</td></tr>
+        <tr><td>Tekrarlanabilirlik</td><td>Tohum 42; bölme dosyası sabit (<code>splits.csv</code>)</td></tr>
+      </table>
+      <table class="sik">
+        <tr><th>Hiperparametre</th><th>Değer</th></tr>
+        <tr><td>Giriş, yığın</td><td>224×224×3, batch 32</td></tr>
+        <tr><td>Optimize edici, kayıp</td><td>Adam <span class="at" data-k="adam"></span>; seyrek kategorik çapraz entropi</td></tr>
+        <tr><td>Sınıf ağırlığı</td><td>w<sub>c</sub> = N / (9 · n<sub>c</sub>) (az örnekli sınıf daha ağır)</td></tr>
+        <tr><td>Sınıflandırıcı başı</td><td>GAP → Dropout 0,3 → Dense 9 → Softmax</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>İki aşamalı eğitim</h3>
+      <table class="sik">
+        <tr><th></th><th>1. aşama</th><th>2. aşama (ince ayar)</th></tr>
+        <tr><td>Taban</td><td>Donuk</td><td>Son %30'u açık, BatchNorm donuk</td></tr>
+        <tr><td>Öğrenme oranı</td><td>1e-3</td><td>1e-4, ilerleme durunca yarıya (en az 1e-6)</td></tr>
+        <tr><td>En fazla tur</td><td>20</td><td>25</td></tr>
+        <tr><td>Erken durdurma</td><td>4 tur sabır</td><td>5 tur sabır</td></tr>
+      </table>
+      <ul class="kucuk">
+        <li><b>Neden iki aşama:</b> yeni eklenen baş rastgele başlar; taban hemen açılırsa büyük gradyanlar ImageNet özniteliklerini bozar. Önce yalnız baş öğrenir, sonra tabanın son katmanları küçük öğrenme oranıyla bu veriye uyarlanır.</li>
+        <li><b>BatchNorm donuk:</b> küçük yığınlarda istatistikler gürültülü; ImageNet istatistikleri korunur.</li>
+        <li><b>Erken durdurma:</b> doğrulama kaybı izlenir, en iyi turun ağırlıklarına geri dönülür.</li>
+      </ul>
+      <table class="sik">
+        <tr><th>Tur (1. + 2. aşama) ve süre</th><th class="s">İlk topluluk</th><th class="s">v3 (uygulamada)</th></tr>
+        <tr><td>ConvNeXtTiny</td><td class="s">20 + 18 tur, 20,7 dk</td><td class="s">19 + 12 tur, 34,5 dk</td></tr>
+        <tr><td>EfficientNetV2B0</td><td class="s">20 + 14 tur, 7,8 dk</td><td class="s">15 + 14 tur, 20,1 dk</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 2.3 Yeniden eğitim v2, v3 -->
+<section class="sayfa" data-bolum="Soru 2 · Eğitim süreci" data-olcut="2.3" data-icerik="2.3 Ek veriyle yeniden eğitim (v2, v3)">
+  <div class="etiket">2.3 · Eğitim süreci</div>
+  <h2>Veri kayması fark edildi: ek veriyle yeniden eğitim</h2>
+  <p class="ozet">RealWaste testinde 0,895 olan model, evde telefonla çekilen 103 fotoğrafta 0,340'a düştü. Aynı topluluk ek veriyle iki kez yeniden eğitildi.</p>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>v3 eğitim verisi (kaynak)</th><th class="s">Görüntü</th><th>Lisans</th></tr>
+        <tr><td>Garbage Dataset (Kaggle) <span class="at" data-k="garbage"></span></td><td class="s">3.948</td><td>MIT</td></tr>
+        <tr><td>RealWaste (yalnız eğitim bölümü)</td><td class="s">3.323</td><td>CC BY-NC-SA 4.0</td></tr>
+        <tr><td>Recyclable and Household Waste (Kaggle) <span class="at" data-k="evatigi"></span></td><td class="s">2.830 + 442</td><td>MIT</td></tr>
+        <tr><td>TACO (etiket kutularından kesilen nesneler) <span class="at" data-k="taco"></span></td><td class="s">1.028</td><td>CC BY 4.0</td></tr>
+        <tr><td>Kendi telefon fotoğraflarımız (103 × 4 tekrar)</td><td class="s">412</td><td>kendi çekimimiz</td></tr>
+        <tr class="vurgu"><td>Toplam</td><td class="s">11.983</td><td></td></tr>
+      </table>
+      <ul class="kucuk">
+        <li><b>v2:</b> RealWaste + iki Kaggle seti (9.326 görüntü, 45 dk).</li>
+        <li><b>v3:</b> v2'nin verisine telefon testinde takılan nesneleri hedefleyen veri eklendi: ambalajlar ve küçük kutular (TACO, ev atığı setinin stüdyo klasörleri), ek 400 cam ve 400 karton, telefon fotoğrafları. 55 dk.</li>
+        <li>Mimari, tarif ve ImageNet başlangıcı aynı; RealWaste'in doğrulama ve test bölümleri hiç değişmedi.</li>
+        <li>Ek veri de benzerlik gruplarına göre %80/%10/%10 bölündü (eşik 0,80).</li>
+        <li><b>Sızıntı önlemi:</b> RealWaste'in doğrulama ya da test görüntülerine bu eşikte benzeyen ek görüntüler eğitime alınmadan atıldı.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kutu">
+        <p><b>Kurallar sonuçlar görülmeden önce yazıldı.</b> v3'ün aday olma koşulu (yalnız doğrulama setleriyle): RealWaste'te eski modele göre kayıp ≤ 0,03, ek veride v2'ye göre kayıp ≤ 0,02, TACO'da v2'den iyi. Son seçim eğitimde olmayan yeni telefon fotoğraflarıyla.</p>
+      </div>
+      <table class="sik">
+        <tr><th>Doğrulama macro F1</th><th class="s">Eski</th><th class="s">v2</th><th class="s">v3</th></tr>
+        <tr><td>RealWaste (715)</td><td class="s">0,894</td><td class="s">0,879</td><td class="s">0,880</td></tr>
+        <tr><td>Ek veri (720)</td><td class="s">0,626</td><td class="s">0,919</td><td class="s">0,924</td></tr>
+        <tr><td>TACO kesitleri (92)</td><td class="s">0,588</td><td class="s">0,480</td><td class="s">0,760</td></tr>
+      </table>
+      <p class="kucuk">Koşul sağlandı: RealWaste kaybı 0,013, ek veride v2'den 0,006 iyi, TACO'da +0,280. Yeni 47 ev fotoğrafında doğruluk: eski 0,362, v2 0,468, v3 0,638 (Soru 3).</p>
+      <p class="kucuk soluk">Telefon fotoğrafları v3'ün eğitiminde olduğu için o 103 fotoğraf v3 için test sayılmaz; v3 başka nesnelerin 47 yeni fotoğrafıyla ölçüldü.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2.4 Aşırı öğrenme: eğriler -->
+<section class="sayfa" data-bolum="Soru 2 · Aşırı öğrenme" data-olcut="2.4" data-icerik="2.4 Aşırı öğrenme: eğitim/doğrulama eğrileri">
+  <div class="etiket">2.4 · Aşırı öğrenme ile mücadele</div>
+  <h2>Aşırı öğrenme var; erken durdurma en iyi turu seçti</h2>
+  <p class="ozet">Uygulamadaki modelin (v3) iki üyesinin eğitim ve doğrulama eğrileri. Gri kesikli çizgi ince ayarın başladığı, mavi noktalı çizgi seçilen tur.</p>
+  <div class="iki-sol">
+    <figure>
+      <img src="../ciktilar/sekiller/06_egriler_egitim_dogrulama.png" style="height:330px">
+      <figcaption>v3: ConvNeXtTiny (üst) ve EfficientNetV2B0 (alt), doğruluk ve kayıp</figcaption>
+    </figure>
+    <div>
+      <table class="sik">
+        <tr><th>Seçilen turda doğruluk</th><th class="s">Eğitim</th><th class="s">Doğrulama</th><th class="s">Açık</th></tr>
+        <tr class="vurgu"><td>v3 · ConvNeXtTiny</td><td class="s">0,983</td><td class="s">0,893</td><td class="s">9 puan</td></tr>
+        <tr class="vurgu"><td>v3 · EfficientNetV2B0</td><td class="s">0,941</td><td class="s">0,864</td><td class="s">8 puan</td></tr>
+        <tr><td>İlk topluluk · ConvNeXtTiny</td><td class="s">0,999</td><td class="s">0,885</td><td class="s">11 puan</td></tr>
+        <tr><td>İlk topluluk · EfficientNetV2B0</td><td class="s">0,963</td><td class="s">0,855</td><td class="s">11 puan</td></tr>
+      </table>
+      <p class="kucuk"><b>Okuma:</b> ince ayar başlayınca eğitim doğruluğu 1'e yaklaşıyor, doğrulama 0,86–0,90'da kalıyor. Doğrulama kaybının en düşük olduğu turun ağırlıkları geri yüklendi. Ek veriyle açık 11 puandan 8–9 puana indi; iki doğrulama seti aynı olmadığı için bu karşılaştırma yaklaşıktır.</p>
+      <h3>Kullanılan teknikler</h3>
+      <ul class="kucuk">
+        <li><b>Veri artırma</b> (yalnız eğitimde): çevirme, döndürme, kırpma, renk.</li>
+        <li><b>Dropout 0,3</b> sınıflandırıcı başında.</li>
+        <li><b>Erken durdurma</b>, doğrulama kaybına göre; en iyi ağırlıklara dönüş.</li>
+        <li><b>Öğrenme oranını düşürme:</b> ince ayarda 1e-4, ilerleme durunca yarıya.</li>
+        <li><b>Tabanın yalnız son %30'u açık</b>, BatchNorm donuk: öğrenilen parametre sınırlı.</li>
+        <li><b>L2 düzenlileştirme</b> (küçük CNN'de) ve <b>SVM'de C seçimi</b> (sonraki sayfa).</li>
+      </ul>
+      <p class="kucuk soluk">Açık tamamen kapanmadı; bu bir sınırlılık olarak Soru 3'te de geçiyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2.4 Küçük CNN ve SVM -->
+<section class="sayfa" data-bolum="Soru 2 · Aşırı öğrenme" data-olcut="2.4" data-icerik="2.4 Artırmanın ve C'nin etkisi">
+  <div class="etiket">2.4 · Aşırı öğrenme ile mücadele</div>
+  <h2>Her teknik işe yaramadı: artırma ve C değeri</h2>
+  <p class="ozet">Küçük CNN'de güçlü artırma öğrenmeyi yavaşlattı; SVM'de C büyüdükçe eğitim ile doğrulama arası açıldı.</p>
+  <div class="iki">
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/03_egriler_kucuk_cnn.png" style="height:255px">
+        <figcaption>Küçük CNN: üstte artırmalı, altta artırmasız (kayıp ve doğruluk)</figcaption>
+      </figure>
+      <ul class="kucuk" style="margin-top:6px">
+        <li><b>Artırmalı:</b> daha yavaş öğrendi, doğrulama kaybı dalgalandığı için 38. turda erken durdu (doğrulama doğruluğu yaklaşık %59). Test 0,639.</li>
+        <li><b>Artırmasız:</b> 60 tur boyunca iyileşti (doğrulama yaklaşık %76). Test 0,766.</li>
+        <li>Eğitim ile doğrulama arası açık ikisinde de yaklaşık 0,1. Yorum: bu artırma küçük ağ için fazla güçlüydü ya da daha uzun eğitim isterdi. Hazır ağlarda aynı artırma kullanıldı.</li>
+      </ul>
+    </div>
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/02_deney3_C_secimi.png" style="height:235px">
+        <figcaption>Deney 3: SVM'de C değeri (log ölçek)</figcaption>
+      </figure>
+      <table class="sik" style="margin-top:6px">
+        <tr><th>C</th><th class="s">0,3</th><th class="s">1</th><th class="s">3</th><th class="s">10</th><th class="s">30</th></tr>
+        <tr><td>Doğrulama macro F1</td><td class="s">0,595</td><td class="s">0,673</td><td class="s">0,714</td><td class="s">0,716</td><td class="s">0,715</td></tr>
+      </table>
+      <p class="kucuk">C ≥ 10'da eğitim doğruluğu %100: model eğitim setini ezberliyor, doğrulama artmıyor. Fark 0,005'ten küçük olduğunda daha basit (daha küçük C) seçildi: <b>C = 3</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2.5 TFLite -->
+<section class="sayfa" data-bolum="Soru 2 · Model kaydı" data-olcut="2.5" data-icerik="2.5 TFLite dışa aktarma ve giriş tanımı">
+  <div class="etiket">2.5 · Model kaydı ve mobil entegrasyon hazırlığı</div>
+  <h2>TFLite float16: tek dosya, 68 MB, çıktısı Keras'la aynı</h2>
+  <p class="ozet">Topluluk tek bir Keras modelinde birleştirildi, SavedModel olarak dışa aktarıldı ve TensorFlow Lite'a <span class="at" data-k="litert"></span> çevrildi.</p>
+  <div class="iki">
+    <div>
+      <div class="formul" style="font-family:Consolas,monospace;font-size:10.3px;line-height:1.45">
+        girdi = keras.Input((224, 224, 3), name="goruntu")<br>
+        cikti = layers.Average()([m(girdi) for m in uyeler])<br>
+        model = keras.Model(girdi, cikti); model.export(klasor)<br>
+        c = tf.lite.TFLiteConverter.from_saved_model(klasor)<br>
+        c.optimizations = [tf.lite.Optimize.DEFAULT]<br>
+        c.target_spec.supported_types = [tf.float16]<br>
+        open("model_float16.tflite", "wb").write(c.convert())
+      </div>
+      <table class="sik">
+        <tr><th>Sürüm</th><th class="s">Boyut</th><th class="s">Keras ile aynı sınıf</th><th class="s">En büyük olasılık farkı</th></tr>
+        <tr><td>float32 (eski topluluk)</td><td class="s">134,9 MB</td><td class="s">%100</td><td class="s">0,000002</td></tr>
+        <tr><td>float16 (eski topluluk)</td><td class="s">67,7 MB</td><td class="s">%100</td><td class="s">0,0023</td></tr>
+        <tr class="vurgu"><td>float16 (v3, uygulamada)</td><td class="s">67,8 MB</td><td class="s">%100</td><td class="s">0,0028</td></tr>
+      </table>
+      <p class="kucuk"><b>Neden float16:</b> ağırlıklar yarı hassasiyette saklanınca dosya yarıya iniyor, tahminler değişmiyor (karşılaştırma test görüntülerinde). Boyut APK'ya sığması için önemli.</p>
+    </div>
+    <div>
+      <h3>Uygulamaya verilen tanım (<code>model_bilgisi.json</code>)</h3>
+      <table class="sik">
+        <tr><th>Alan</th><th>Değer</th></tr>
+        <tr><td>Giriş</td><td>[1, 224, 224, 3], float32, 0–255, RGB sırası</td></tr>
+        <tr><td>Küçültme</td><td>Bilinear (eğitimde antialias açık)</td></tr>
+        <tr><td>Normalizasyon</td><td>Modelin içinde; uygulama ek işlem yapmaz</td></tr>
+        <tr><td>Çıkış</td><td>[1, 9], softmax olasılıkları, <code>labels.txt</code> sırasıyla</td></tr>
+        <tr><td>Sınıflar</td><td>Karton, Yemek atığı, Cam, Metal, Diğer çöp, Kağıt, Plastik, Tekstil, Bitki (ve kutu renkleri)</td></tr>
+        <tr><td>Güven eşiği</td><td>0,6 → doğrulamada tahminlerin %88'i eşiğin üstünde ve bunların %93'ü doğru; testte %89 ve %95</td></tr>
+      </table>
+      <div class="kutu">
+        <p><b>Uygulamanın yapması gereken tek şey:</b> fotoğrafı EXIF yönüne göre döndürmek, ortadan kare kırpmak, 224×224'e küçültmek ve 0–255 piksel değerlerini vermek. Aynı dosya üç yerde kullanılıyor: Android uygulaması, Streamlit web demosu ve FastAPI sunucusu (Soru 4).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SORU 3 AYIRAÇ ============ -->
+<section class="sayfa ayirac" data-bolum="Soru 3" data-icerik="Soru 3 · Sonuçlar, görselleştirme ve hata analizi">
+  <div class="no">03</div>
+  <h2>Sonuçlar, görselleştirme ve hata analizi</h2>
+  <div class="soru">“Modelinizin test sonuçlarını tablo, grafik ve örnek görüntülerle sununuz. Modelinizin hangi görüntülerde ve neden hata yaptığını analiz ediniz; modelin sınırlılıklarını açıklayınız.”</div>
+  <table>
+    <tr><th>Ölçüt</th><th>Bu bölümde</th><th class="s">Puan</th></tr>
+    <tr><td>3.1 Performans sonuçlarının sunumu</td><td>Bütün modeller, test bir kez, temel yöntemle karşılaştırma</td><td class="s">5</td></tr>
+    <tr><td>3.2 Grafikler ve görselleştirme</td><td>Karışıklık matrisi, ROC/PR, eğriler</td><td class="s">5</td></tr>
+    <tr><td>3.3 Görsel sonuçlar</td><td>Doğru ve yanlış örnek tahminler</td><td class="s">5</td></tr>
+    <tr><td>3.4 Hata analizi</td><td>Sınıflar, ışık, netlik, zemin, ölçek; ev fotoğrafları</td><td class="s">5</td></tr>
+    <tr><td>3.5 Açıklanabilirlik ve sınırlılıklar</td><td>Grad-CAM, zemin testi, veri kayması</td><td class="s">5</td></tr>
+  </table>
+</section>
+
+<!-- 3.1 Sonuç tablosu -->
+<section class="sayfa" data-bolum="Soru 3 · Performans sonuçları" data-olcut="3.1" data-icerik="3.1 Bütün modellerin test sonuçları">
+  <div class="etiket">3.1 · Performans sonuçlarının sunumu</div>
+  <h2>Test sonuçları: bütün modeller, aynı 714 görüntü, bir kez</h2>
+  <p class="ozet">Modeller doğrulama setine göre seçildi; test sonuçları seçimden sonra, her model için bir kez raporlandı. Zemin sütunları her zemin kümesindeki doğruluk.</p>
+  <div class="iki-sol" style="grid-template-columns:1.4fr .6fr">
+    <table class="sik" style="font-size:10.2px">
+      <tr><th>Model</th><th class="s">Doğruluk</th><th class="s">Macro F1</th><th class="s">Macro AUC</th><th class="s">Gri zemin</th><th class="s">Soğuk zemin</th></tr>
+      <tr><td>Klasik: HOG + renk + SVM (temel)</td><td class="s">0,713</td><td class="s">0,707</td><td class="s">–</td><td class="s">0,697</td><td class="s">0,744</td></tr>
+      <tr><td>Küçük CNN, artırmalı</td><td class="s">0,639</td><td class="s">0,630</td><td class="s">0,937</td><td class="s">0,654</td><td class="s">0,610</td></tr>
+      <tr><td>Küçük CNN, artırmasız</td><td class="s">0,766</td><td class="s">0,771</td><td class="s">0,965</td><td class="s">0,754</td><td class="s">0,789</td></tr>
+      <tr><td>MobileNetV2 (ilk tarif)</td><td class="s">0,803</td><td class="s">0,805</td><td class="s">0,979</td><td class="s">0,831</td><td class="s">0,748</td></tr>
+      <tr><td>MobileNetV2</td><td class="s">0,824</td><td class="s">0,830</td><td class="s">0,980</td><td class="s">0,844</td><td class="s">0,785</td></tr>
+      <tr><td>DenseNet121</td><td class="s">0,824</td><td class="s">0,825</td><td class="s">0,984</td><td class="s">0,823</td><td class="s">0,825</td></tr>
+      <tr><td>MobileNetV3Large</td><td class="s">0,846</td><td class="s">0,849</td><td class="s">0,984</td><td class="s">0,853</td><td class="s">0,833</td></tr>
+      <tr><td>EfficientNetV2B0</td><td class="s">0,868</td><td class="s">0,871</td><td class="s">0,989</td><td class="s">0,887</td><td class="s">0,833</td></tr>
+      <tr><td>ConvNeXtTiny</td><td class="s">0,888</td><td class="s">0,893</td><td class="s">0,990</td><td class="s">0,895</td><td class="s">0,874</td></tr>
+      <tr><td>Topluluk (üçlü)</td><td class="s">0,882</td><td class="s">0,888</td><td class="s">0,992</td><td class="s">0,893</td><td class="s">0,862</td></tr>
+      <tr><td>Topluluk: ConvNeXtTiny + EffNetV2B0</td><td class="s">0,895</td><td class="s">0,900</td><td class="s">0,992</td><td class="s">0,906</td><td class="s">0,874</td></tr>
+      <tr><td>Hibrit: ConvNeXtTiny + HOG + renk + SVM</td><td class="s">0,895</td><td class="s">0,899</td><td class="s">–</td><td class="s">0,895</td><td class="s">0,894</td></tr>
+      <tr><td><b>Hibrit: ConvNeXtTiny öznitelik + SVM</b></td><td class="s"><b>0,903</b></td><td class="s"><b>0,910</b></td><td class="s">–</td><td class="s">0,908</td><td class="s">0,894</td></tr>
+      <tr class="vurgu"><td>v3 (uygulamada), TFLite, bilgisayarda</td><td class="s">0,887</td><td class="s">0,891</td><td class="s">0,992</td><td class="s">0,893</td><td class="s">0,874</td></tr>
+    </table>
+    <div>
+      <div class="sayi-kart" style="margin-bottom:8px"><div class="sayi">+17,4 puan</div><div class="ne">v3'ün klasik temel yönteme göre doğruluk farkı (0,713 → 0,887)</div></div>
+      <ul class="kucuk">
+        <li><b>Temel yöntemle karşılaştırma:</b> güçlü artırmayla eğitilen küçük CNN (0,639) dışında bütün derin modeller klasik yöntemi (0,713) geçti; en iyi tek ağ (ConvNeXtTiny) 17,5 puan önde.</li>
+        <li><b>Hibrit birinci</b>, ama uygulamada topluluk var (gerekçe 2.2'de). v3'ün Colab'daki sonucu 0,889 / 0,893; bilgisayardaki TFLite ile 0,887 (2 görüntü fark, küçültme kütüphanesi farkı).</li>
+        <li><b>Makaleyle:</b> RealWaste makalesinde <span class="at" data-k="realwaste"></span> en iyi doğruluk %89,19 (Inception V3 ve DenseNet121), ama rastgele bölmeyle. Bizim bölme grup bazlı ve daha zor; sonuçlar aynı düzeyde.</li>
+        <li><b>Zemin:</b> çoğu modelde soğuk zeminde doğruluk daha düşük. İki kümede sınıf karışımı farklı olduğu için fark yalnız zemine bağlanamaz (3.4, 3.5).</li>
+        <li>AUC SVM'li modellerde hesaplanmadı: SVM olasılık vermiyor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3.1 Sınıf bazında -->
+<section class="sayfa" data-bolum="Soru 3 · Performans sonuçları" data-olcut="3.1" data-icerik="3.1 Sınıf bazında sonuçlar">
+  <div class="etiket">3.1 · Performans sonuçlarının sunumu</div>
+  <h2>Sınıf bazında: en zayıf sınıflar diğer çöp ve karton</h2>
+  <p class="ozet">v3'ün RealWaste test setindeki sınıf sonuçları ve aynı sınıflarda klasik yöntemin F1'i.</p>
+  <div class="iki-sol">
+    <div>
+      <table>
+        <tr><th>Sınıf</th><th class="s">Test</th><th class="s">Kesinlik</th><th class="s">Duyarlılık</th><th class="s">F1</th><th class="s">AUC</th><th class="s">AP</th><th class="s">Klasik F1</th></tr>
+        <tr><td>Kağıt</td><td class="s">75</td><td class="s">0,935</td><td class="s">0,960</td><td class="s">0,947</td><td class="s">0,997</td><td class="s">0,977</td><td class="s">0,724</td></tr>
+        <tr><td>Yemek atığı</td><td class="s">62</td><td class="s">0,896</td><td class="s">0,968</td><td class="s">0,930</td><td class="s">0,998</td><td class="s">0,979</td><td class="s">0,821</td></tr>
+        <tr><td>Tekstil</td><td class="s">48</td><td class="s">0,870</td><td class="s">0,979</td><td class="s">0,922</td><td class="s">0,999</td><td class="s">0,989</td><td class="s">0,636</td></tr>
+        <tr><td>Cam</td><td class="s">63</td><td class="s">0,921</td><td class="s">0,921</td><td class="s">0,921</td><td class="s">0,999</td><td class="s">0,988</td><td class="s">0,806</td></tr>
+        <tr><td>Bitki</td><td class="s">66</td><td class="s">0,909</td><td class="s">0,909</td><td class="s">0,909</td><td class="s">0,991</td><td class="s">0,959</td><td class="s">0,812</td></tr>
+        <tr><td>Metal</td><td class="s">119</td><td class="s">0,891</td><td class="s">0,891</td><td class="s">0,891</td><td class="s">0,988</td><td class="s">0,964</td><td class="s">0,742</td></tr>
+        <tr><td>Plastik</td><td class="s">138</td><td class="s">0,867</td><td class="s">0,848</td><td class="s">0,857</td><td class="s">0,987</td><td class="s">0,956</td><td class="s">0,728</td></tr>
+        <tr><td>Karton</td><td class="s">69</td><td class="s">0,917</td><td class="s">0,797</td><td class="s">0,853</td><td class="s">0,990</td><td class="s">0,926</td><td class="s">0,603</td></tr>
+        <tr><td>Diğer çöp</td><td class="s">74</td><td class="s">0,795</td><td class="s">0,784</td><td class="s">0,789</td><td class="s">0,976</td><td class="s">0,865</td><td class="s">0,489</td></tr>
+        <tr class="vurgu"><td>Macro ortalama</td><td class="s">714</td><td class="s"></td><td class="s"></td><td class="s">0,891</td><td class="s">0,992</td><td class="s"></td><td class="s">0,707</td></tr>
+      </table>
+      <p class="kucuk soluk">AP: ortalama kesinlik (PR eğrisinin altındaki alan). Satırlar F1'e göre sıralı.</p>
+    </div>
+    <div>
+      <div class="kutu">
+        <p><b>Kutu doğruluğu 0,903:</b> tahmin edilen kutu rengi 714 görüntünün %90,3'ünde doğru. Sınıf doğruluğundan (0,887) yüksek, çünkü karton-kağıt karışmaları kullanıcıyı yine doğru (mavi) kutuya gönderiyor.</p>
+      </div>
+      <ul class="kucuk">
+        <li><b>Diğer çöp</b> tanımı gereği karışık bir sınıf: kalem, fırça, karışık malzemeli eşya. Her sınıfa benzeyen örnekleri var; hem klasik yöntemde hem v3'te en zayıf.</li>
+        <li><b>Karton:</b> kesinlik yüksek (0,917), duyarlılık düşük (0,797). Model “karton” dediğinde çoğu zaman haklı, ama baskılı ve ambalaj kartonlarının bir kısmını plastik ya da metal sanıyor.</li>
+        <li><b>Tekstil:</b> duyarlılık 0,979, kesinlik 0,870: başka sınıftan bez ve kumaş benzeri nesneler de tekstile çekiliyor.</li>
+        <li><b>En büyük kazanç</b> klasik yönteme göre tekstil (+0,29), diğer çöp (+0,30) ve kartonda (+0,25): renk ve kenar dışında doku ve şekil bilgisi gereken sınıflar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3.2 Karışıklık matrisi -->
+<section class="sayfa" data-bolum="Soru 3 · Grafikler" data-olcut="3.2, 3.4" data-icerik="3.2 Karışıklık matrisi">
+  <div class="etiket">3.2 · Grafikler ve görselleştirme</div>
+  <h2>Karışıklık matrisi: hatalar hangi sınıflar arasında?</h2>
+  <p class="ozet">v3, RealWaste test seti. Satır gerçek sınıf, sütun tahmin; hücrede satıra göre oran ve parantezde görüntü sayısı.</p>
+  <div class="iki-sol">
+    <figure>
+      <img src="../ciktilar/sekiller/07_karisiklik_v3.png" style="height:372px">
+      <figcaption>v3 karışıklık matrisi (81 yanlış / 714)</figcaption>
+    </figure>
+    <div>
+      <table class="sik">
+        <tr><th>En sık karışma (gerçek → tahmin)</th><th class="s">Sayı</th></tr>
+        <tr><td>Karton → Plastik</td><td class="s">7</td></tr>
+        <tr><td>Plastik → Metal</td><td class="s">7</td></tr>
+        <tr><td>Plastik → Diğer çöp</td><td class="s">6</td></tr>
+        <tr><td>Bitki → Yemek atığı</td><td class="s">6</td></tr>
+        <tr><td>Metal → Diğer çöp</td><td class="s">5</td></tr>
+        <tr><td>Cam → Plastik / Plastik → Cam</td><td class="s">4 / 4</td></tr>
+        <tr><td>Diğer çöp → Plastik / Tekstil</td><td class="s">4 / 4</td></tr>
+      </table>
+      <ul class="kucuk">
+        <li><b>Plastik ↔ metal ↔ cam:</b> parlak, yansıtıcı yüzeyler; metalize ambalaj, şeffaf şişe. RealWaste makalesinde de aynı karışma var <span class="at" data-k="realwaste"></span>.</li>
+        <li><b>Karton → plastik:</b> baskılı, kaplamalı kartonlar (içecek kutusu gibi).</li>
+        <li><b>Bitki → yemek atığı:</b> yeşil yapraklı yığınlar; iki sınıf da organik ve kahverengi kutuya gidiyor, kullanıcı için zararı yok.</li>
+        <li><b>Diğer çöp</b> hem veren hem alan sınıf: belirsiz nesneler buraya düşüyor ya da buradan kaçıyor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3.2 ROC/PR -->
+<section class="sayfa" data-bolum="Soru 3 · Grafikler" data-olcut="3.2" data-icerik="3.2 ROC ve PR eğrileri">
+  <div class="etiket">3.2 · Grafikler ve görselleştirme</div>
+  <h2>ROC ve kesinlik-duyarlılık (PR) eğrileri</h2>
+  <p class="ozet">Uygulamadaki model (v3), RealWaste test seti; her sınıf için bire-karşı-hepsi.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/07_roc_pr_v3.png" style="height:332px">
+    <figcaption>v3: ROC (macro AUC 0,992) ve kesinlik-duyarlılık eğrileri; parantezde sınıfın AUC ve AP değeri</figcaption>
+  </figure>
+  <p class="kucuk" style="margin-top:6px"><b>Okuma:</b> ROC eğrileri sol üst köşeye yapışık: model doğru sınıfa neredeyse her zaman yanlış sınıflardan yüksek olasılık veriyor (AUC 0,976–0,999). PR eğrileri ayrımı daha net gösteriyor: diğer çöp (AP 0,865) ve karton (AP 0,926) erken düşüyor, yani yüksek duyarlılık istendiğinde bu iki sınıfta yanlış alarm artıyor. Eğitim ve doğrulama eğrileri 2.4'te.</p>
+</section>
+
+<!-- 3.2 Model karşılaştırma grafiği -->
+<section class="sayfa" data-bolum="Soru 3 · Grafikler" data-olcut="3.2, 3.1" data-icerik="3.2 Modellerin karşılaştırması">
+  <div class="etiket">3.2 · Grafikler ve görselleştirme</div>
+  <h2>Bütün modeller: doğrulama ve test sonucu yan yana</h2>
+  <p class="ozet">Satırlar doğrulama macro F1'ine göre sıralı; seçim bu sıraya göre yapıldı, test yalnız raporlandı.</p>
+  <div style="display:grid;grid-template-columns:590px 1fr;gap:22px">
+    <figure>
+      <img src="../ciktilar/sekiller/07_model_karsilastirma.png" style="height:368px">
+      <figcaption>Boş halka doğrulama, dolu nokta test macro F1'i</figcaption>
+    </figure>
+    <ul>
+      <li><b>Doğrulama teste genelleşti:</b> artırmalı küçük CNN dışında iki değer arasındaki fark 2 puandan az; sıralama büyük ölçüde aynı.</li>
+      <li><b>En büyük sıçrama transfer öğrenmeden:</b> sıfırdan eğitilen en iyi ağ testte 0,771, ImageNet ağırlıklı ağlar 0,805–0,893.</li>
+      <li><b>Birleştirmek az kazandırdı:</b> ConvNeXtTiny tek başına 0,893, ikili toplulukta 0,900, SVM ile 0,910. Üçüncü ağı eklemek işe yaramadı (0,888).</li>
+      <li><b>v3 RealWaste'te ilk topluluktan 0,7 puan geride</b> (0,900'e karşı 0,893). Bu bilerek kabul edildi: kazancı evde çekilen fotoğraflarda (3.4).</li>
+      <li><b>Uygulamada neden birinci değil:</b> hibrit tek TFLite dosyasına çevrilemiyor ve güvenilir olasılık vermiyor (2.2).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3.3 Örnek tahminler -->
+<section class="sayfa" data-bolum="Soru 3 · Görsel sonuçlar" data-olcut="3.3" data-icerik="3.3 Doğru ve yanlış örnek tahminler">
+  <div class="etiket">3.3 · Görsel sonuçlar</div>
+  <h2>Örnek tahminler: doğrular ve en emin yanlışlar</h2>
+  <p class="ozet">Üst sıra rastgele seçilmiş doğru tahminler; alt sıra modelin en emin olduğu 8 yanlış (etiket, tahmin ve güven görüntünün üstünde).</p>
+  <figure>
+    <img src="../ciktilar/sekiller/07_ornek_tahminler_v3.png" style="height:236px">
+    <figcaption>v3, RealWaste test seti. Kişisel bilgi içeren Paper_56 örneklere alınmadı.</figcaption>
+  </figure>
+  <div class="uc" style="margin-top:8px">
+    <div class="kutu"><p><b>Etiket belirsizliği:</b> “diğer çöp” etiketli mavi bez tekstil, “bitki” etiketli yeşil yapraklar yemek atığı, “kağıt” etiketli kağıt torba karton gibi görünüyor. Hatanın bir kısmı sınıf tanımından.</p></div>
+    <div class="kutu"><p><b>Malzeme görünmüyor:</b> metal maşa ve altın renkli tepsi “diğer çöp”, şeffaf plastik şişe “cam”, baskılı plastik bardak “metal”. Fotoğraftan malzemeyi ayırmak insan için de zor.</p></div>
+    <div class="kutu uyari"><p><b>Yüksek güvenle yanlış:</b> bu 8 örneğin güveni %95–100. 0,6 eşiği bunları yakalamıyor; v3'te eşiği geçip yanılan 34 görüntü var (3.4).</p></div>
+  </div>
+</section>
+
+<!-- 3.4 Koşullara göre -->
+<section class="sayfa" data-bolum="Soru 3 · Hata analizi" data-olcut="3.4" data-icerik="3.4 Hatalar hangi koşullarda yoğunlaşıyor">
+  <div class="etiket">3.4 · Hata analizi</div>
+  <h2>Hatalar hangi görüntü koşullarında yoğunlaşıyor?</h2>
+  <p class="ozet">714 test görüntüsü zemin tonuna, parlaklığa, keskinliğe ve nesnenin karedeki alanına (ölçek) göre üçe bölündü.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/07_hata_kosullar_v3.png" style="width:880px">
+    <figcaption>v3: koşullara göre test doğruluğu. Nesne alanı zemin testi maskelerinden; 25 görüntüde ölçülemedi.</figcaption>
+  </figure>
+  <div class="iki" style="margin-top:8px">
+    <ul class="kucuk">
+      <li><b>Işık:</b> en koyu üçte birde doğruluk 0,849, en açıkta 0,912. Koyu görüntülerde hata daha sık.</li>
+      <li><b>Ölçek:</b> nesne karenin %23'ünden küçükse 0,861, büyükse 0,900. Küçük nesnede model daha çok zemin görüyor.</li>
+      <li><b>Zemin:</b> gri 0,893, soğuk 0,874.</li>
+      <li><b>Keskinlik:</b> açık bir eğilim yok (0,891 / 0,912 / 0,857). En keskin dilimde düşüş var, ama o dilim bitki ve yemek yığınları gibi yoğun dokulu sınıflarla dolu; netlik kaybından gelmiyor.</li>
+    </ul>
+    <div class="kutu uyari">
+      <p><b>Dikkatli okumak gerekiyor:</b> her dilimde yaklaşık 238 görüntü var; 4–5 puanlık farklar bu sayıyla kesin değil. Ayrıca koşullar sınıflarla iç içe: bitki hemen hep gri zeminde, cam çoğunlukla soğuk zeminde. Bu yüzden “koyu görüntü hataya yol açıyor” değil, “hatalar koyu ve küçük nesneli görüntülerde biraz daha sık” demek doğru. Açı ve örtüşme ölçülmedi: veri setinde hepsi yukarıdan ve çoğu tek nesne.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3.4 Güven analizi -->
+<section class="sayfa" data-bolum="Soru 3 · Hata analizi" data-olcut="3.4" data-icerik="3.4 Güven ve “emin değilim” eşiği">
+  <div class="etiket">3.4 · Hata analizi</div>
+  <h2>Model ne zaman yanıldığını biliyor mu?</h2>
+  <p class="ozet">Yanlışların yarıdan çoğu düşük güvenle geliyor; uygulamadaki 0,6 eşiği bunları “emin değilim” olarak ayırıyor.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/07_guven_v3.png" style="height:212px">
+    <figcaption>Sol: doğru ve yanlış tahminlerin güveni (log ölçek). Sağ: eşik değiştikçe kapsam ve doğruluk. Kesikli çizgi: 0,6</figcaption>
+  </figure>
+  <div class="iki" style="margin-top:8px">
+    <table class="sik">
+      <tr><th>v3, RealWaste</th><th class="s">Doğrulama (715)</th><th class="s">Test (714)</th></tr>
+      <tr><td>Doğruların / yanlışların ortanca güveni</td><td class="s">0,993 / 0,597</td><td class="s">0,997 / 0,559</td></tr>
+      <tr><td>Eşiği (0,6) geçen tahmin oranı</td><td class="s">%87,7</td><td class="s">%89,4</td></tr>
+      <tr><td>Eşiği geçenlerin doğruluğu</td><td class="s">%93,1</td><td class="s">%94,7</td></tr>
+      <tr><td>Eşiğin altındakilerin doğruluğu</td><td class="s">%50,0</td><td class="s">%38,2</td></tr>
+      <tr><td>Eşiği geçip yanılan</td><td class="s">43 / 715</td><td class="s">34 / 714</td></tr>
+    </table>
+    <p class="kucuk"><b>Yorum:</b> testteki 81 yanlışın 47'si eşiğin altında kalıyor; uygulama bu durumda “emin değilim, tekrar çek” diyor. Kalan 34 hata modelin “emin yanıldığı” görüntüler; çoğunun sınıf tanımı belirsiz ya da malzemesi görünmüyor (3.3).<br><b>Eşik nasıl seçildi:</b> 0,6 ilk modelde test tablosuna bakılarak önerilmişti. Seçim test setine dayanmasın diye doğrulama setinde de ölçüldü; sonuç benzer çıktığı için değiştirilmedi. Yükseltilirse doğruluk artar ama kapsam düşer (0,8'de doğrulamada %78, testte %79).</p>
+  </div>
+</section>
+
+<!-- 3.4 / 3.5 Veri kayması: ev fotoğrafları -->
+<section class="sayfa" data-bolum="Soru 3 · Veri kayması" data-olcut="3.4, 3.5" data-icerik="3.4 Veri kayması: evde çekilen fotoğraflar">
+  <div class="etiket">3.4 · Hata analizi · 3.5 · Veri kayması</div>
+  <h2>Veri kayması: tesis fotoğrafından ev fotoğrafına</h2>
+  <p class="ozet">Kendi telefonumuzla evde çekilen fotoğraflar: farklı zemin (ahşap masa, örtü, yer), farklı ışık, RealWaste'te az bulunan nesneler.</p>
+  <div class="iki-sag">
+    <div>
+      <table class="sik">
+        <tr><th>103 fotoğraf, 30 nesne (14 Ara.)</th><th class="s">Eski</th><th class="s">v2</th></tr>
+        <tr><td>Doğruluk</td><td class="s">0,340</td><td class="s">0,476</td></tr>
+        <tr><td>Nesne başına doğruluk</td><td class="s">0,382</td><td class="s">0,518</td></tr>
+        <tr><td>Kutu rengi doğru</td><td class="s">0,485</td><td class="s">0,660</td></tr>
+        <tr><td>Emin olup yanılan</td><td class="s">47</td><td class="s">31</td></tr>
+      </table>
+      <table class="sik">
+        <tr><th>47 yeni fotoğraf, 24 nesne (15 Ara.)</th><th class="s">Eski</th><th class="s">v2</th><th class="s">v3</th></tr>
+        <tr><td>Doğruluk</td><td class="s">0,362</td><td class="s">0,468</td><td class="s">0,638</td></tr>
+        <tr><td>Nesne başına doğruluk</td><td class="s">0,516</td><td class="s">0,574</td><td class="s">0,698</td></tr>
+        <tr><td>Kutu rengi doğru</td><td class="s">0,638</td><td class="s">0,723</td><td class="s">0,851</td></tr>
+        <tr><td>Emin olup yanılan</td><td class="s">17</td><td class="s">10</td><td class="s">9</td></tr>
+      </table>
+      <ul class="kucuk">
+        <li><b>Düşüşün asıl nedeni ışık ya da uzaklık değil:</b> ev fotoğrafları daha karanlık (ortalama parlaklık 99, RealWaste 157). Ama parlaklığı düzeltmek doğruluğu en fazla 2, yakından kırpmak en fazla 4 puan değiştirdi. Küçük ürün kutuları, renkli ambalajlar, şeffaf kılıf gibi nesneler RealWaste'te çok az.</li>
+        <li><b>v3, v2'den iyi görünüyor ama kesin değil:</b> v3'ün bilip v2'nin bilemediği 9 fotoğraf, tersi 1 (McNemar <span class="at" data-k="mcnemar"></span> p = 0,021). Aynı nesnenin fotoğrafları bağımsız olmadığı için nesne bazında da bakıldı: 6 nesnede daha iyi, 1'inde daha kötü, 17'sinde eşit (işaret testi p = 0,125).</li>
+      </ul>
+    </div>
+    <div>
+      <figure>
+        <img src="../ciktilar/sekiller/07_telefon_yeni_ornekler.png" style="width:470px">
+        <figcaption>47 yeni fotoğraftan örnekler (her satırda bir nesneden bir fotoğraf)</figcaption>
+      </figure>
+      <p class="kucuk" style="margin-top:6px"><b>v3'ün hâlâ yanıldığı:</b> kuru yapraklar (9'da 3; bitki için ek veri yoktu, çoğu “yemek atığı”), süt kutusu (7'de 3), ilaç kutusu (3'te 1, kağıt sanılıyor), kağıt bardak (0/2, karton sanılıyor).</p>
+      <p class="kucuk"><b>Dürüst not:</b> 103 fotoğraf v3'ün eğitiminde; v3 yalnız 47 yeni fotoğrafla ölçüldü. v2 ile v3 arasındaki son seçim de bu 47 fotoğrafla yapıldığı için 0,638 biraz iyimser olabilir. Örnek küçük: 24 nesne, tek telefon, tek ev.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 Grad-CAM -->
+<section class="sayfa" data-bolum="Soru 3 · Açıklanabilirlik" data-olcut="3.5" data-icerik="3.5 Grad-CAM: model nereye bakıyor">
+  <div class="etiket">3.5 · Açıklanabilirlik</div>
+  <h2>Grad-CAM: model kararını görüntünün neresinden veriyor?</h2>
+  <p class="ozet">Uygulamadaki modelin (v3) iki ağı için ısı haritaları. Kırmızı: modelin söylediği sınıfa en çok katkı veren bölge.</p>
+  <figure>
+    <img src="../ciktilar/sekiller/07_gradcam_v3.png" style="height:266px">
+    <figcaption>Solda 5 doğru tahmin (rastgele), sağda modelin en emin olduğu 5 yanlış (3.3'teki örnekler); RealWaste test seti</figcaption>
+  </figure>
+  <div class="iki" style="margin-top:7px">
+    <ul class="kucuk">
+      <li><b>Doğrularda</b> ısı çoğunlukla nesnenin üstünde: konserve kutusu, kumaş, şişenin dibi. Karton kutuda kenarlarda toplanıyor.</li>
+      <li><b>Yanlışların çoğunda model yine nesneye bakıyor</b> ama malzemeyi karıştırıyor: yeşil yaprak, mavi bez, şeffaf şişe.</li>
+      <li><b>Zemine taştığı yerler:</b> tıraş bıçağında (güven %55) EfficientNetV2B0 nesnenin çevresine, metal maşada ConvNeXtTiny maşanın yanındaki zemine bakıyor.</li>
+    </ul>
+    <div>
+      <p class="kucuk"><b>Yöntem <span class="at" data-k="gradcam"></span>:</b> sınıf skorunun son öznitelik haritasına göre gradyanı kanal ağırlığı olur; ağırlıklı toplamın pozitif kısmı görüntüye bindirilir. İki ağ da ortalama (GAP) ve tek yoğun katmanla bittiği için gradyan o katmanın ağırlığına eşittir <span class="at" data-k="cam"></span>; haritalar doğrudan telefondaki TFLite dosyasından hesaplandı.</p>
+      <p class="kucuk"><b>Sonuç:</b> karar çoğunlukla nesneden geliyor ama zemin de katkı veriyor. Ne kadar olduğu sonraki sayfada ölçüldü.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 Zemin testi -->
+<section class="sayfa" data-bolum="Soru 3 · Açıklanabilirlik" data-olcut="3.5" data-icerik="3.5 Zemin testi: nesne mi, zemin mi">
+  <div class="etiket">3.5 · Açıklanabilirlik</div>
+  <h2>Zemin testi: zemini değiştirince ya da nesneyi silince ne oluyor?</h2>
+  <p class="ozet">689 test görüntüsünde nesne maskesi çıkarıldı (GrabCut <span class="at" data-k="grabcut"></span>); nesne aynı kalıp zemin değiştirildi ya da nesne silindi.</p>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>Koşul (689 görüntü)</th><th class="s">Eski topluluk</th><th class="s">v3</th></tr>
+        <tr><td>Özgün görüntü</td><td class="s">0,888</td><td class="s">0,885</td></tr>
+        <tr><td>Zemin öbür beton tonuna kaydırılmış</td><td class="s">0,837</td><td class="s">0,821</td></tr>
+        <tr><td>Düz gri zemin</td><td class="s">0,730</td><td class="s">0,739</td></tr>
+        <tr><td>Düz kahverengi zemin</td><td class="s">0,604</td><td class="s">0,733</td></tr>
+        <tr><td>Düz yeşil zemin</td><td class="s">0,618</td><td class="s">0,698</td></tr>
+        <tr><td>Düz siyah zemin</td><td class="s">0,676</td><td class="s">0,657</td></tr>
+        <tr><td>Nesne silinmiş (yalnız zemin)</td><td class="s">0,351</td><td class="s">0,357</td></tr>
+        <tr><td>Karşılaştırma: hep en büyük sınıf / yalnız zemin tonu</td><td class="s" colspan="2">0,197 / 0,263</td></tr>
+      </table>
+      <p class="kucuk soluk">25 görüntü (çoğu kenara taşan yığınlar) maskesi güvenilir olmadığı için teste alınmadı.</p>
+    </div>
+    <div>
+      <ul class="kucuk">
+        <li><b>Karar çoğunlukla nesneden:</b> nesne silinince doğruluk 0,885'ten 0,357'ye düşüyor.</li>
+        <li><b>Ama zemin de bilgi taşıyor:</b> yalnız zemin kalan görüntüde bile 0,357, yani tahmin şansın (0,197) ve tek başına zemin tonunun (0,263) üstünde. Gölge ve nesneden kalan izler de buna katkı veriyor olabilir.</li>
+        <li><b>Zemin tonu değişince</b> 6,4 puan kayıp: en temiz ölçüm bu.</li>
+        <li><b>v3 her zeminde daha iyi değil:</b> düz kahverengide +12,9, yeşilde +8,0 puan önde; siyahta 1,9 puan, en temiz ölçüm olan ton değişiminde 1,6 puan geride.</li>
+        <li><b>Cam en hassas sınıf:</b> v3'te düz siyah zeminde camın doğruluğu 0,18, yeşilde 0,29. Şeffaf nesne zemini gösteriyor; zemin değişince camın görünüşü de değişiyor.</li>
+      </ul>
+      <div class="kutu uyari">
+        <p><b>Testin sınırlılığı:</b> düz renk zeminler yapay; kesilen nesnenin köşeli kenarı ve çevresinde kalan beton payı da sonucu etkiliyor. Gerçek ölçüm ev fotoğraflarıyla yapıldı (önceki sayfa).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 Sınırlılıklar -->
+<section class="sayfa" data-bolum="Soru 3 · Sınırlılıklar" data-olcut="3.5" data-icerik="3.5 Modelin sınırlılıkları">
+  <div class="etiket">3.5 · Sınırlılıklar</div>
+  <h2>Modelin sınırlılıkları ve veri kayması riski</h2>
+  <p class="ozet">Ölçümlerle desteklenen somut sınırlılıklar.</p>
+  <div class="iki">
+    <ol>
+      <li><b>Veri kayması:</b> RealWaste testinde 0,895 olan model evde 0,340'a düştü. Ek veriyle v3 0,638'e çıktı, ama tesis fotoğrafındaki düzeyin hâlâ çok altında. Farklı ülke, ambalaj tipi ve çekim koşulunda doğruluk düşer.</li>
+      <li><b>Zemine duyarlılık:</b> nesne silinince bile doğruluk şansın üstünde; zemin tonu değişince 6 puan, düz siyah zeminde 23 puan kayıp (v3). Şeffaf cam en hassas sınıf.</li>
+      <li><b>Belirsiz sınıflar:</b> “diğer çöp” her şeye benziyor (F1 0,789). Bazı test etiketleri de tartışmalı (mavi bez “diğer çöp”, kağıt torba “kağıt”).</li>
+      <li><b>Malzeme fotoğraftan her zaman görünmüyor:</b> metalize plastik, şeffaf plastik şişe, kaplamalı karton. Plastik ↔ metal ↔ cam karışmaları bundan.</li>
+      <li><b>Emin yanılma:</b> v3 RealWaste testinde 34 görüntüde eşiği geçip yanılıyor; “emin değilim” uyarısı her hatayı yakalamaz.</li>
+    </ol>
+    <ol start="6">
+      <li><b>Atık olmayan nesne:</b> uygulamada “bu atık değil” kontrolü yok; model her görüntüye 9 sınıftan birini verir. Sınıf dışı 7 nesnede (kol saati, radyatör, deri eşya, dolu poşet) 5 kez “emin değilim” dedi, 2 kez emin biçimde bir tür söyledi.</li>
+      <li><b>Tek nesne varsayımı:</b> karede birden çok atık varsa model tek tür söyler; nesne tespiti yapılmıyor.</li>
+      <li><b>Bitki için ek veri yok:</b> kuru yapraklar evde 9'da 3; yeşil yapraklar “yemek atığı”na kayıyor.</li>
+      <li><b>Aşırı öğrenme:</b> v3'te ConvNeXtTiny eğitimde 0,983, doğrulamada 0,893. Erken durdurma en iyi turu seçti, ama açık kapanmadı.</li>
+      <li><b>Küçük kalan sızıntı:</b> aynı nesnenin çok farklı açıdan çekilmiş fotoğrafları gruplanamadı; test sonucu çok az iyimser olabilir.</li>
+      <li><b>Küçük ev testi:</b> 47 fotoğraf, 24 nesne, tek telefon. v3 önceki ev fotoğraflarıyla eğitildiği için bu testte avantajlı olabilir.</li>
+    </ol>
+  </div>
+  <div class="kutu">
+    <p><b>Uygulamada alınan önlemler:</b> “emin değilim, tekrar çek” uyarısı (eşik 0,6), en olası 3 sınıfın gösterilmesi, kullanıcıya nesneyi tek başına, yakından ve iyi ışıkta çekme önerisi, kutu rengiyle birlikte kısa ipucu (Soru 4).</p>
+  </div>
+</section>
+
+<!-- ============ SORU 4 AYIRAÇ ============ -->
+<section class="sayfa ayirac" data-bolum="Soru 4" data-icerik="Soru 4 · Mobil uygulama ve model entegrasyonu">
+  <div class="no">04</div>
+  <h2>Mobil uygulama geliştirme ve model entegrasyonu</h2>
+  <div class="soru">“Modelinizi kullanan mobil uygulamanızın arayüzünü, kamera veya galeriden görüntü alma sürecini, modelin uygulamaya nasıl entegre edildiğini ve teknik çalışırlığını açıklayınız.”</div>
+  <table>
+    <tr><th>Ölçüt</th><th>Bu bölümde</th><th class="s">Puan</th></tr>
+    <tr><td>4.1 Mobil uygulama tasarımı (UI)</td><td>Ekranlar, renk, tipografi, düzen</td><td class="s">5</td></tr>
+    <tr><td>4.2 Kullanılabilirlik ve kullanıcı deneyimi (UX)</td><td>Kamera/galeri akışı, izinler, uyarılar</td><td class="s">5</td></tr>
+    <tr><td>4.3 Modelin mobil tarafa entegrasyonu</td><td>Cihaz içi TFLite, ön işleme eşleştirme</td><td class="s">5</td></tr>
+    <tr><td>4.4 Teknik çalışırlık ve performans</td><td>Süre, depolama, çevrimdışı çalışma</td><td class="s">5</td></tr>
+    <tr><td>4.5 Sonuç, kaynakça ve akademik bütünlük</td><td>Sonuç, IEEE kaynakça</td><td class="s">5</td></tr>
+  </table>
+</section>
+
+<!-- 4.3 Platform ve mimari -->
+<section class="sayfa" data-bolum="Soru 4 · Platform ve mimari" data-olcut="4.3" data-icerik="4.3 Platform kararı ve mimari">
+  <div class="etiket">4.3 · Modelin mobil tarafa entegrasyonu</div>
+  <h2>Model telefonun içinde: internet gerekmez</h2>
+  <p class="ozet">Android uygulaması React Native (Expo) ile yazıldı; TFLite modeli APK'nın içinde ve telefonun işlemcisinde çalışıyor.</p>
+  <div class="akis">
+    <div class="k">Kamera / galeri<br>(expo-image-picker)</div><div class="ok">→</div>
+    <div class="k">Kare kırpma ekranı</div><div class="ok">→</div>
+    <div class="k a">Ön işleme<br>kare, yarılama, 224×224</div><div class="ok">→</div>
+    <div class="k d">TFLite model<br>(react-native-fast-tflite)</div><div class="ok">→</div>
+    <div class="k a">9 olasılık → tür,<br>kutu, güven</div><div class="ok">→</div>
+    <div class="k">Sonuç kartı ya da<br>“emin değilim”</div>
+  </div>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>Bileşen</th><th>Kullanılan</th></tr>
+        <tr><td>Çatı</td><td>Expo SDK 58 <span class="at" data-k="expo"></span>, React Native 0.88 <span class="at" data-k="rn"></span>, TypeScript</td></tr>
+        <tr><td>Model çalıştırma</td><td>react-native-fast-tflite 3.0.1 <span class="at" data-k="fasttflite"></span> (TensorFlow Lite, işlemcide)</td></tr>
+        <tr><td>Görüntü alma</td><td>expo-image-picker (kamera, galeri, kırpma)</td></tr>
+        <tr><td>Ön işleme</td><td>expo-image-manipulator, fast-png</td></tr>
+        <tr><td>Model dosyası</td><td>expo-asset: APK'dan önbelleğe kopyalanıp yüklenir</td></tr>
+        <tr><td>Derleme</td><td>Expo bulut derlemesi (EAS), APK, ARM işlemciler</td></tr>
+        <tr><td>Sürüm</td><td>1.0.2 (versionCode 3), v3 modeli</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Neden cihaz içi</h3>
+      <ul class="kucuk">
+        <li>Hocanın örneklerinde de model telefonun içinde çalışıyor; uygulama internetsiz kullanılabiliyor ve fotoğraf telefondan çıkmıyor.</li>
+        <li>Sunucu seçeneği denendi: ücretsiz yayın seçenekleri ya ücretli plana geçmişti ya da çok yavaştı. Model (68 MB) telefona sığdı ve çalıştı.</li>
+      </ul>
+      <h3>iPhone için web sürümü</h3>
+      <ul class="kucuk">
+        <li>iPhone'a uygulama kurmak Mac ve ücretli Apple geliştirici hesabı istiyor. Bu yüzden aynı model Streamlit <span class="at" data-k="streamlit"></span> ile bir web sayfasında da yayınlandı: <b>atik-ayristirma.streamlit.app</b>. Telefonun tarayıcısında kamerayla çalışıyor, internet gerektiriyor.</li>
+        <li>Projede ayrıca küçük bir FastAPI sunucusu var; yalnız doğrulama aracı olarak kullanıldı (modelin bilgisayardaki sonucunu ölçmek için).</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Erişim</b></p>
+        <ul>
+          <li>Android uygulaması (APK 1.0.2, 115 MB): <a href="https://expo.dev/artifacts/eas/HN0ZHV-zL5YqaBN-5JTk0eo6SVJtlOrBPGQZLXDOjqk.apk">indirme bağlantısı</a></li>
+          <li>Web sürümü: <a href="https://atik-ayristirma.streamlit.app">atik-ayristirma.streamlit.app</a></li>
+          <li>Kod, defterler ve sonuç dosyaları: <a href="https://github.com/ilhanozgull/bilgisayarla-goru">github.com/ilhanozgull/bilgisayarla-goru</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.1 Arayüz: Tara ekranı -->
+<section class="sayfa" data-bolum="Soru 4 · Arayüz" data-olcut="4.1" data-icerik="4.1 Arayüz: tarama ekranı">
+  <div class="etiket">4.1 · Mobil uygulama tasarımı (UI)</div>
+  <h2>Tara ekranı: tek bakışta tür, kutu ve güven</h2>
+  <p class="ozet">Samsung Galaxy A24'te alınmış ekran görüntüleri (uygulama 1.0.2; sonuç ekranları uçak modunda).</p>
+  <div class="telefonlar">
+    <figure><img src="ekranlar/01_acilis.jpg" style="height:330px"><figcaption>Açılış: “Model telefonda · internet gerekmez” rozeti ve çekim ipuçları</figcaption></figure>
+    <figure><img src="ekranlar/05_sonuc_ust.jpg" style="height:330px"><figcaption>Sonuç: modelin gördüğü kare ve tahmin</figcaption></figure>
+    <figure><img src="ekranlar/06_sonuc_alt.jpg" style="height:330px"><figcaption>Kutu rengi, ipucu, güven çubuğu, diğer olasılıklar ve süre</figcaption></figure>
+    <div style="width:250px">
+      <h3>Tasarım kararları</h3>
+      <ul class="kucuk">
+        <li><b>Renk:</b> ana renk koyu yeşil (#1F6F43), zemin açık yeşilimsi gri (#F3F6F1), kartlar beyaz. Sonuçtaki rozet atığın kutu rengini taşıyor (ör. plastik için sarı).</li>
+        <li><b>Tipografi:</b> sistem yazı tipi; başlıklar 30 punto kalın, tahmin adı en büyük yazı. Önemli bilgi en üstte.</li>
+        <li><b>Düzen:</b> kart yapısı; ana düğmeler (Fotoğraf çek, Galeriden seç) başparmağın ulaştığı altta, iki sekme (Tara, Bilgi).</li>
+        <li><b>Güven çubuğu:</b> %60 eşiği çubuk üstünde çizgiyle gösteriliyor; kullanıcı modelin ne kadar emin olduğunu görüyor.</li>
+        <li><b>Şeffaflık:</b> ilk 3 olasılık ve hazırlama/model süresi kartın altında.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4.1 Arayüz: Bilgi ekranı -->
+<section class="sayfa" data-bolum="Soru 4 · Arayüz" data-olcut="4.1, 4.2" data-icerik="4.1 Arayüz: bilgi ekranı">
+  <div class="etiket">4.1 · Mobil uygulama tasarımı (UI)</div>
+  <h2>Bilgi ekranı: model, kutu renkleri, nasıl çalışır</h2>
+  <p class="ozet">Kullanıcı modelin ne olduğunu, hangi kutunun neye karşılık geldiğini ve uygulamanın nasıl çalıştığını buradan okuyor.</p>
+  <div class="telefonlar">
+    <figure><img src="ekranlar/10_bilgi_model.jpg" style="height:330px"><figcaption>Model kartı: mimari, test doğruluğu, macro F1, girdi, dosya, yükleme süresi</figcaption></figure>
+    <figure><img src="ekranlar/11_bilgi_kutu.jpg" style="height:330px"><figcaption>Sıfır Atık kutu renkleri ve 4 adımda nasıl çalışır</figcaption></figure>
+    <div style="width:380px">
+      <ul class="kucuk">
+        <li><b>Model kartı</b> uygulamadaki modelin raporla aynı bilgilerini gösteriyor: ConvNeXtTiny + EfficientNetV2B0 topluluğu, test doğruluğu %88,9 (714 görüntü), macro F1 0,893, girdi 224×224 RGB, dosya 68 MB. Bu ekranda modelin telefonda yüklenme süresi de ölçülüp yazılıyor (Galaxy A24'te 705 ms).</li>
+        <li><b>Kutu renkleri:</b> yedi kutu, her birinin hangi sınıfları aldığı. Sonuç kartındaki rozetle aynı renkler.</li>
+        <li><b>Nasıl çalışır:</b> fotoğraf alma, kare kırpma, yarılayarak küçültme, iki ağın ortalaması, %60 eşiği. Kullanıcıya “neden tekrar çekmem istendi” sorusunun cevabını veriyor.</li>
+        <li><b>Veri seti ve lisans:</b> RealWaste, CC BY-NC-SA 4.0 ve ek veri kaynakları (ekranın alt kısmında).</li>
+        <li><b>Erişilebilirlik:</b> yazılar koyu zeminde değil açık zeminde koyu; renk tek başına bilgi taşımıyor, kutu adı her zaman yazıyla da veriliyor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4.2 UX: görüntü alma akışı -->
+<section class="sayfa" data-bolum="Soru 4 · Kullanıcı deneyimi" data-olcut="4.2" data-icerik="4.2 Görüntü alma akışı ve izinler">
+  <div class="etiket">4.2 · Kullanılabilirlik ve kullanıcı deneyimi (UX)</div>
+  <h2>Görüntü alma: izin, çekim, kare kırpma ya da galeri</h2>
+  <p class="ozet">Kamera izni yalnız “Fotoğraf çek”e basınca isteniyor; galeri için Android'in fotoğraf seçicisi kullanılıyor, izin gerekmiyor.</p>
+  <div class="telefonlar">
+    <figure><img src="ekranlar/02_kamera_izni.jpg" style="height:268px"><figcaption>1. Kamera izni (ilk kullanımda)</figcaption></figure>
+    <figure><img src="ekranlar/03_kamera.jpg" style="height:268px"><figcaption>2. Çekim, onay</figcaption></figure>
+    <figure><img src="ekranlar/04_kirpma.jpg" style="height:268px"><figcaption>3. Kare kırpma: nesne çerçeveye sığdırılır</figcaption></figure>
+    <figure><img src="ekranlar/09_galeri.jpg" style="height:268px"><figcaption>Ya da galeriden seçim (yalnız seçilen fotoğrafa erişim)</figcaption></figure>
+  </div>
+  <div class="iki" style="margin-top:6px">
+    <ul class="kucuk">
+      <li><b>Neden kare kırpma:</b> eğitim görüntüleri kare; kullanıcı nesneyi çerçevenin ortasına alınca model eğitimdekine benzer bir kare görüyor.</li>
+      <li><b>Yalnız gereken izin:</b> Android'in kendi izin penceresi çıkıyor (1. ekran). Uygulama yalnız <code>CAMERA</code> izni istiyor; mikrofon izni kapalı.</li>
+    </ul>
+    <ul class="kucuk">
+      <li><b>İzin reddedilirse:</b> “Kamera izni gerekli” uyarısı; kalıcı reddedilmişse “Kamera iznini telefonun ayarlarından açabilirsiniz” ve ayarlara giden düğme.</li>
+      <li><b>Hata mesajları:</b> “Kamera açılamadı”, “Galeri açılamadı”, “Fotoğraf çok küçük”, “Model yüklenemedi” (yeniden deneme düğmesiyle). Uygulama hata durumunda kapanmıyor, kart içinde açıklama gösteriyor.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4.2 UX: emin değilim -->
+<section class="sayfa" data-bolum="Soru 4 · Kullanıcı deneyimi" data-olcut="4.2" data-icerik="4.2 Kullanıcıyı yönlendirme: “emin değilim”">
+  <div class="etiket">4.2 · Kullanılabilirlik ve kullanıcı deneyimi (UX)</div>
+  <h2>Model emin değilse kullanıcıya söylüyor</h2>
+  <p class="ozet">En yüksek olasılık %60'ın altındaysa sonuç yerine “Emin değilim” kartı çıkıyor ve tek dokunuşla yeniden çekim öneriliyor.</p>
+  <div class="telefonlar">
+    <figure><img src="ekranlar/07_emin_degil_ust.jpg" style="height:330px"><figcaption>Belirsiz bir nesne: “Emin değilim” ve Tekrar çek</figcaption></figure>
+    <figure><img src="ekranlar/08_emin_degil_alt.jpg" style="height:330px"><figcaption>Güven %50 (çizginin solunda), olasılıklar dağınık</figcaption></figure>
+    <div style="width:420px">
+      <h3>Kullanıcı nasıl yönlendiriliyor</h3>
+      <ul class="kucuk">
+        <li><b>Çekmeden önce:</b> açılış ekranında üç ipucu: nesneyi tek başına ve yakından çekin, kırpma ekranında nesneyi kareye sığdırın, iyi ışıkta sade bir zeminde çekin. Bunlar hata analizindeki bulgulardan geliyor (küçük ve koyu görüntülerde hata daha sık, zemin etkili).</li>
+        <li><b>Çektikten sonra:</b> emin olduğunda tür, kutu rengi ve kısa bir ipucu (“Pet şişe ve plastik ambalajlar sarı kutuya.”); emin olmadığında en yakın tahmin, eşik ve ne yapması gerektiği.</li>
+        <li><b>Yanlış yönlendirmeyi azaltmak:</b> RealWaste testinde eşiğin üstündeki tahminlerin %94,7'si doğru; altındakilerin yalnız %38,2'si. Belirsiz sonucu “kesin” gibi göstermek yerine kullanıcıdan yeni fotoğraf isteniyor.</li>
+        <li><b>Sekmeler arası geçişte</b> sonuç kaybolmuyor; iki ekran da bellekte tutuluyor.</li>
+      </ul>
+      <div class="kutu"><p>Örnekteki nesne beyaz, yuvarlak bir kapak: malzemesi fotoğraftan anlaşılmıyor ve model en yakın olarak plastiği %50 ile gösteriyor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.3 Model entegrasyonu -->
+<section class="sayfa" data-bolum="Soru 4 · Model entegrasyonu" data-olcut="4.3" data-icerik="4.3 Modelin uygulamada çalıştırılması">
+  <div class="etiket">4.3 · Modelin mobil tarafa entegrasyonu</div>
+  <h2>Modelin uygulamada yüklenmesi ve çalıştırılması</h2>
+  <p class="ozet">Model bir kez yüklenip bellekte tutuluyor; her fotoğraf aynı ön işlemeden geçip modele 1×224×224×3 float32 olarak veriliyor.</p>
+  <div class="iki">
+    <div>
+      <div class="formul" style="font-family:Consolas,monospace;font-size:9.8px;line-height:1.45">
+        // 1) Yükleme (uygulama açılınca, bir kez)<br>
+        const varlik = Asset.fromModule(require('../assets/model/model_float16.tflite'));<br>
+        await varlik.downloadAsync();   // APK'dan önbelleğe, file:// adres<br>
+        model = await loadTensorflowModel({ url: varlik.localUri }, []);<br>
+        // girdi 1x224x224x3 float32 değilse hata ver<br><br>
+        // 2) Tahmin (her fotoğrafta)<br>
+        const girdi = await goruntuyuHazirla(uri);  // Float32Array, 0-255<br>
+        const cikti = await model.run([girdi.buffer]);<br>
+        const p = Array.from(new Float32Array(cikti[0]));  // 9 olasılık<br>
+        const sira = p.map((_, i) =&gt; i).sort((a, b) =&gt; p[b] - p[a]);
+      </div>
+      <ul class="kucuk">
+        <li><b>Model APK'nın içinde:</b> 68 MB dosya Android kaynaklarında duruyor. Kütüphane yalnız dosya adresinden okuyabildiği için ilk açılışta önbelleğe kopyalanıyor.</li>
+        <li><b>Güvenlik kontrolü:</b> model yüklenince giriş biçimi, tahminden sonra çıkıştaki sınıf sayısı (9) denetleniyor; uyuşmazsa anlaşılır bir hata gösteriliyor.</li>
+        <li><b>Sınıf sırası ve kutu renkleri</b> <code>labels.txt</code> ve <code>model_bilgisi.json</code> ile aynı (<code>siniflar.ts</code>).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ön işleme telefonda (<code>goruntuyuHazirla</code>)</h3>
+      <ol class="kucuk">
+        <li>Fotoğraf belleğe en fazla 2048 piksel kenarla açılır (bellek taşmasını önlemek için).</li>
+        <li>Ortadan kare kırpılır (kırpma ekranında zaten kare seçildi).</li>
+        <li><b>Yarılama zinciri:</b> kenar 448 ve üstündeyse yarıya indirilir, en son 224'e (ör. 3024 → 1512 → 756 → 378 → 224).</li>
+        <li>PNG olarak (kayıpsız) kaydedilip okunur; RGBA'dan RGB'ye, 0–255 float32 dizisine çevrilir.</li>
+        <li>Normalizasyon yapılmaz; modelin içinde.</li>
+      </ol>
+      <div class="kutu">
+        <p><b>Eğitimle eşleşme:</b> eğitimde görüntü 224'e antialiaslı bilinear küçültmeyle iniyordu. Telefonda aynısını yapan hazır bir araç yok; yarılama zinciri her adımda 2×2 piksel ortalaması alarak antialias etkisini sağlıyor. Etkisi sonraki sayfada ölçüldü.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.3 Küçültme testi -->
+<section class="sayfa" data-bolum="Soru 4 · Model entegrasyonu" data-olcut="4.3, 4.4" data-icerik="4.3 Ön işlemenin eşleştirilmesi: küçültme testi">
+  <div class="etiket">4.3 · Ön işlemenin eşleştirilmesi</div>
+  <h2>Küçük bir ayrıntı 4–6 puan: telefonda küçültme yöntemi</h2>
+  <p class="ozet">Android'in görüntü küçültme işlemi antialias yapmıyor. Uygulamanın yöntemi bilgisayarda önce test görüntülerinde denendi, sonra v3 ile doğrulama setinde tekrarlandı.</p>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Küçültme yöntemi (doğruluk)</th><th class="s">İlk topluluk, test (714)</th><th class="s">v3, doğrulama (715)</th></tr>
+        <tr><td>Bilgisayarda antialiaslı (PIL), 524 px'ten</td><td class="s">0,889</td><td class="s">0,878</td></tr>
+        <tr><td>Bilgisayarda antialiaslı (PIL), telefon boyundan</td><td class="s">0,888</td><td class="s">0,876</td></tr>
+        <tr class="vurgu"><td>Uygulamanın yarılama zinciri, 524 px'ten</td><td class="s">0,888</td><td class="s">0,867</td></tr>
+        <tr class="vurgu"><td>Uygulamanın yarılama zinciri, telefon boyundan</td><td class="s">0,887</td><td class="s">0,873</td></tr>
+        <tr><td>Android tek adım, 524 px'ten</td><td class="s">0,857</td><td class="s">0,831</td></tr>
+        <tr><td>Android tek adım, telefon boyundan</td><td class="s">0,852</td><td class="s">0,815</td></tr>
+      </table>
+      <p class="kucuk">Görüntüler telefon boyuna (2096 px) büyütülüp aynı yollarla 224'e küçültüldü; böylece telefonda olacak olan benzetildi.</p>
+    </div>
+    <div>
+      <ul>
+        <li><b>Sorun:</b> Android'in tek adımda büyük bir fotoğrafı 224'e indirmesi ince ayrıntıları “kırık” bırakıyor (aliasing). Model eğitimde böyle görüntü görmedi; telefon boyunda doğruluk testte yaklaşık 4, doğrulamada 6 puan düşüyor.</li>
+        <li><b>Çözüm:</b> fotoğrafı ikişer ikişer yarılamak. Her yarılama 2×2 pikselin ortalamasını aldığı için antialiaslı küçültmeye çok yakın sonuç veriyor: telefon boyunda fark iki sette de 0,3 puandan az.</li>
+        <li><b>Neden önemli:</b> modeli telefona koymak yetmiyor, telefona giden görüntünün eğitimdeki görüntüyle aynı yoldan geçmesi gerekiyor. Aksi hâlde aynı model telefonda farklı sonuç veriyor.</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Aynı tanım her yerde:</b> Android uygulaması, Streamlit web sürümü ve doğrulama aracı aynı model dosyasını ve aynı giriş tanımını (<code>model_bilgisi.json</code>) kullanıyor. v3 bilgisayarda 714 görüntüde 0,887 verdi (Colab'da 0,889).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.4 Performans -->
+<section class="sayfa" data-bolum="Soru 4 · Teknik çalışırlık" data-olcut="4.4" data-icerik="4.4 Telefonda performans ve çevrimdışı çalışma">
+  <div class="etiket">4.4 · Teknik çalışırlık ve performans</div>
+  <h2>Gerçek telefonda: internetsiz, yaklaşık 2 saniyede sonuç</h2>
+  <p class="ozet">Ödünç alınan Android telefonda, uçak modunda ölçüldü. Süreler uygulamanın kendi ekranında gösterdiği değerler.</p>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>Ölçüm (Samsung Galaxy A24, SM-A245F)</th><th class="s">Değer</th></tr>
+        <tr><td>Model yükleme (açılışta bir kez)</td><td class="s">705 ms</td></tr>
+        <tr><td>Hazırlama: 1. fotoğraf / 2. fotoğraf</td><td class="s">330 / 343 ms</td></tr>
+        <tr><td>Model: 1. fotoğraf / 2. fotoğraf</td><td class="s">2.504 / 1.085 ms</td></tr>
+        <tr class="vurgu"><td>Ortalama hazırlama + model</td><td class="s">337 + 1.795 ms ≈ 2,1 sn</td></tr>
+        <tr><td>Uygulama boyutu (uygulama listesinde)</td><td class="s">147 MB</td></tr>
+        <tr><td>Toplam depolama kullanımı</td><td class="s">214 MB</td></tr>
+        <tr><td>Bellek (bilgisayarda; telefonda ölçülmedi)</td><td class="s">≈ 395 MB</td></tr>
+        <tr><td>Mobil veri kullanımı</td><td class="s">yok</td></tr>
+        <tr><td>Pil kullanımı (son şarjdan beri)</td><td class="s">%0</td></tr>
+      </table>
+      <p class="kucuk soluk">Ortalama iki fotoğrafın ortalamasıdır; ilk tahmin ikincisinden uzun sürdü. Bellek: aynı model dosyası bilgisayarda yüklenip 10 tahmin yapınca sürecin belleği yaklaşık 395 MB arttı (3 ölçümün ortancası). Telefonda bellek ölçülmedi; denemede uygulama bellek yetersizliğinden kapanmadı.</p>
+    </div>
+    <div>
+      <ul class="kucuk">
+        <li><b>Çevrimdışı:</b> sonuç ekranları uçak modunda alındı; telefonun ayarlarında uygulamanın mobil veri kullanımı “Kullanılan veri yok”. Model ve ön işleme tamamen telefonda.</li>
+        <li><b>Hız:</b> model telefonun işlemcisinde, GPU hızlandırıcısı kullanılmadan çalışıyor. Bilgisayarda aynı model yaklaşık 0,19 sn (sunucu üzerinden ortanca 186 ms); orta sınıf bir telefonda 1–2,5 sn. Kullanıcı bir fotoğraf çekip sonucu beklediği için bu süre kabul edilebilir; canlı video (FPS) hedeflenmedi.</li>
+        <li><b>Depolama:</b> uygulama listesinde 147 MB, toplamda 214 MB. Fark büyük olasılıkla modelin ilk açılışta önbelleğe kopyalanmasından (68 MB).</li>
+        <li><b>Hatasız çalışma:</b> denemede uygulama kapanmadı; izin, kamera, galeri ve “emin değilim” akışları beklendiği gibi çalıştı. 1.0.0'daki tek hata (Bilgi ekranındaki cihaz içi test düğmesi) 1.0.1'de kaldırıldı.</li>
+        <li><b>Çevrimiçi senaryo:</b> iPhone kullanıcıları için Streamlit web sürümü internetle çalışıyor; bulutta model süresi bir denemede 142 ms. 12 saat ziyaret olmazsa uyuyor, ilk açılışta uyanması bekleniyor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 Sonuç -->
+<section class="sayfa" data-bolum="Soru 4 · Sonuç" data-olcut="4.5" data-icerik="4.5 Sonuç ve akademik bütünlük">
+  <div class="etiket">4.5 · Sonuç ve akademik bütünlük</div>
+  <h2>Sonuç: gerçek atıkta çalışan, telefonda internetsiz bir sınıflandırıcı</h2>
+  <p class="ozet">Dört sorunun kısa cevabı, öğrenilenler ve sonraki adımlar.</p>
+  <div class="iki">
+    <div>
+      <table class="sik">
+        <tr><th>Soru</th><th>Kısa cevap</th></tr>
+        <tr><td>1. Problem ve veri</td><td>9 sınıflı sınıflandırma, macro F1; RealWaste (4.752); aynı nesne aynı bölüme düşecek şekilde grup bazlı bölme, sızıntı ölçüldü.</td></tr>
+        <tr><td>2. Yöntem ve eğitim</td><td>Klasik temelden 5 hazır ağa, hibrit ve topluluğa; iki aşamalı transfer öğrenme; veri kayması görülünce ek veriyle v3; TFLite float16.</td></tr>
+        <tr><td>3. Sonuçlar</td><td>Klasik 0,713 → v3 0,887 (macro F1 0,891); zayıf sınıflar diğer çöp ve karton; model zemine de duyarlı; evde 0,362 → 0,638.</td></tr>
+        <tr><td>4. Uygulama</td><td>Android, model cihazda, uçak modunda yaklaşık 2,1 sn; ön işleme eğitimle eşleştirildi; “emin değilim” uyarısı.</td></tr>
+      </table>
+      <h3>Öğrenilenler</h3>
+      <ul class="kucuk">
+        <li>Test seti sonucu gerçek kullanımı garanti etmiyor: aynı model tesis fotoğrafında 0,895, evde 0,340. Bu ancak kendi fotoğraflarımızla ölçülünce görüldü.</li>
+        <li>Bölme yöntemi sonucu değiştiriyor: rastgele bölme sızıntı yaratıyordu.</li>
+        <li>Telefonda ön işlemedeki küçük bir fark (küçültme) 4–6 puan kaybettiriyordu.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sonraki adımlar</h3>
+      <ul class="kucuk">
+        <li>Bitki, kağıt bardak, süt ve ilaç kutusu gibi zayıf kalan nesneler için ek veri.</li>
+        <li>Farklı telefon ve kişilerle çekilmiş daha büyük bir bağımsız ev testi.</li>
+        <li>Telefonda bellek ölçümü ve daha çok fotoğrafla süre ölçümü; GPU/NNAPI hızlandırıcısı denemek.</li>
+        <li>Atık olmayan görüntüleri ayıran bir ön kontrol.</li>
+        <li>Karede birden çok atık için nesne tespiti.</li>
+      </ul>
+      <div class="kutu">
+        <p><b>Akademik bütünlük:</b></p>
+        <ul>
+          <li>Kullanılan bütün veri setleri ve yöntemler kaynakçada; veri lisanslarına uyuldu (RealWaste ticari olmayan kullanım, atıf).</li>
+          <li>Model seçimi doğrulama setinde yapıldı, test sonuçları seçimden sonra raporlandı. v2 ve v3'ün kabul kuralları sonuçlar görülmeden yazıldı.</li>
+          <li>Olumsuz sonuçlar da raporlandı: işe yaramayan ön işleme ve artırma, aşırı öğrenme, zemin duyarlılığı, ev fotoğraflarındaki düşüş.</li>
+          <li>Kişisel bilgi içeren görüntüler (Paper_56, telefonun kimlik bilgileri) rapora alınmadı.</li>
+          <li>Sayılar defterlerin ve test betiklerinin kayıtlı çıktılarından, telefon ölçümleri uygulamanın ve Android'in ekranlarından alındı.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 Kaynakça -->
+<section class="sayfa" data-bolum="Kaynakça" data-olcut="4.5" data-icerik="Kaynakça" data-ana="1">
+  <div class="etiket">4.5 · Kaynakça</div>
+  <h2>Kaynakça</h2>
+  <ol class="kaynakca" id="kaynakca">
+    <li data-k="realwaste">S. Single, S. Iranmanesh, R. Raad, “RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning,” <i>Information</i>, vol. 14, no. 12, p. 633, 2023, doi: 10.3390/info14120633.</li>
+    <li data-k="uci">S. Single, S. Iranmanesh, R. Raad, “RealWaste,” UCI Machine Learning Repository, 2023, doi: 10.24432/C5SS4G.</li>
+    <li data-k="garbage">S. Kunwar, “The Garbage Dataset (GD): A Multi-Class Image Benchmark for Automated Waste Segregation,” arXiv:2602.10500, 2026; veri: Kaggle, sumn2u/garbage-classification-v2, MIT lisansı.</li>
+    <li data-k="evatigi">alistairking, “Recyclable and Household Waste Classification,” Kaggle veri seti, MIT lisansı. Erişim: kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification</li>
+    <li data-k="taco">P. F. Proença, P. Simões, “TACO: Trash Annotations in Context for Litter Detection,” arXiv:2003.06975, 2020; veri: Zenodo, doi: 10.5281/zenodo.3587843, CC BY 4.0.</li>
+    <li data-k="trashnet">G. Thung, M. Yang, “Classification of Trash for Recyclability Status,” Stanford CS229 proje raporu, 2016.</li>
+    <li data-k="hog">N. Dalal, B. Triggs, “Histograms of Oriented Gradients for Human Detection,” in <i>Proc. IEEE CVPR</i>, 2005, pp. 886–893.</li>
+    <li data-k="clahe">K. Zuiderveld, “Contrast Limited Adaptive Histogram Equalization,” in <i>Graphics Gems IV</i>, Academic Press, 1994, pp. 474–485.</li>
+    <li data-k="immerkaer">J. Immerkær, “Fast Noise Variance Estimation,” <i>Computer Vision and Image Understanding</i>, vol. 64, no. 2, pp. 300–302, 1996.</li>
+    <li data-k="svm">C. Cortes, V. Vapnik, “Support-Vector Networks,” <i>Machine Learning</i>, vol. 20, pp. 273–297, 1995.</li>
+    <li data-k="imagenet">J. Deng et al., “ImageNet: A Large-Scale Hierarchical Image Database,” in <i>Proc. IEEE CVPR</i>, 2009.</li>
+    <li data-k="mnv2">M. Sandler et al., “MobileNetV2: Inverted Residuals and Linear Bottlenecks,” in <i>Proc. IEEE CVPR</i>, 2018.</li>
+    <li data-k="mnv3">A. Howard et al., “Searching for MobileNetV3,” in <i>Proc. IEEE ICCV</i>, 2019.</li>
+    <li data-k="effv2">M. Tan, Q. V. Le, “EfficientNetV2: Smaller Models and Faster Training,” in <i>Proc. ICML</i>, 2021.</li>
+    <li data-k="densenet">G. Huang et al., “Densely Connected Convolutional Networks,” in <i>Proc. IEEE CVPR</i>, 2017.</li>
+    <li data-k="convnext">Z. Liu et al., “A ConvNet for the 2020s,” in <i>Proc. IEEE/CVF CVPR</i>, 2022.</li>
+    <li data-k="bn">S. Ioffe, C. Szegedy, “Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift,” in <i>Proc. ICML</i>, 2015.</li>
+    <li data-k="dropout">N. Srivastava et al., “Dropout: A Simple Way to Prevent Neural Networks from Overfitting,” <i>JMLR</i>, vol. 15, pp. 1929–1958, 2014.</li>
+    <li data-k="adam">D. P. Kingma, J. Ba, “Adam: A Method for Stochastic Optimization,” in <i>Proc. ICLR</i>, 2015.</li>
+    <li data-k="gradcam">R. R. Selvaraju et al., “Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization,” in <i>Proc. IEEE ICCV</i>, 2017.</li>
+    <li data-k="cam">B. Zhou et al., “Learning Deep Features for Discriminative Localization,” in <i>Proc. IEEE CVPR</i>, 2016.</li>
+    <li data-k="grabcut">C. Rother, V. Kolmogorov, A. Blake, “GrabCut: Interactive Foreground Extraction Using Iterated Graph Cuts,” <i>ACM Trans. Graphics</i>, vol. 23, no. 3, 2004.</li>
+    <li data-k="mcnemar">Q. McNemar, “Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages,” <i>Psychometrika</i>, vol. 12, pp. 153–157, 1947.</li>
+    <li data-k="sklearn">F. Pedregosa et al., “Scikit-learn: Machine Learning in Python,” <i>JMLR</i>, vol. 12, pp. 2825–2830, 2011.</li>
+    <li data-k="tf">M. Abadi et al., “TensorFlow: A System for Large-Scale Machine Learning,” in <i>Proc. USENIX OSDI</i>, 2016.</li>
+    <li data-k="litert">Google, “LiteRT (TensorFlow Lite) belgeleri.” Erişim: ai.google.dev/edge/litert</li>
+    <li data-k="keras">F. Chollet et al., “Keras.” Erişim: keras.io</li>
+    <li data-k="opencv">G. Bradski, “The OpenCV Library,” <i>Dr. Dobb's Journal</i>, 2000.</li>
+    <li data-k="expo">Expo, “Expo Documentation.” Erişim: docs.expo.dev</li>
+    <li data-k="rn">Meta, “React Native.” Erişim: reactnative.dev</li>
+    <li data-k="fasttflite">M. Rousavy, “react-native-fast-tflite.” Erişim: github.com/mrousavy/react-native-fast-tflite</li>
+    <li data-k="streamlit">Streamlit, “Streamlit Documentation.” Erişim: docs.streamlit.io</li>
+    <li data-k="sifiratik">T.C. Çevre ve Şehircilik Bakanlığı, “Sıfır Atık Yönetmeliği,” <i>Resmî Gazete</i>, sayı 30829, 12 Temmuz 2019 (Madde 14 ve Ek-5).</li>
+    <li data-k="uludag">Bursa Uludağ Üniversitesi Atık Yönetimi, “Geri Dönüşüm,” 2023 (PDF). Erişim: uludag.edu.tr/dosyalar/atikyonetimi/geri_donusum.pdf</li>
+  </ol>
+</section>
+
+<script src="kisisel.js"></script>
+<script src="sayfa.js"></script>
+</body>
+</html>

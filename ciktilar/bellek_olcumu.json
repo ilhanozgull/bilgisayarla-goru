@@ -1,0 +1,26 @@
+{
+  "yer": "bilgisayar (Windows, işlemci, 4 iş parçacığı); telefonda ölçülmedi",
+  "model": "web/model/model_float16.tflite (v3)",
+  "olcum_sayisi": 3,
+  "ortanca": {
+    "once": {
+      "calisma_kumesi_mb": 31.4,
+      "ozel_mb": 526.3,
+      "tepe_mb": 31.4
+    },
+    "model_yuklendi": {
+      "calisma_kumesi_mb": 266.8,
+      "ozel_mb": 830.0,
+      "tepe_mb": 266.8
+    },
+    "on_tahminden_sonra": {
+      "calisma_kumesi_mb": 426.0,
+      "ozel_mb": 849.0,
+      "tepe_mb": 566.7
+    }
+  },
+  "modelin_getirdigi_artis": {
+    "calisma_kumesi_mb": 394.6,
+    "ozel_mb": 322.7
+  }
+}

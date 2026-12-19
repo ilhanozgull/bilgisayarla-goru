@@ -10,9 +10,9 @@ pinned: false
 
 # Atık Ayrıştırma API
 
-Bilgisayarla Görü dersi projesi (Giresun Üniversitesi). Atığın fotoğrafından malzeme türünü (9 sınıf) ve atılacağı geri dönüşüm kutusunu bulur.
+BİLM-437 Bilgisayarlı Görü ve Görüntü Tanıma final projesi (Giresun Üniversitesi). Atığın fotoğrafından malzeme türünü (9 sınıf) ve atılacağı geri dönüşüm kutusunu bulur.
 
-- **Model:** ConvNeXtTiny + EfficientNetV2B0 topluluğu, TFLite float16 (68 MB). Test doğruluğu %89,5, macro F1 0,900.
+- **Model:** ConvNeXtTiny + EfficientNetV2B0 topluluğu, TFLite float16 (68 MB). Uygulamadaki dosyayla aynı (v3). RealWaste test doğruluğu %88,9, macro F1 0,893.
 - **Veri:** RealWaste (4.752 görüntü, 9 sınıf), grup bazlı bölme. CC BY-NC-SA 4.0.
 - **Uç noktalar:**
   - `GET /saglik`: sunucu hazır mı

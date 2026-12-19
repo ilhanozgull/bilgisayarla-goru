@@ -54,8 +54,6 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 import tensorflow as tf
 import keras
 from keras import layers
-from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix, f1_score,
-                             precision_recall_curve, precision_recall_fscore_support, roc_auc_score, roc_curve)
 
 SEED = 42
 keras.utils.set_random_seed(SEED)  # python, numpy ve tensorflow tohumları
@@ -105,18 +103,11 @@ KUTU = {  # Sıfır Atık renk kodları (mobil uygulamada gösterilecek)
 GORUNTU = 224                      # model girişi 224×224×3, 0-255 RGB
 BATCH = 32
 EPOCH_KUCUK, SABIR_KUCUK, LR_KUCUK = 60, 8, 1e-3      # küçük CNN
-# MobileNetV2 iki ayarla eğitilir. Hangisinin kullanılacağına doğrulama setine bakılarak karar verilir (test setine değil).
-# 1. aşama: yalnız yeni katmanlar; 2. aşama: tabanın "ince_bas" katmanından sonrası açılıp ince ayar.
-# Not: daha uzun eğitim ve daha güçlü ince ayar, diğer modellerle birlikte 04_model_karsilastirma defterinde denenir.
-MN_AYARLAR = {
-    "v1": {"epoch_bas": 15, "sabir_bas": 4, "lr_bas": 1e-3, "ince_bas": "block_13_expand",
-           "epoch_ince": 25, "sabir_ince": 5, "lr_ince": 1e-5, "lr_azalt": False},
-}
-MN_DOSYA = {"v1": "mobilenetv2"}  # Drive'daki kayıt adı
+EPOCH_BAS, SABIR_BAS, LR_BAS = 15, 4, 1e-3            # MobileNetV2, 1. aşama: yalnız yeni katmanlar
+EPOCH_INCE, SABIR_INCE, LR_INCE = 25, 5, 1e-5         # MobileNetV2, 2. aşama: ince ayar
+INCE_AYAR_BASLANGIC = "block_13_expand"               # MobileNetV2'nin bu katmandan sonrası ince ayarda açılır
 if HIZLI_DENEME:
-    EPOCH_KUCUK = 2
-    for _ayar in MN_AYARLAR.values():
-        _ayar["epoch_bas"] = _ayar["epoch_ince"] = 2
+    EPOCH_KUCUK = EPOCH_BAS = EPOCH_INCE = 2
 
 plt.rcParams.update({"figure.dpi": 110, "axes.titleweight": "bold"})
 
@@ -334,7 +325,7 @@ def mobilenetv2():
 UST_KATMANLAR = ("gap", "dropout", "logit", "olasilik")
 
 
-def ince_ayara_ac(model, baslangic):
+def ince_ayara_ac(model, baslangic=INCE_AYAR_BASLANGIC):
     """Tabanın `baslangic` katmanından sonrasını açar; BatchNorm katmanları donuk kalır."""
     acik = False
     for katman in model.layers:
@@ -383,9 +374,8 @@ def kayitli_ya_da_egit(ad, egitim_fonksiyonu):
 ornek_mn = mobilenetv2()
 print(f"Küçük CNN: {kucuk_cnn().count_params():,} parametre")
 print(f"MobileNetV2: {ornek_mn.count_params():,} parametre, 1. aşamada eğitilen {egitilebilir_parametre(ornek_mn):,}")
-for _surum, _ayar in MN_AYARLAR.items():
-    ince_ayara_ac(ornek_mn, _ayar["ince_bas"])
-    print(f"MobileNetV2 {_surum} ince ayarda eğitilen ({_ayar['ince_bas']} sonrası): {egitilebilir_parametre(ornek_mn):,} parametre")
+ince_ayara_ac(ornek_mn)
+print(f"MobileNetV2 ince ayarda eğitilen: {egitilebilir_parametre(ornek_mn):,} parametre")
 del ornek_mn
 
 # %% [markdown]
@@ -446,61 +436,46 @@ for ad, b in (("artırmalı", bilgi_kucuk_artirmali), ("artırmasız", bilgi_kuc
 # %% [markdown]
 # ## 6) MobileNetV2: iki aşamalı transfer learning
 # 1. **Yalnız yeni katmanlar:** taban donuk, öğrenme oranı 1e-3, en fazla 15 tur.
-# 2. **İnce ayar:** `block_13_expand` katmanından sonrası açılır, öğrenme oranı 1e-5, en fazla 25 tur. BatchNorm katmanları donuk kalır.
+# 2. **İnce ayar:** `block_13_expand` katmanından sonrası açılır, öğrenme oranı 1e-5, en fazla 25 tur.
 #
 # İki aşamada da veri artırma, sınıf ağırlıkları ve erken durdurma kullanılır.
-#
-# Daha uzun eğitim ve daha güçlü ince ayar, beş farklı modelle birlikte **04_model_karsilastirma** defterinde denenir.
 
 # %%
-def mobilenet_egitimi(ayar):
-    def calistir():
-        keras.utils.set_random_seed(SEED)
-        model = mobilenetv2()
-        derle(model, ayar["lr_bas"])
-        gecmis1, sure1 = egit(model, True, ayar["epoch_bas"], ayar["sabir_bas"])
-        ince_ayara_ac(model, ayar["ince_bas"])
-        derle(model, ayar["lr_ince"])
-        gecmis2, sure2 = egit(model, True, ayar["epoch_ince"], ayar["sabir_ince"], lr_azalt=ayar["lr_azalt"])
-        gecmis = {k: gecmis1[k] + gecmis2[k] for k in ("loss", "accuracy", "val_loss", "val_accuracy")}
-        return model, {"gecmis": gecmis, "asama1_tur": len(gecmis1["loss"]), "asama2_tur": len(gecmis2["loss"]),
-                       "sure_sn": sure1 + sure2, "artirma": True, "parametre": int(model.count_params()),
-                       "ince_ayar_parametre": egitilebilir_parametre(model), "ayar": ayar}
-    return calistir
+def mobilenet_egitimi():
+    keras.utils.set_random_seed(SEED)
+    model = mobilenetv2()
+    derle(model, LR_BAS)
+    gecmis1, sure1 = egit(model, True, EPOCH_BAS, SABIR_BAS)
+    ince_ayara_ac(model)
+    derle(model, LR_INCE)
+    gecmis2, sure2 = egit(model, True, EPOCH_INCE, SABIR_INCE)
+    gecmis = {k: gecmis1[k] + gecmis2[k] for k in ("loss", "accuracy", "val_loss", "val_accuracy")}
+    return model, {"gecmis": gecmis, "asama1_tur": len(gecmis1["loss"]), "asama2_tur": len(gecmis2["loss"]),
+                   "sure_sn": sure1 + sure2, "artirma": True, "parametre": int(model.count_params()),
+                   "ince_ayar_parametre": egitilebilir_parametre(model)}
 
 
-MN_MODEL, MN_BILGI = {}, {}
-for surum, ayar in MN_AYARLAR.items():
-    MN_MODEL[surum], MN_BILGI[surum] = kayitli_ya_da_egit(MN_DOSYA[surum], mobilenet_egitimi(ayar))
+mobilenet, bilgi_mobilenet = kayitli_ya_da_egit("mobilenetv2", mobilenet_egitimi)
 
-fig, axes = plt.subplots(len(MN_AYARLAR), 2, figsize=(11, 3.8 * len(MN_AYARLAR)), squeeze=False)
-for r, surum in enumerate(MN_AYARLAR):
-    egri_ciz(axes[r][0], axes[r][1], MN_BILGI[surum]["gecmis"], f"MobileNetV2 {surum}",
-             ince_baslangic=MN_BILGI[surum]["asama1_tur"])
+fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+egri_ciz(axes[0], axes[1], bilgi_mobilenet["gecmis"], "MobileNetV2", ince_baslangic=bilgi_mobilenet["asama1_tur"])
 fig.tight_layout()
 kaydet(fig, "03_egriler_mobilenetv2.png")
-for surum, b in MN_BILGI.items():
-    print(f"MobileNetV2 {surum}: 1. aşama {b['asama1_tur']} tur, 2. aşama {b['asama2_tur']} tur, "
-          f"toplam {b['sure_sn'] / 60:.1f} dk")
-
-# Hangi sürüm kullanılacak? Doğrulama macro F1'e göre (test setine bakılmadan)
-MN_DOGRULAMA_F1 = {s: float(f1_score(Y_VAL, MN_MODEL[s].predict(X_VAL.astype(np.float32), batch_size=64, verbose=0)
-                                     .argmax(1), average="macro")) for s in MN_AYARLAR}
-SECILEN = max(MN_DOGRULAMA_F1, key=MN_DOGRULAMA_F1.get)
-mobilenet, bilgi_mobilenet = MN_MODEL[SECILEN], MN_BILGI[SECILEN]
-ANA = f"MobileNetV2 {SECILEN}"
-print("Doğrulama macro F1:", {s: round(v, 3) for s, v in MN_DOGRULAMA_F1.items()}, "→ seçilen:", SECILEN)
+print(f"MobileNetV2: 1. aşama {bilgi_mobilenet['asama1_tur']} tur, 2. aşama {bilgi_mobilenet['asama2_tur']} tur, "
+      f"toplam {bilgi_mobilenet['sure_sn'] / 60:.1f} dk")
 
 # %% [markdown]
 # ## 7) Doğrulama seti sonuçları
-# Modeller eğitim sırasında doğrulama setine bakarak durduruldu. Burada bütün modeller doğrulama setinde karşılaştırılır. Test seti henüz kullanılmadı.
+# Modeller eğitim sırasında doğrulama setine bakarak durduruldu. Burada üç model doğrulama setinde karşılaştırılır. Test seti henüz kullanılmadı.
 
 # %%
-MODELLER = {"Küçük CNN (artırmasız)": kucuk_artirmasiz, "Küçük CNN (artırmalı)": kucuk_artirmali}
-BILGI = {"Küçük CNN (artırmasız)": bilgi_kucuk_artirmasiz, "Küçük CNN (artırmalı)": bilgi_kucuk_artirmali}
-for surum in MN_AYARLAR:
-    MODELLER[f"MobileNetV2 {surum}"] = MN_MODEL[surum]
-    BILGI[f"MobileNetV2 {surum}"] = MN_BILGI[surum]
+from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix, f1_score,
+                             precision_recall_curve, precision_recall_fscore_support, roc_auc_score, roc_curve)
+
+MODELLER = {"Küçük CNN (artırmasız)": kucuk_artirmasiz, "Küçük CNN (artırmalı)": kucuk_artirmali,
+            "MobileNetV2": mobilenet}
+BILGI = {"Küçük CNN (artırmasız)": bilgi_kucuk_artirmasiz, "Küçük CNN (artırmalı)": bilgi_kucuk_artirmali,
+         "MobileNetV2": bilgi_mobilenet}
 
 
 def olasiliklar(model, X):
@@ -517,9 +492,9 @@ goster(pd.DataFrame(dogrulama).T.round(3).rename(columns={"dogruluk": "doğrulam
 
 # %% [markdown]
 # ## 8) Test seti: bir kez ölçüm ve karşılaştırma
-# Bütün derin modeller ve klasik yöntem (02 defterinden) test setinde karşılaştırılır.
+# Üç derin model ve klasik yöntem (02 defterinden) test setinde karşılaştırılır.
 #
-# Ana model, 6. adımda doğrulama setine göre seçilen MobileNetV2 sürümü. Onun için ayrıca şunlar çıkarılır:
+# Ana model MobileNetV2 için ayrıca şunlar çıkarılır:
 # - sınıf başına kesinlik, duyarlılık ve F1
 # - karışıklık matrisi
 # - ROC ve PR eğrileri (her sınıf için, bire karşı hepsi)
@@ -585,7 +560,7 @@ goster(sinif_f1)
 sinif_f1.to_csv(OUT_DIR / "sinif_f1_karsilastirma.csv", encoding="utf-8")
 
 # Ana model: sınıf raporu, karışıklık matrisi
-P_MN = TEST_OLASILIK[ANA]
+P_MN = TEST_OLASILIK["MobileNetV2"]
 tahmin_mn = P_MN.argmax(1)
 k, d, f, n = precision_recall_fscore_support(Y_TEST, tahmin_mn, labels=range(N_SINIF), zero_division=0)
 rapor_mn = pd.DataFrame({"kesinlik": k, "duyarlılık": d, "F1": f, "test görüntüsü": n},
@@ -608,8 +583,8 @@ ax.set_yticks(range(N_SINIF))
 ax.set_yticklabels(etiketler)
 ax.set_xlabel("Tahmin edilen sınıf")
 ax.set_ylabel("Gerçek sınıf")
-ax.set_title(f"{ANA}, test seti (satıra göre normalize)\n"
-             f"doğruluk {TEST_SONUC[ANA]['dogruluk']:.3f}, macro F1 {TEST_SONUC[ANA]['macro_f1']:.3f}")
+ax.set_title(f"MobileNetV2, test seti (satıra göre normalize)\n"
+             f"doğruluk {TEST_SONUC['MobileNetV2']['dogruluk']:.3f}, macro F1 {TEST_SONUC['MobileNetV2']['macro_f1']:.3f}")
 fig.colorbar(im, ax=ax, fraction=0.046)
 kaydet(fig, "03_karisiklik_mobilenetv2.png")
 
@@ -625,7 +600,7 @@ for c in range(N_SINIF):
 axes[0].plot([0, 1], [0, 1], color="gray", ls=":", lw=1)
 axes[0].set_xlabel("Yanlış pozitif oranı")
 axes[0].set_ylabel("Doğru pozitif oranı (duyarlılık)")
-axes[0].set_title(f"ROC eğrileri, macro AUC {TEST_SONUC[ANA]['macro_auc']:.3f}")
+axes[0].set_title(f"ROC eğrileri, macro AUC {TEST_SONUC['MobileNetV2']['macro_auc']:.3f}")
 axes[1].set_xlabel("Duyarlılık")
 axes[1].set_ylabel("Kesinlik")
 axes[1].set_title("Kesinlik-duyarlılık (PR) eğrileri")
@@ -633,7 +608,7 @@ for ax in axes:
     ax.legend(fontsize=7, loc="lower right" if ax is axes[0] else "lower left")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1.02)
-fig.suptitle(f"{ANA}, test seti", fontsize=11, fontweight="bold")
+fig.suptitle("MobileNetV2, test seti", fontsize=11, fontweight="bold")
 fig.tight_layout()
 kaydet(fig, "03_roc_pr_mobilenetv2.png")
 
@@ -672,7 +647,7 @@ for r, (secim, renk) in enumerate(((dogru_i, "#2f7d4f"), (yanlis_i, "#b3261e")))
         for kenar in ax.spines.values():
             kenar.set_edgecolor(renk)
             kenar.set_linewidth(2)
-fig.suptitle(f"{ANA}: test setinden doğru (üst) ve yanlış (alt) tahminler, parantezde güven",
+fig.suptitle("MobileNetV2: test setinden doğru (üst) ve yanlış (alt) tahminler, parantezde güven",
              fontsize=11, fontweight="bold")
 fig.subplots_adjust(top=0.84, bottom=0.02, left=0.01, right=0.99, hspace=0.45, wspace=0.08)
 kaydet(fig, "03_ornek_tahminler_mobilenetv2.png")
@@ -782,7 +757,7 @@ goster(pd.DataFrame(TFLITE).T[["boyut_mb", "tahmin_ms_cpu", "keras_ile_ayni_sini
 
 (MOBIL_DIR / "labels.txt").write_text("\n".join(SINIFLAR) + "\n", encoding="utf-8")
 model_bilgisi = {
-    "model": f"MobileNetV2 {SECILEN} (ImageNet ön eğitimli, RealWaste ile ince ayar)",
+    "model": "MobileNetV2 (ImageNet ön eğitimli, RealWaste ile ince ayar)",
     "dosyalar": {"float32": "mobilenetv2_float32.tflite", "float16": "mobilenetv2_float16.tflite", "etiketler": "labels.txt"},
     "giris": {"boyut": [1, GORUNTU, GORUNTU, 3], "tur": "float32", "deger_araligi": "0-255, RGB sırası",
               "kucultme": "bilinear (eğitimde antialias açık)",
@@ -805,12 +780,12 @@ sonuc = {
     "surumler": {"python": sys.version.split()[0], "tensorflow": tf.__version__, "keras": keras.__version__,
                  "numpy": np.__version__},
     "ayarlar": {"goruntu": GORUNTU, "batch": BATCH, "kucuk_cnn": {"epoch_ust": EPOCH_KUCUK, "sabir": SABIR_KUCUK, "lr": LR_KUCUK},
-                "mobilenetv2": MN_AYARLAR,
+                "mobilenetv2": {"asama1": {"epoch_ust": EPOCH_BAS, "sabir": SABIR_BAS, "lr": LR_BAS},
+                                "asama2": {"epoch_ust": EPOCH_INCE, "sabir": SABIR_INCE, "lr": LR_INCE,
+                                           "baslangic_katmani": INCE_AYAR_BASLANGIC}},
                 "sinif_agirligi": {SINIFLAR[i]: w for i, w in SINIF_AGIRLIK.items()}, "hizli_deneme": HIZLI_DENEME},
     "egitim": {ad: {k: v for k, v in b.items() if k != "gecmis"} | {"tur": len(b["gecmis"]["loss"])}
                for ad, b in BILGI.items()},
-    "mobilenetv2_secim": {"olcut": "doğrulama macro F1 (test setine bakılmadan)", "dogrulama_macro_f1": MN_DOGRULAMA_F1,
-                          "secilen": SECILEN, "ana_model": ANA},
     "dogrulama": dogrulama,
     "test": TEST_SONUC,
     "mobilenetv2_sinif": rapor_mn.to_dict(orient="index"),

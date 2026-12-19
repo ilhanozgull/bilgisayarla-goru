@@ -6,7 +6,7 @@ Tarih: 28 Kasım 2026. Kontrol edilen dosya: UCI'ın resmi `realwaste.zip` dosya
 
 Veri seti seçilebilir. Bozuk dosya, eksik dosya ya da birebir aynı kopya yok. Sayılar resmi kaynaklarla tutuyor. Projeyi etkileyen iki risk var: aynı nesne birden çok kez çekilmiş, ve zemin tonu sınıfa göre değişiyor. İkisi de yöntem bölümünde önlem alınarak yönetilebilir. Ayrıntılar aşağıdaki "Riskler ve önlemler" bölümünde.
 
-## Hocaya yazılacak bilgi
+## Veri seti künyesi
 
 | Alan | Değer |
 |---|---|
@@ -105,7 +105,7 @@ Makale 4.808 görüntüden söz ediyor, yayımlanan sürümde 4.752 görüntü v
 
 ### 5. Kamera bilgisi yok
 
-Makalede kamera modeli yazmıyor, dosyalarda EXIF bilgisi silinmiş. Sunumda şöyle söylenebilir: "Kamera modeli belirtilmemiş. Görüntüler gün ışığında, yukarıdan, beton zemin üstünde çekilmiş ve 524×524'e küçültülmüş." Tam çözünürlüklü görüntüler yalnızca yazarlardan istenerek alınabiliyor.
+Makalede kamera modeli yazmıyor, dosyalarda EXIF bilgisi silinmiş. Görüntüler gün ışığında, yukarıdan, beton zemin üstünde çekilmiş ve 524×524'e küçültülmüş. Tam çözünürlüklü görüntüler yalnızca yazarlardan istenerek alınabiliyor.
 
 ### 6. Kişisel bilgi
 

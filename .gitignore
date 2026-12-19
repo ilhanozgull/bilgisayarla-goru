@@ -25,3 +25,16 @@ Sunum Listesi.docx
 **/node_modules/
 .claude/
 mobil/.git_expo_yedek/
+
+# İç çalışma notları (yalnız bilgisayarda durur)
+PROJE_DURUMU.md
+RealWaste-Proje-Onerisi.html
+TrashNet-Proje-Onerisi.html
+
+# Öğrenci numarası içeren dosyalar (depoda numarasız rapor_depo.pdf var)
+rapor/rapor.pdf
+rapor/kisisel.js
+
+# Paket ve arşivler
+*.apk
+sekiller-*.zip

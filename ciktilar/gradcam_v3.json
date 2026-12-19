@@ -1,0 +1,110 @@
+{
+  "model": "v3 (web/model/model_float16.tflite)",
+  "yontem": "Grad-CAM, GAP + yoğun katman için kapalı biçim; topluluğun söylediği sınıf",
+  "kontrol": {
+    "F_ve_Wden_olasilik_ile_model_ciktisi_en_buyuk_fark": 1.1920928955078125e-07,
+    "hizli_calistirma_ile_en_buyuk_fark": 8.344650268554688e-07
+  },
+  "ornekler": [
+    {
+      "dosya": "Metal/Metal_208.jpg",
+      "gercek": "Metal",
+      "tahmin": "Metal",
+      "guven": 1.0,
+      "uyelerin_tahmini": [
+        "Metal",
+        "Metal"
+      ]
+    },
+    {
+      "dosya": "Cardboard/Cardboard_58.jpg",
+      "gercek": "Karton",
+      "tahmin": "Karton",
+      "guven": 0.996,
+      "uyelerin_tahmini": [
+        "Karton",
+        "Karton"
+      ]
+    },
+    {
+      "dosya": "Textile Trash/Textile Trash_193.jpg",
+      "gercek": "Tekstil",
+      "tahmin": "Tekstil",
+      "guven": 1.0,
+      "uyelerin_tahmini": [
+        "Tekstil",
+        "Tekstil"
+      ]
+    },
+    {
+      "dosya": "Glass/Glass_410.jpg",
+      "gercek": "Cam",
+      "tahmin": "Cam",
+      "guven": 0.905,
+      "uyelerin_tahmini": [
+        "Cam",
+        "Cam"
+      ]
+    },
+    {
+      "dosya": "Miscellaneous Trash/Miscellaneous Trash_417.jpg",
+      "gercek": "Diğer çöp",
+      "tahmin": "Diğer çöp",
+      "guven": 0.55,
+      "uyelerin_tahmini": [
+        "Diğer çöp",
+        "Metal"
+      ]
+    },
+    {
+      "dosya": "Vegetation/Vegetation_66.jpg",
+      "gercek": "Bitki",
+      "tahmin": "Yemek atığı",
+      "guven": 0.996,
+      "uyelerin_tahmini": [
+        "Yemek atığı",
+        "Yemek atığı"
+      ]
+    },
+    {
+      "dosya": "Miscellaneous Trash/Miscellaneous Trash_219.jpg",
+      "gercek": "Diğer çöp",
+      "tahmin": "Tekstil",
+      "guven": 0.993,
+      "uyelerin_tahmini": [
+        "Tekstil",
+        "Tekstil"
+      ]
+    },
+    {
+      "dosya": "Metal/Metal_539.jpg",
+      "gercek": "Metal",
+      "tahmin": "Diğer çöp",
+      "guven": 0.99,
+      "uyelerin_tahmini": [
+        "Diğer çöp",
+        "Diğer çöp"
+      ]
+    },
+    {
+      "dosya": "Plastic/Plastic_280.jpg",
+      "gercek": "Plastik",
+      "tahmin": "Kağıt",
+      "guven": 0.985,
+      "uyelerin_tahmini": [
+        "Kağıt",
+        "Kağıt"
+      ]
+    },
+    {
+      "dosya": "Plastic/Plastic_567.jpg",
+      "gercek": "Plastik",
+      "tahmin": "Cam",
+      "guven": 0.954,
+      "uyelerin_tahmini": [
+        "Cam",
+        "Cam"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Sunucuyu test setinin tamamıyla dener ve Colab'daki sonuçla karşılaştırır.
 
 Fotoğraflar gerçek bir HTTP isteği gibi /tahmin'e gönderilir (FastAPI TestClient).
-Beklenen: doğruluk ~0,895 (04 defterindeki topluluk test sonucu). Büyük fark,
+Beklenen: doğruluk ~0,889 (06 defterindeki v3 test sonucu). Büyük fark,
 sunucudaki ön işlemenin eğitimdekinden farklı olduğunu gösterir.
 
 Çalıştırma:  .venv\\Scripts\\python.exe test_sunucu.py [--adet 714]
@@ -55,7 +55,7 @@ for i, s in enumerate(satirlar, 1):
 
 n = len(satirlar)
 print(f"\nTest görüntüsü: {n}")
-print(f"Doğruluk: {dogru / n:.4f}   (Colab'da topluluk: 0.8950)")
+print(f"Doğruluk: {dogru / n:.4f}   (Colab'da v3: 0.8894)")
 print(f"Emin olunan tahmin oranı: {emin_say / n:.3f}, bunların doğruluğu: {emin_dogru / max(emin_say, 1):.3f}"
-      f"   (Colab: 0.910 ve 0.931)")
+      f"   (Colab: 0.892 ve 0.950)")
 print(f"Sunucu süresi (ön işleme + model), ortanca: {statistics.median(sureler):.0f} ms")

@@ -1,0 +1,58 @@
+{
+  "model": "v3 (web/model)",
+  "esik": 0.6,
+  "n": 7,
+  "emin_degil": 5,
+  "emin": 2,
+  "nesneler": [
+    {
+      "no": 2,
+      "nesne": "kol saati",
+      "tahmin": "Tekstil",
+      "guven": 0.4,
+      "emin": false
+    },
+    {
+      "no": 3,
+      "nesne": "kol saati",
+      "tahmin": "Karton",
+      "guven": 0.334,
+      "emin": false
+    },
+    {
+      "no": 5,
+      "nesne": "kol saati",
+      "tahmin": "Tekstil",
+      "guven": 0.536,
+      "emin": false
+    },
+    {
+      "no": 8,
+      "nesne": "kol saati",
+      "tahmin": "Diğer çöp",
+      "guven": 0.574,
+      "emin": false
+    },
+    {
+      "no": 9,
+      "nesne": "içi dolu poşet",
+      "tahmin": "Plastik",
+      "guven": 0.939,
+      "emin": true
+    },
+    {
+      "no": 13,
+      "nesne": "deri eşya köşesi",
+      "tahmin": "Karton",
+      "guven": 0.654,
+      "emin": true
+    },
+    {
+      "no": 22,
+      "nesne": "radyatör",
+      "tahmin": "Karton",
+      "guven": 0.553,
+      "emin": false
+    }
+  ]
+}

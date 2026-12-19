@@ -1,0 +1,81 @@
+{
+  "model": "v3 (web/model)",
+  "dogrulama": {
+    "n": 715,
+    "dogruluk": 0.8783,
+    "esigi_gecip_yanilan_0_6": 43,
+    "dogrularin_ortanca_guveni": 0.993,
+    "yanlislarin_ortanca_guveni": 0.597,
+    "esikler": [
+      {
+        "esik": 0.4,
+        "kapsam": 0.9874,
+        "ustundekilerin_dogrulugu": 0.8881,
+        "altindakilerin_dogrulugu": 0.1111
+      },
+      {
+        "esik": 0.5,
+        "kapsam": 0.9427,
+        "ustundekilerin_dogrulugu": 0.9006,
+        "altindakilerin_dogrulugu": 0.5122
+      },
+      {
+        "esik": 0.6,
+        "kapsam": 0.8769,
+        "ustundekilerin_dogrulugu": 0.9314,
+        "altindakilerin_dogrulugu": 0.5
+      },
+      {
+        "esik": 0.7,
+        "kapsam": 0.8308,
+        "ustundekilerin_dogrulugu": 0.9461,
+        "altindakilerin_dogrulugu": 0.5455
+      },
+      {
+        "esik": 0.8,
+        "kapsam": 0.7846,
+        "ustundekilerin_dogrulugu": 0.959,
+        "altindakilerin_dogrulugu": 0.5844
+      }
+    ]
+  },
+  "test": {
+    "n": 714,
+    "dogruluk": 0.8866,
+    "esigi_gecip_yanilan_0_6": 34,
+    "dogrularin_ortanca_guveni": 0.997,
+    "yanlislarin_ortanca_guveni": 0.559,
+    "esikler": [
+      {
+        "esik": 0.4,
+        "kapsam": 0.9944,
+        "ustundekilerin_dogrulugu": 0.8887,
+        "altindakilerin_dogrulugu": 0.5
+      },
+      {
+        "esik": 0.5,
+        "kapsam": 0.9622,
+        "ustundekilerin_dogrulugu": 0.9098,
+        "altindakilerin_dogrulugu": 0.2963
+      },
+      {
+        "esik": 0.6,
+        "kapsam": 0.8936,
+        "ustundekilerin_dogrulugu": 0.9467,
+        "altindakilerin_dogrulugu": 0.3816
+      },
+      {
+        "esik": 0.7,
+        "kapsam": 0.8445,
+        "ustundekilerin_dogrulugu": 0.9569,
+        "altindakilerin_dogrulugu": 0.5045
+      },
+      {
+        "esik": 0.8,
+        "kapsam": 0.7941,
+        "ustundekilerin_dogrulugu": 0.9665,
+        "altindakilerin_dogrulugu": 0.5782
+      }
+    ]
+  }
+}

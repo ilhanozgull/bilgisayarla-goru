@@ -1,0 +1,12 @@
+{
+  "bolum": "val",
+  "n": 715,
+  "dogruluk": {
+    "ref_pil": 0.8783,
+    "dogrudan_524": 0.8308,
+    "yarilama_524": 0.8671,
+    "buyuk_pil": 0.8755,
+    "buyuk_dogrudan": 0.8154,
+    "buyuk_yarilama": 0.8727
+  }
+}
