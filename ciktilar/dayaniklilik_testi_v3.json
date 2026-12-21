@@ -1,0 +1,247 @@
+{
+  "model": "v3 (web/model/model_float16.tflite)",
+  "bolum": "doğrulama (RealWaste)",
+  "n": 715,
+  "esik": 0.6,
+  "on_isleme": "uygulamanın yarılama zinciri, 524 px'ten",
+  "kosullar": {
+    "ozgun": {
+      "dogruluk": 0.8671,
+      "emin_degil": 0.1231,
+      "emin_olanlarda_dogruluk": 0.9314,
+      "emin_ve_yanlis": 0.0601,
+      "sinif_duyarliligi": {
+        "Karton": 0.87,
+        "Yemek atığı": 0.919,
+        "Cam": 0.857,
+        "Metal": 0.916,
+        "Diğer çöp": 0.707,
+        "Kağıt": 0.92,
+        "Plastik": 0.804,
+        "Tekstil": 0.917,
+        "Bitki": 0.955
+      }
+    },
+    "karanlik_50": {
+      "dogruluk": 0.8601,
+      "emin_degil": 0.1524,
+      "emin_olanlarda_dogruluk": 0.929,
+      "emin_ve_yanlis": 0.0601,
+      "sinif_duyarliligi": {
+        "Karton": 0.812,
+        "Yemek atığı": 0.887,
+        "Cam": 0.937,
+        "Metal": 0.832,
+        "Diğer çöp": 0.667,
+        "Kağıt": 0.96,
+        "Plastik": 0.884,
+        "Tekstil": 0.854,
+        "Bitki": 0.924
+      }
+    },
+    "karanlik_25": {
+      "dogruluk": 0.8615,
+      "emin_degil": 0.2545,
+      "emin_olanlarda_dogruluk": 0.9456,
+      "emin_ve_yanlis": 0.0406,
+      "sinif_duyarliligi": {
+        "Karton": 0.855,
+        "Yemek atığı": 0.774,
+        "Cam": 0.937,
+        "Metal": 0.866,
+        "Diğer çöp": 0.787,
+        "Kağıt": 0.933,
+        "Plastik": 0.841,
+        "Tekstil": 0.854,
+        "Bitki": 0.924
+      }
+    },
+    "karanlik_10": {
+      "dogruluk": 0.8,
+      "emin_degil": 0.4545,
+      "emin_olanlarda_dogruluk": 0.9308,
+      "emin_ve_yanlis": 0.0378,
+      "sinif_duyarliligi": {
+        "Karton": 0.797,
+        "Yemek atığı": 0.629,
+        "Cam": 0.794,
+        "Metal": 0.756,
+        "Diğer çöp": 0.773,
+        "Kağıt": 0.893,
+        "Plastik": 0.833,
+        "Tekstil": 0.792,
+        "Bitki": 0.909
+      }
+    },
+    "parlak_150": {
+      "dogruluk": 0.8448,
+      "emin_degil": 0.1762,
+      "emin_olanlarda_dogruluk": 0.9066,
+      "emin_ve_yanlis": 0.0769,
+      "sinif_duyarliligi": {
+        "Karton": 0.899,
+        "Yemek atığı": 0.952,
+        "Cam": 0.73,
+        "Metal": 0.899,
+        "Diğer çöp": 0.707,
+        "Kağıt": 0.853,
+        "Plastik": 0.775,
+        "Tekstil": 0.896,
+        "Bitki": 0.955
+      }
+    },
+    "bulanik_3": {
+      "dogruluk": 0.7958,
+      "emin_degil": 0.1958,
+      "emin_olanlarda_dogruluk": 0.8748,
+      "emin_ve_yanlis": 0.1007,
+      "sinif_duyarliligi": {
+        "Karton": 0.826,
+        "Yemek atığı": 0.935,
+        "Cam": 0.873,
+        "Metal": 0.798,
+        "Diğer çöp": 0.787,
+        "Kağıt": 0.76,
+        "Plastik": 0.746,
+        "Tekstil": 0.542,
+        "Bitki": 0.894
+      }
+    },
+    "bulanik_6": {
+      "dogruluk": 0.579,
+      "emin_degil": 0.435,
+      "emin_olanlarda_dogruluk": 0.7228,
+      "emin_ve_yanlis": 0.1566,
+      "sinif_duyarliligi": {
+        "Karton": 0.507,
+        "Yemek atığı": 0.968,
+        "Cam": 0.635,
+        "Metal": 0.63,
+        "Diğer çöp": 0.693,
+        "Kağıt": 0.547,
+        "Plastik": 0.58,
+        "Tekstil": 0.292,
+        "Bitki": 0.258
+      }
+    },
+    "bulanik_12": {
+      "dogruluk": 0.393,
+      "emin_degil": 0.6517,
+      "emin_olanlarda_dogruluk": 0.5221,
+      "emin_ve_yanlis": 0.1664,
+      "sinif_duyarliligi": {
+        "Karton": 0.13,
+        "Yemek atığı": 0.871,
+        "Cam": 0.571,
+        "Metal": 0.311,
+        "Diğer çöp": 0.573,
+        "Kağıt": 0.227,
+        "Plastik": 0.522,
+        "Tekstil": 0.125,
+        "Bitki": 0.106
+      }
+    },
+    "egik_30": {
+      "dogruluk": 0.8406,
+      "emin_degil": 0.1636,
+      "emin_olanlarda_dogruluk": 0.908,
+      "emin_ve_yanlis": 0.0769,
+      "sinif_duyarliligi": {
+        "Karton": 0.812,
+        "Yemek atığı": 0.952,
+        "Cam": 0.81,
+        "Metal": 0.815,
+        "Diğer çöp": 0.653,
+        "Kağıt": 0.893,
+        "Plastik": 0.848,
+        "Tekstil": 0.917,
+        "Bitki": 0.924
+      }
+    },
+    "egik_45": {
+      "dogruluk": 0.7706,
+      "emin_degil": 0.2573,
+      "emin_olanlarda_dogruluk": 0.8701,
+      "emin_ve_yanlis": 0.0965,
+      "sinif_duyarliligi": {
+        "Karton": 0.768,
+        "Yemek atığı": 0.968,
+        "Cam": 0.683,
+        "Metal": 0.664,
+        "Diğer çöp": 0.573,
+        "Kağıt": 0.773,
+        "Plastik": 0.884,
+        "Tekstil": 0.854,
+        "Bitki": 0.788
+      }
+    },
+    "don_45": {
+      "dogruluk": 0.8266,
+      "emin_degil": 0.1636,
+      "emin_olanlarda_dogruluk": 0.8863,
+      "emin_ve_yanlis": 0.0951,
+      "sinif_duyarliligi": {
+        "Karton": 0.913,
+        "Yemek atığı": 0.952,
+        "Cam": 0.619,
+        "Metal": 0.731,
+        "Diğer çöp": 0.707,
+        "Kağıt": 0.853,
+        "Plastik": 0.906,
+        "Tekstil": 0.854,
+        "Bitki": 0.909
+      }
+    },
+    "ortulu_05": {
+      "dogruluk": 0.8056,
+      "emin_degil": 0.2462,
+      "emin_olanlarda_dogruluk": 0.8942,
+      "emin_ve_yanlis": 0.0797,
+      "sinif_duyarliligi": {
+        "Karton": 0.913,
+        "Yemek atığı": 0.823,
+        "Cam": 0.81,
+        "Metal": 0.782,
+        "Diğer çöp": 0.667,
+        "Kağıt": 0.907,
+        "Plastik": 0.775,
+        "Tekstil": 0.854,
+        "Bitki": 0.788
+      }
+    },
+    "ortulu_10": {
+      "dogruluk": 0.6937,
+      "emin_degil": 0.3133,
+      "emin_olanlarda_dogruluk": 0.8045,
+      "emin_ve_yanlis": 0.1343,
+      "sinif_duyarliligi": {
+        "Karton": 0.942,
+        "Yemek atığı": 0.532,
+        "Cam": 0.746,
+        "Metal": 0.647,
+        "Diğer çöp": 0.493,
+        "Kağıt": 0.88,
+        "Plastik": 0.667,
+        "Tekstil": 0.792,
+        "Bitki": 0.621
+      }
+    },
+    "ortulu_20": {
+      "dogruluk": 0.5413,
+      "emin_degil": 0.4378,
+      "emin_olanlarda_dogruluk": 0.709,
+      "emin_ve_yanlis": 0.1636,
+      "sinif_duyarliligi": {
+        "Karton": 0.957,
+        "Yemek atığı": 0.274,
+        "Cam": 0.556,
+        "Metal": 0.445,
+        "Diğer çöp": 0.44,
+        "Kağıt": 0.773,
+        "Plastik": 0.478,
+        "Tekstil": 0.396,
+        "Bitki": 0.606
+      }
+    }
+  }
+}

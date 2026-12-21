@@ -1,0 +1,177 @@
+{
+  "tekrar": 10000,
+  "tohum": 42,
+  "n_goruntu": 714,
+  "n_grup": 471,
+  "guven": 0.95,
+  "goruntu": {
+    "v3": {
+      "dogruluk": {
+        "deger": 0.886555,
+        "alt": 0.862745,
+        "ust": 0.908964
+      },
+      "macro_f1": {
+        "deger": 0.890958,
+        "alt": 0.867186,
+        "ust": 0.912479
+      }
+    },
+    "klasik": {
+      "dogruluk": {
+        "deger": 0.712885,
+        "alt": 0.680672,
+        "ust": 0.746499
+      },
+      "macro_f1": {
+        "deger": 0.706715,
+        "alt": 0.671379,
+        "ust": 0.738797
+      }
+    },
+    "fark_v3_eksi_klasik": {
+      "dogruluk": {
+        "deger": 0.173669,
+        "alt": 0.138655,
+        "ust": 0.210084
+      },
+      "macro_f1": {
+        "deger": 0.184243,
+        "alt": 0.148667,
+        "ust": 0.221702
+      }
+    },
+    "v3_sinif_f1": {
+      "Cardboard": {
+        "deger": 0.852713,
+        "alt": 0.779661,
+        "ust": 0.913386
+      },
+      "Food Organics": {
+        "deger": 0.930233,
+        "alt": 0.880734,
+        "ust": 0.970874
+      },
+      "Glass": {
+        "deger": 0.920635,
+        "alt": 0.865372,
+        "ust": 0.964539
+      },
+      "Metal": {
+        "deger": 0.890756,
+        "alt": 0.846154,
+        "ust": 0.930233
+      },
+      "Miscellaneous Trash": {
+        "deger": 0.789116,
+        "alt": 0.711102,
+        "ust": 0.857143
+      },
+      "Paper": {
+        "deger": 0.947368,
+        "alt": 0.907895,
+        "ust": 0.980132
+      },
+      "Plastic": {
+        "deger": 0.857143,
+        "alt": 0.810606,
+        "ust": 0.899281
+      },
+      "Textile Trash": {
+        "deger": 0.921569,
+        "alt": 0.860465,
+        "ust": 0.969697
+      },
+      "Vegetation": {
+        "deger": 0.909091,
+        "alt": 0.854167,
+        "ust": 0.957055
+      }
+    }
+  },
+  "grup": {
+    "v3": {
+      "dogruluk": {
+        "deger": 0.886555,
+        "alt": 0.8526,
+        "ust": 0.917367
+      },
+      "macro_f1": {
+        "deger": 0.890958,
+        "alt": 0.854078,
+        "ust": 0.919781
+      }
+    },
+    "klasik": {
+      "dogruluk": {
+        "deger": 0.712885,
+        "alt": 0.665289,
+        "ust": 0.758519
+      },
+      "macro_f1": {
+        "deger": 0.706715,
+        "alt": 0.656497,
+        "ust": 0.750169
+      }
+    },
+    "fark_v3_eksi_klasik": {
+      "dogruluk": {
+        "deger": 0.173669,
+        "alt": 0.126488,
+        "ust": 0.221291
+      },
+      "macro_f1": {
+        "deger": 0.184243,
+        "alt": 0.136965,
+        "ust": 0.234305
+      }
+    },
+    "v3_sinif_f1": {
+      "Cardboard": {
+        "deger": 0.852713,
+        "alt": 0.781609,
+        "ust": 0.920354
+      },
+      "Food Organics": {
+        "deger": 0.930233,
+        "alt": 0.834532,
+        "ust": 0.990296
+      },
+      "Glass": {
+        "deger": 0.920635,
+        "alt": 0.83871,
+        "ust": 0.967742
+      },
+      "Metal": {
+        "deger": 0.890756,
+        "alt": 0.82692,
+        "ust": 0.938967
+      },
+      "Miscellaneous Trash": {
+        "deger": 0.789116,
+        "alt": 0.666667,
+        "ust": 0.880957
+      },
+      "Paper": {
+        "deger": 0.947368,
+        "alt": 0.890756,
+        "ust": 0.983427
+      },
+      "Plastic": {
+        "deger": 0.857143,
+        "alt": 0.791667,
+        "ust": 0.909748
+      },
+      "Textile Trash": {
+        "deger": 0.921569,
+        "alt": 0.837838,
+        "ust": 0.976195
+      },
+      "Vegetation": {
+        "deger": 0.909091,
+        "alt": 0.788726,
+        "ust": 0.981818
+      }
+    }
+  }
+}
